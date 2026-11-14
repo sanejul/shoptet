@@ -5,11 +5,11 @@
    Obsah titulky se vkládá přes textový banner (banner.html).
 
    Rozměry vychází z Figma rámu „Home page - finalni texty":
-   kontejner 1312px, vše uvnitř (nic nepřetéká), border-radius 0,
-   vertikální mezera mezi sekcemi 72px.
+   kontejner max 1312px (--content-max), vše uvnitř (nic nepřetéká),
+   border-radius 0, vertikální mezera mezi sekcemi 72px.
 
-   POZN.: zatím pouze DESKTOP (1312px). Responzivitu doplníme, až
-   grafik dodá mobilní návrhy.
+   Fáze 1 (desktop → 1080 px): nav + titulka sdílí --content-max
+   + --page-gutter. Pod 1080 / mobilní hamburger = později.
    ================================================================= */
 
 /* =================================================================
@@ -23,9 +23,20 @@ body.in-index .middle-banners-wrapper .container {
     max-width: 100% !important;
 }
 
+/* Shoptet .container uvnitř content-wrapper má default padding 20px —
+   to by posunulo banner o 40 px vůči navigaci. Gutter řeší jen
+   --page-gutter na .content-wrapper.homepage-box.welcome-wrapper. */
+body.in-index .content-wrapper.homepage-box .content-wrapper-in > .container,
+body.in-index .content-wrapper.welcome-wrapper .content-wrapper-in > .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+}
+
 /* Shoptet dává přímému obalu textového banneru (.welcome > div) max-width:800px.
    Uvolníme na plnou šířku — ale JEN přímého potomka (`>`), ne všechny
-   potomky, jinak bychom přebili max-width 1312 na .hn-container. */
+   potomky, jinak bychom přebili --content-max na .hn-container. */
 body.in-index .welcome,
 body.in-index .welcome > div {
     margin: 0 !important;
@@ -59,11 +70,14 @@ body.in-index .welcome > div {
 
 .hn-wrapper * { box-sizing: border-box; }
 
-/* Obsah titulky = kontejner max 1312 px, vycentrovaný. */
+/* Obsah titulky = stejná šířka jako navigace (--content-max + gutter). */
 .hn-wrapper .hn-container {
-    width: 100%;
-    max-width: 1312px !important;
+    width: 100% !important;
+    max-width: var(--content-max) !important;
     margin: 0 auto !important;
+    container-type: inline-size;
+    container-name: hn-content;
+    box-sizing: border-box !important;
 }
 
 /* 72px mezera mezi hlavními sekcemi */
@@ -172,9 +186,11 @@ body.in-index .welcome > div {
     letter-spacing: -0.01em !important;
 }
 
+/* Stejný boční gutter jako navigace; spodní padding ponechán. */
 .homepage-box.welcome-wrapper {
     margin-top: 0 !important;
-    padding: 0 19px 38px 19px !important;
+    padding: 0 var(--page-gutter) 38px !important;
+    box-sizing: border-box !important;
 }
 
 /* =================================================================
@@ -186,11 +202,12 @@ body.in-index .welcome > div {
 
 /* =================================================================
    KARTY „Co vaše vlasy milují"
+   Figma: 4×304 + 3×32 = 1312. Pod max šířkou = 4 stejné fluid sloupce.
    ================================================================= */
 .hn-cards {
     display: grid;
-    grid-template-columns: repeat(4, 304px);
-    gap: 32px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2.44vw, 32px);
 }
 
 .hn-card {
@@ -199,16 +216,17 @@ body.in-index .welcome > div {
     align-items: flex-start;
     gap: 32px;
     text-decoration: none;
+    min-width: 0;
 }
 
 .hn-card__media {
     position: relative;
     overflow: hidden;
-    width: 304px;
+    width: 100%;
 }
 
 .hn-card__media img {
-    width: 304px;
+    width: 100%;
     height: 100%;
     object-fit: cover;
 }
@@ -275,7 +293,7 @@ body.in-index .welcome > div {
 
 /* =================================================================
    SPLIT SEKCE (text + obrázek + odkaz)
-   text 640 + mezera 144 + obrázek 528 = 1312
+   Figma: text 640 + mezera 144 + obrázek 528 = 1312 → poměry % + fluid gap
    ================================================================= */
 .hn-splits {
     display: flex;
@@ -285,18 +303,26 @@ body.in-index .welcome > div {
 
 .hn-split {
     display: flex;
-    gap: 144px;
+    gap: clamp(48px, 11%, 144px); /* 144/1312 ≈ 11 % šířky řádku */
     align-items: flex-start;
 }
 
 .hn-split--reversed { flex-direction: row-reverse; }
 
-.hn-split__body { flex: 0 0 640px; max-width: 640px; }
-.hn-split__media { flex: 0 0 528px; }
+.hn-split__body {
+    flex: 1 1 48.78%; /* 640/1312 */
+    max-width: none;
+    min-width: 0;
+}
+.hn-split__media {
+    flex: 1 1 40.24%; /* 528/1312 */
+    min-width: 0;
+}
 
 .hn-split__media img {
-    width: 528px;
-    height: 376px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 528 / 376;
     object-fit: cover;
 }
 
@@ -312,6 +338,7 @@ body.in-index .welcome > div {
 
 /* =================================================================
    FEATURE „Pořádáme" (fotka + překrytý text)
+   Absolutní pozice z Figmy přepsané na % z 1312, ať drží do 1080.
    ================================================================= */
 .hn-feature {
     position: relative;
@@ -331,15 +358,16 @@ body.in-index .welcome > div {
 
 .hn-feature__title {
     position: absolute;
-    left: 40px;
+    left: clamp(24px, 3.05%, 40px); /* 40/1312 */
     top: 42px;
 }
 
 .hn-feature__panel {
     position: absolute;
-    left: 674px;
+    left: 51.37%; /* 674/1312 */
     top: 142px;
-    width: 542px;
+    width: 41.31%; /* 542/1312 */
+    max-width: 542px;
 }
 
 .hn-feature__text {

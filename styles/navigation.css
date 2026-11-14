@@ -39,8 +39,12 @@
         min-height: 0 !important;
     }
 
-    /* vnitřek horní lišty = 1312 vycentrováno; linka je na něm, takže lícuje
-       s obsahem stránky (také 1312) */
+    /* Gutter na liště; vnitřek max --content-max (stejné jako titulka) */
+    .hn-nav-ready .top-navigation-bar {
+        padding-left: var(--page-gutter) !important;
+        padding-right: var(--page-gutter) !important;
+        box-sizing: border-box !important;
+    }
     .hn-nav-ready .top-navigation-bar .container {
         position: relative;
         display: flex;
@@ -48,10 +52,11 @@
         justify-content: space-between;
         height: 103px;
         width: 100% !important;
-        max-width: 1312px !important;
+        max-width: var(--content-max) !important;
         margin: 0 auto !important;
         padding: 0 !important;
         border-bottom: 1px solid var(--dark-grey-text);
+        box-sizing: border-box !important;
     }
 
     /* kontakty vlevo */
@@ -239,21 +244,23 @@
 
     /* ---------- MENU ŘADA (72 px) ---------- */
     #header { border: none !important; }
-    /* #header musí obalit menu (jinak končí dřív a obsah překryje spodní linku) */
+    /* #header obalí menu + boční gutter (= titulka) */
     .hn-nav-ready #header {
         height: auto !important;
         min-height: 0 !important;
+        padding-left: var(--page-gutter) !important;
+        padding-right: var(--page-gutter) !important;
+        box-sizing: border-box !important;
     }
-    /* menu řádek = 1312 vycentrováno; linka (mezi menu a obsahem) je na něm,
-       takže lícuje s obsahem stránky */
     .hn-nav-ready #header .navigation-wrapper {
         display: block !important;
         height: auto !important;
         min-height: 0 !important;
         width: 100% !important;
-        max-width: 1312px !important;
+        max-width: var(--content-max) !important;
         margin: 0 auto !important;
         padding: 0 !important;
+        box-sizing: border-box !important;
     }
     .hn-nav-ready #header .header-top { display: none !important; }
 
