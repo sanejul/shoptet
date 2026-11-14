@@ -119,12 +119,18 @@
         width: auto;
     }
 
-    /* ---------- PRAVÉ IKONY ---------- */
-    .top-navigation-tools {
-        display: flex;
-        align-items: center;
+    /* ---------- PRAVÉ IKONY ----------
+       Shoptet dává display:flex !important až od min-width:1199px.
+       Pod 1199 přepne tools na display:block → rozbije order (user/CZK
+       se prohodí) i pravé zarovnání. Držíme flex v celém desktop pásmu. */
+    .hn-nav-ready .top-navigation-bar .container > .top-navigation-tools {
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
         gap: 35px;
-        margin: 0;
+        width: auto !important;
+        flex: 0 0 auto !important;
+        margin: 0 0 0 auto !important; /* vždy vpravo i bez space-between */
     }
 
     /* .responsive-tools rozpustíme (display:contents), ať je ikona hledání
@@ -132,11 +138,11 @@
        Jinak wrapper .responsive-tools zabíral ~116px a mezery byly nerovné. */
     .top-navigation-tools .responsive-tools { display: contents; }
 
-    /* pořadí: účet · košík · hledání · CZK */
-    .top-navigation-tools .top-nav-button-login { order: 1; }
-    .top-navigation-tools .navigation-buttons { order: 2; }
-    .top-navigation-tools .responsive-tools a[data-target="search"] { order: 3; }
-    .top-navigation-tools .dropdown { order: 4; }
+    /* pořadí: účet · košík · hledání · CZK (stejné jako široký desktop) */
+    .top-navigation-tools .top-nav-button-login { order: 1 !important; }
+    .top-navigation-tools .navigation-buttons { order: 2 !important; }
+    .top-navigation-tools .responsive-tools a[data-target="search"] { order: 3 !important; }
+    .top-navigation-tools .dropdown { order: 4 !important; }
 
     /* skryj hamburger na desktopu + duplicitní login v responsive-tools */
     .top-navigation-tools .responsive-tools a[data-target="navigation"],
