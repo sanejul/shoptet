@@ -1,0 +1,5 @@
+# local preview mirror
+user/
+.DS_Store
+.idea/
+.cursor/

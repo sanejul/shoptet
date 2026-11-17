@@ -19,7 +19,7 @@
     --maly-text:      #5b5b5b; /* Figma: Maly text — menší / sekundární text */
     --rtenka:         #c45c63; /* Figma: Rtěnka — akcent (odkazy, tlačítka) */
 
-    /* ---- LAYOUT (fáze 1: desktop → 1080 px) ----
+    /* ---- LAYOUT (desktop ≥1024 px; mobilní nav <1024) ----
        Obsah max 1312; boční gutter 64 px na rodiči (padding). Bez 100vw —
        ten se rozjíždí o scrollbar. Nav i titulka: rodič padding gutter,
        dítě width:100% + max-width: var(--content-max). */

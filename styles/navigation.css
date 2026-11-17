@@ -1,14 +1,19 @@
 /* =================================================================
    NAVIGATION.CSS — hlavička Haaro Naturo dle Figmy
    -----------------------------------------------------------------
-   Dvě řady:
+   Breakpoint: desktop ≥1024px · mobilní chrome <1024px.
+
+   Desktop — dvě řady:
      (1) horní lišta [103px]: kontakty vlevo · logo uprostřed · ikony vpravo
          (účet · košík · hledání · CZK)
      (2) menu [72px]: položky Fabrikat 19px, u rozbalovacích šipka
 
-   Horní řadu skládá nav.js (přesune logo a košík z #header do .top-navigation-bar)
-   a přidá na <html> třídu `hn-nav-ready`. Strukturální přepisy jsou pod touto
-   třídou, aby se bez JS stávající hlavička nerozbila.
+   Mobil — jedna lišta [64px]: hamburger vlevo · logo uprostřed ·
+         hledání · účet · košík vpravo. Otevřené menu = svislý seznam
+         položek z desktopové spodní řady + měna dole.
+
+   Horní řadu skládá nav.js (přesune logo, košík a hamburger do
+   .top-navigation-bar) a přidá na <html> třídu `hn-nav-ready`.
 
    Ikony jsou na Shoptetu v /user/documents/upload/assets/icons/ (barva #484848).
    Závisí na base.css (tokeny var(--…)).
@@ -30,7 +35,7 @@
 /* =================================================================
    DESKTOP
    ================================================================= */
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
 
     /* ---------- HORNÍ ŘADA (103 px) ---------- */
     .top-navigation-bar {
@@ -144,10 +149,29 @@
     .top-navigation-tools .responsive-tools a[data-target="search"] { order: 3 !important; }
     .top-navigation-tools .dropdown { order: 4 !important; }
 
-    /* skryj hamburger na desktopu + duplicitní login v responsive-tools */
+    /* skryj hamburger na desktopu (po nav.js je přímý potomek .container)
+       + duplicitní login v responsive-tools */
+    .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"],
     .top-navigation-tools .responsive-tools a[data-target="navigation"],
     .top-navigation-tools .responsive-tools a[data-target="login"] {
         display: none !important;
+    }
+
+    /* Shoptet „Více"/menu-helper (absolute right, ~top 98px) — to je
+       předčasný hamburger plovoucí přes hero kolem ~1040px. Na desktopu
+       ukazujeme všechny položky; helper nechceme.
+       DŮLEŽITÉ: JS helperu zároveň nastaví li.splitted { visibility:hidden }
+       a přesune je do helperu. Když helper skryjeme bez zrušení splitted,
+       zmizí celá spodní řada. Proto visibility:visible na položkách. */
+    .hn-nav-ready .menu-helper {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+    .hn-nav-ready #navigation .menu-level-1 > li,
+    .hn-nav-ready #navigation .menu-level-1 > li.splitted,
+    .hn-nav-ready #navigation .menu-level-1 > li > a {
+        visibility: visible !important;
     }
 
     /* účet (login) jako ikona */
@@ -460,16 +484,470 @@
 }
 
 /* =================================================================
-   MOBIL (zatím ponecháno blízko Shoptet defaultu — řeší se později)
+   MOBIL / TABLET (< 1024 px) — Figma iPhone header + drawer menu
+   -----------------------------------------------------------------
+   Shoptet default: responsive-tools (hamburger) jen <768; od 768
+   ukazuje .menu-helper („Více") absolutně vpravo ~top:98px → plave
+   přes hero. My: vlastní lišta + drawer v celém pásmu <1024.
    ================================================================= */
+@media (max-width: 1023px) {
+
+    /* Shoptet overflow „Více" hamburger — pryč vždy pod 1024 */
+    .hn-nav-ready .menu-helper {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+
+    /* UMS mobile header: .overall-wrapper { padding-top:50px } pro fixed
+       #header — u nás je chrome sticky v toku, padding by dělal prázdný pás. */
+    html.hn-nav-ready .overall-wrapper {
+        padding-top: 0 !important;
+    }
+
+    /* ---------- HORNÍ LIŠTA (64 px) ---------- */
+    .hn-nav-ready .top-navigation-bar {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 200 !important;
+        background: var(--white) !important;
+        border: none !important;
+        padding: 0 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    .hn-nav-ready .top-navigation-bar .container {
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        height: 64px !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-sizing: border-box !important;
+    }
+
+    /* kontakty + CZK v horní řadě na mobilu ne */
+    .hn-nav-ready .top-navigation-contacts,
+    .hn-nav-ready .top-navigation-tools .dropdown {
+        display: none !important;
+    }
+
+    /* --- Hamburger vlevo (nav.js ho přesunul jako dítě .container) --- */
+    .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"] {
+        display: inline-block !important;
+        position: relative !important; /* zruš Shoptet absolute right:16px */
+        right: auto !important;
+        left: auto !important;
+        top: auto !important;
+        order: 1 !important;
+        flex: 0 0 auto !important;
+        width: 30px !important;
+        height: 18px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 0 !important;
+        line-height: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        z-index: 2 !important;
+    }
+    .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"]::before {
+        content: '' !important;
+        display: block !important;
+        width: 30px !important;
+        height: 18px !important;
+        background: url('/user/documents/upload/assets/icons/menu.svg') center/contain no-repeat !important;
+        border-radius: 0 !important;
+        font-size: 0 !important;
+        line-height: 0 !important;
+        color: transparent !important;
+    }
+
+    /* --- Logo uprostřed ---
+       Shoptet/UMS na mobilu dává .site-name-wrapper { display:none } — vynutíme. */
+    .hn-nav-ready .top-navigation-bar .site-name-wrapper,
+    .hn-nav-ready .top-navigation-bar .site-name {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        margin: 0 !important;
+        width: auto !important;
+        max-width: 40% !important;
+        height: auto !important;
+        z-index: 1 !important;
+        text-align: center !important;
+    }
+    .hn-nav-ready .top-navigation-bar .site-name {
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        max-width: none !important;
+    }
+    .hn-nav-ready .top-navigation-bar .site-name > a {
+        display: inline-flex !important;
+        align-items: center !important;
+        height: auto !important;
+        max-height: 48px !important;
+    }
+    .hn-nav-ready .top-navigation-bar .site-name-wrapper img,
+    .hn-nav-ready .top-navigation-bar .site-name img {
+        display: block !important;
+        max-height: 40px !important;
+        width: auto !important;
+        margin: 0 auto !important;
+    }
+
+    /* --- Pravé ikony: hledání · účet · košík --- */
+    .hn-nav-ready .top-navigation-bar .container > .top-navigation-tools {
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        gap: 22px !important;
+        order: 3 !important;
+        width: auto !important;
+        flex: 0 0 auto !important;
+        margin: 0 0 0 auto !important;
+        padding: 0 !important;
+    }
+
+    /* Shoptet schovává .responsive-tools od 768px — vynutíme flex */
+    .hn-nav-ready .top-navigation-tools .responsive-tools {
+        display: contents !important;
+    }
+
+    .hn-nav-ready .top-navigation-tools .responsive-tools a[data-target="search"] {
+        order: 1 !important;
+        display: inline-block !important;
+        position: relative !important;
+        width: 21px !important;
+        height: 21px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 0 !important;
+        background: transparent !important;
+        border: none !important;
+    }
+    .hn-nav-ready .top-navigation-tools .responsive-tools a[data-target="search"]::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: url('/user/documents/upload/assets/icons/search.svg') center/contain no-repeat !important;
+        border-radius: 0 !important;
+        font-size: 0 !important;
+        color: transparent !important;
+    }
+
+    /* duplicitní login v responsive-tools pryč (používáme .top-nav-button-login) */
+    .hn-nav-ready .top-navigation-tools .responsive-tools a[data-target="login"],
+    .hn-nav-ready .top-navigation-tools .responsive-tools a[data-target="navigation"] {
+        display: none !important;
+    }
+
+    .hn-nav-ready .top-navigation-tools .top-nav-button-login {
+        order: 2 !important;
+        display: inline-block !important;
+        width: 20px !important;
+        height: 21px !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        position: relative !important;
+        font-size: 0 !important;
+    }
+    .hn-nav-ready .top-navigation-tools .top-nav-button-login span {
+        display: none !important;
+    }
+    .hn-nav-ready .top-navigation-tools .top-nav-button-login::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: url('/user/documents/upload/assets/icons/login.svg') center/contain no-repeat !important;
+    }
+
+    .hn-nav-ready .top-navigation-tools .navigation-buttons {
+        order: 3 !important;
+        float: none !important;
+        margin: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 0 !important;
+        position: static !important;
+    }
+    .hn-nav-ready .top-navigation-tools .navigation-buttons a.btn {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+    }
+    .hn-nav-ready .top-navigation-tools .navigation-buttons .cart-price {
+        display: none !important;
+    }
+    .hn-nav-ready .top-navigation-tools .navigation-buttons a[data-target="cart"] {
+        width: 25px !important;
+        height: 21px !important;
+        font-size: 0 !important;
+        position: relative !important;
+    }
+    .hn-nav-ready .top-navigation-tools .navigation-buttons a[data-target="cart"] i {
+        display: none !important;
+    }
+    .hn-nav-ready .top-navigation-tools .navigation-buttons a[data-target="cart"]::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: url('/user/documents/upload/assets/icons/basket.svg') center/contain no-repeat !important;
+    }
+
+    /* ---------- #header jen hostí off-canvas menu (žádná druhá lišta) ---------- */
+    .hn-nav-ready #header {
+        height: 0 !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        overflow: visible !important;
+        position: static !important;
+        top: auto !important;
+        background: transparent !important;
+    }
+    .hn-nav-ready #header .navigation-wrapper {
+        height: 0 !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        overflow: visible !important;
+    }
+    .hn-nav-ready #header .header-top {
+        display: none !important;
+    }
+
+    /* ---------- Off-canvas drawer (i 768–1023, kde Shoptet chce relativní menu) ---------- */
+    .hn-nav-ready #navigation {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        left: auto !important;
+        height: 100% !important;
+        width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 1000 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        background: var(--white) !important;
+        border: none !important;
+        box-shadow: none !important;
+        transition: width .3s ease-out !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    html.hn-nav-ready body.navigation-window-visible #navigation {
+        width: min(100vw, 400px) !important;
+        box-shadow: -8px 0 24px rgba(149, 157, 165, 0.2) !important;
+    }
+
+    .hn-nav-ready #navigation .navigation-in {
+        position: static !important;
+        height: auto !important;
+        flex: 1 1 auto !important;
+        margin: 0 !important;
+        padding: 64px 24px 24px !important;
+        overflow-y: auto !important;
+        font-size: inherit !important;
+        line-height: inherit !important;
+    }
+
+    .hn-nav-ready #navigation .navigation-close {
+        display: block !important;
+        position: absolute !important;
+        top: 16px !important;
+        right: 16px !important;
+        z-index: 2 !important;
+        width: 24px !important;
+        height: 24px !important;
+        padding: 0 !important;
+        cursor: pointer !important;
+    }
+
+    .hn-nav-ready #navigation .menu-level-1 {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        list-style: none !important;
+    }
+
+    .hn-nav-ready #navigation .menu-level-1 > li {
+        display: block !important;
+        height: auto !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(72, 72, 72, 0.12) !important;
+    }
+
+    .hn-nav-ready #navigation .menu-level-1 > li > a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        height: auto !important;
+        padding: 18px 0 !important;
+        font-family: 'Fabrikat', sans-serif !important;
+        font-size: 19px !important;
+        line-height: 1.5 !important;
+        font-weight: 400 !important;
+        text-transform: none !important;
+        color: var(--dark-grey-text) !important;
+        background: transparent !important;
+    }
+    .hn-nav-ready #navigation .menu-level-1 > li > a b {
+        font-weight: 400 !important;
+    }
+    .hn-nav-ready #navigation .menu-level-1 > li > a:hover,
+    .hn-nav-ready #navigation .menu-level-1 > li > a:hover b {
+        color: var(--rtenka) !important;
+    }
+
+    /* Figma header nemá „Konzultace" */
+    .hn-nav-ready #navigation .menu-level-1 > li.menu-item-1099,
+    .hn-nav-ready #navigation .menu-level-1 > li.appended-category {
+        display: none !important;
+    }
+
+    .hn-nav-ready #navigation .submenu-arrow {
+        display: inline-block !important;
+        flex: 0 0 auto !important;
+        width: 10px !important;
+        height: 7px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 0 !important;
+        background: url('/user/documents/upload/assets/icons/arrow.svg') center/contain no-repeat !important;
+    }
+    .hn-nav-ready #navigation .submenu-arrow::after {
+        content: none !important;
+        display: none !important;
+    }
+    /* Blog bez šipky (stejně jako desktop) */
+    .hn-nav-ready #navigation .menu-level-1 > li.menu-item-854 > a .submenu-arrow {
+        display: none !important;
+    }
+
+    /* podmenu v draweru — jen když je .exp */
+    .hn-nav-ready #navigation .menu-level-1 > li > ul.menu-level-2 {
+        display: none !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 0 12px 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+    .hn-nav-ready #navigation .menu-level-1 > li.exp > ul.menu-level-2 {
+        display: flex !important;
+    }
+    .hn-nav-ready #navigation ul.menu-level-2 > li {
+        display: block !important;
+        width: auto !important;
+        flex: none !important;
+        float: none !important;
+        margin: 0 !important;
+        border: none !important;
+    }
+    .hn-nav-ready #navigation .menu-level-2 .menu-no-image > a {
+        display: block !important;
+        padding: 8px 0 !important;
+        font-family: 'Fabrikat Medium', sans-serif !important;
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        color: var(--dark-grey-text) !important;
+    }
+    .hn-nav-ready #navigation ul.menu-level-3 {
+        display: block !important;
+        margin: 0 0 8px 0 !important;
+        padding: 0 0 0 12px !important;
+    }
+    .hn-nav-ready #navigation ul.menu-level-3 > li > a {
+        display: block !important;
+        padding: 4px 0 !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        color: var(--maly-text) !important;
+    }
+
+    /* ---------- Měna dole v otevřeném menu ---------- */
+    .hn-nav-ready #navigation .navigationActions {
+        display: block !important;
+        flex: 0 0 auto !important;
+        margin: auto 0 0 0 !important;
+        padding: 16px 24px 28px !important;
+        border-top: 1px solid rgba(72, 72, 72, 0.12) !important;
+        list-style: none !important;
+    }
+    /* skryj „Přihlášení" v navigationActions (máme ikonu v liště) */
+    .hn-nav-ready #navigation .navigationActions > li:not(.ext) {
+        display: none !important;
+    }
+    .hn-nav-ready #navigation .navigationActions > li.ext > a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 12px 0 !important;
+        font-family: 'Inter', sans-serif !important;
+        font-weight: 500 !important;
+        font-size: 18px !important;
+        letter-spacing: -0.05em !important;
+        color: var(--maly-text) !important;
+        text-decoration: none !important;
+    }
+    .hn-nav-ready #navigation .navigationActions__submenu {
+        display: none !important;
+        padding: 0 0 8px 0 !important;
+        margin: 0 !important;
+        list-style: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        position: static !important;
+    }
+    .hn-nav-ready #navigation .navigationActions > li.ext.exp > .navigationActions__submenu,
+    .hn-nav-ready #navigation .navigationActions > li.ext > a[aria-expanded="true"] + .navigationActions__submenu {
+        display: block !important;
+    }
+    .hn-nav-ready #navigation .navigationActions__submenu a {
+        display: block !important;
+        padding: 8px 0 !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 16px !important;
+        color: var(--dark-grey-text) !important;
+    }
+}
+
+/* Fallback před hn-nav-ready: ať Shoptet glyph hamburgeru není kruhový blob */
 .responsive-tools > a[data-target="navigation"]:before {
     color: var(--dark-grey-text) !important;
     background-color: transparent !important;
     font-size: 1.3rem;
-}
-
-@media (max-width: 767px) {
-    #header .cart-count { top: -35px !important; }
 }
 
 /* patička */

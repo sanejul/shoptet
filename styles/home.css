@@ -8,8 +8,8 @@
    kontejner max 1312px (--content-max), vše uvnitř (nic nepřetéká),
    border-radius 0, vertikální mezera mezi sekcemi 72px.
 
-   Fáze 1 (desktop → 1080 px): nav + titulka sdílí --content-max
-   + --page-gutter. Pod 1080 / mobilní hamburger = později.
+   Desktop ≥1024: nav + titulka sdílí --content-max + --page-gutter.
+   Mobilní nav (hamburger lišta) = navigation.css pod 1024.
    ================================================================= */
 
 /* =================================================================
@@ -338,7 +338,7 @@ body.in-index .welcome > div {
 
 /* =================================================================
    FEATURE „Pořádáme" (fotka + překrytý text)
-   Absolutní pozice z Figmy přepsané na % z 1312, ať drží do 1080.
+   Absolutní pozice z Figmy přepsané na % z 1312, ať drží na desktopu.
    ================================================================= */
 .hn-feature {
     position: relative;
