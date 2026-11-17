@@ -38,6 +38,15 @@
     --red:   #e74b3b;
 }
 
+/* Mobil / tablet: žádný desktopový 64px gutter — jinak welcome-wrapper
+   mačká hero a vzniká bledý pruh vpravo. Full-bleed chrome; textový
+   inset řeší .hn-container / nav (≈20px). */
+@media (max-width: 1023px) {
+    :root {
+        --page-gutter: 0px;
+    }
+}
+
 /* =================================================================
    GLOBÁLNÍ ZÁKLAD
    ================================================================= */

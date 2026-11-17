@@ -186,11 +186,57 @@ body.in-index .welcome > div {
     letter-spacing: -0.01em !important;
 }
 
-/* Stejný boční gutter jako navigace; spodní padding ponechán. */
+/* Stejný boční gutter jako navigace; spodní padding ponechán.
+   Pod 1024 je --page-gutter: 0 (base.css) → full-bleed hero. */
 .homepage-box.welcome-wrapper {
     margin-top: 0 !important;
     padding: 0 var(--page-gutter) 38px !important;
     box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Mobil: full-bleed chrome/hero; text inset ≈20px.
+   Shoptet `.container.content-wrapper` má 10px pad → bledý pruh. */
+@media (max-width: 1023px) {
+    body.in-index #content,
+    body.in-index #content .container.content-wrapper,
+    body.in-index .content-wrapper.homepage-box,
+    body.in-index .homepage-box.welcome-wrapper,
+    body.in-index .content-wrapper-in {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Textové sekce drž í 20px; hero edge-to-edge */
+    .hn-wrapper .hn-container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    .hn-wrapper .hn-container > *:not(.hn-hero) {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        box-sizing: border-box !important;
+    }
+    .hn-hero {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    .hn-hero__bg,
+    .hn-hero img {
+        width: 100% !important;
+        max-width: none !important;
+    }
+    .hn-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
 }
 
 /* =================================================================

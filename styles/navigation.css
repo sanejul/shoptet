@@ -536,6 +536,15 @@
         --hn-tool-slot: 44px;
     }
 
+    /* Shoptet overflow + card grid můžou zúžit html na <100vw (bledý
+       pruh vpravo). Vynutíme viewport šířku; overflow-x už je hidden. */
+    html.hn-nav-ready,
+    html.hn-nav-ready body {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+
     /* Shoptet overflow „Více" hamburger — pryč vždy pod 1024 */
     .hn-nav-ready .menu-helper {
         display: none !important;
@@ -547,6 +556,8 @@
        #header — u nás je chrome sticky v toku, padding by dělal prázdný pás. */
     html.hn-nav-ready .overall-wrapper {
         padding-top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
 
     /* ---------- HORNÍ LIŠTA (64 px) ----------
@@ -559,17 +570,23 @@
         border: none !important;
         padding: 0 var(--hn-mobile-gutter) !important;
         box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 64px !important;
+        height: 64px !important;
+        overflow: visible !important;
     }
 
-    /* 3 sloupce: hamburger | logo | tools — spolehlivější než space-between
-       (ten posouval hamburger do středu kvůli abs. logu / order). */
+    /* Flex + absolutní logo uprostřed (grid dělal 2 řádky → logo pod lištou,
+       ikony nahoře). Ham vlevo, tools vpravo přes margin-left:auto. */
     .hn-nav-ready .top-navigation-bar .container {
         position: relative !important;
-        display: grid !important;
-        grid-template-columns: auto 1fr auto !important;
+        display: flex !important;
         align-items: center !important;
-        column-gap: 8px !important;
+        justify-content: flex-start !important;
         height: 64px !important;
+        min-height: 64px !important;
+        max-height: 64px !important;
         width: 100% !important;
         max-width: none !important;
         margin: 0 !important;
@@ -587,15 +604,17 @@
     /* --- Hamburger vlevo (nav.js ho přesunul jako dítě .container) ---
        Bez menu.svg (na Shoptetu často 404) — 3 čáry čistě CSS. */
     .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"] {
-        display: inline-block !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
         position: relative !important; /* zruš Shoptet absolute right:16px */
         right: auto !important;
         left: auto !important;
         top: auto !important;
-        grid-column: 1 !important;
-        justify-self: start !important;
+        order: 1 !important;
+        flex: 0 0 auto !important;
         width: 30px !important;
-        height: 18px !important;
+        height: 30px !important; /* stejný hit-box / střed jako close X */
         margin: 0 !important;
         padding: 0 !important;
         font-size: 0 !important;
@@ -635,24 +654,23 @@
         display: none !important;
     }
 
-    /* --- Logo uprostřed (grid sloupec 2) ---
+    /* --- Logo uprostřed (absolute — mimo flex flow) ---
        Shoptet/UMS na mobilu dává .site-name-wrapper { display:none } — vynutíme. */
     .hn-nav-ready .top-navigation-bar .site-name-wrapper {
         display: block !important;
         visibility: visible !important;
         opacity: 1 !important;
-        position: relative !important;
-        left: auto !important;
-        top: auto !important;
-        transform: none !important;
-        grid-column: 2 !important;
-        justify-self: center !important;
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
         margin: 0 !important;
         width: auto !important;
-        max-width: 100% !important;
+        max-width: 40% !important;
         height: auto !important;
         z-index: 1 !important;
         text-align: center !important;
+        pointer-events: auto !important;
     }
     .hn-nav-ready .top-navigation-bar .site-name {
         display: block !important;
@@ -672,7 +690,7 @@
     .hn-nav-ready .top-navigation-bar .site-name-wrapper img,
     .hn-nav-ready .top-navigation-bar .site-name img {
         display: block !important;
-        max-height: 40px !important;
+        max-height: 36px !important;
         width: auto !important;
         margin: 0 auto !important;
     }
@@ -683,11 +701,10 @@
         justify-content: flex-end !important;
         align-items: center !important;
         gap: 0 !important;
-        grid-column: 3 !important;
-        justify-self: end !important;
+        order: 3 !important;
         width: auto !important;
         flex: 0 0 auto !important;
-        margin: 0 !important;
+        margin: 0 0 0 auto !important; /* pin vpravo */
         padding: 0 !important;
     }
 
@@ -826,8 +843,9 @@
         left: 0 !important;
         right: auto !important;
         height: 100% !important;
+        height: 100dvh !important;
         width: 0 !important;
-        max-width: min(100vw, 400px) !important;
+        max-width: min(100%, 400px) !important;
         margin: 0 !important;
         padding: 0 !important;
         z-index: 1000 !important;
@@ -844,7 +862,7 @@
         box-sizing: border-box !important;
     }
     html.hn-nav-ready body.navigation-window-visible #navigation {
-        width: min(100vw, 400px) !important;
+        width: min(100%, 400px) !important;
         box-shadow: 8px 0 24px rgba(149, 157, 165, 0.2) !important;
     }
 
@@ -865,11 +883,11 @@
         box-sizing: border-box !important;
     }
 
-    /* X ve stejném místě jako hamburger (vlevo nahoře) */
+    /* X = stejný top-left jako hamburger v 64px liště (gutter + vert. střed) */
     .hn-nav-ready #navigation .navigation-close {
         display: block !important;
         position: absolute !important;
-        top: 16px !important;
+        top: 17px !important; /* (64 − 30) / 2 — střed shodný s hamburgerem */
         left: var(--hn-mobile-gutter) !important;
         right: auto !important;
         z-index: 3 !important;
@@ -1062,14 +1080,20 @@
         float: none !important;
         position: static !important;
         margin: 0 !important;
+        padding: 0 !important;
         border: none !important;
         border-top: 1px solid rgba(72, 72, 72, 0.12) !important;
         box-sizing: border-box !important;
+        list-style: none !important;
+        font-size: 0 !important; /* skryje textové uzly ", " od Shoptetu */
+        line-height: 0 !important;
     }
     .hn-nav-ready #navigation ul.menu-level-2 > li > .menu-no-image {
         display: block !important;
         width: 100% !important;
         height: auto !important;
+        font-size: 0 !important; /* skryje ", " text nodes vedle <a> */
+        line-height: 0 !important;
     }
     /* Stejný styl jako hlavní položky, odsazené doprava */
     .hn-nav-ready #navigation .menu-level-2 .menu-no-image > a,
@@ -1099,12 +1123,26 @@
         padding: 0 !important;
         position: static !important;
         width: 100% !important;
+        list-style: none !important;
+        font-size: 0 !important;
     }
     .hn-nav-ready #navigation ul.menu-level-3 > li {
         display: block !important;
         width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
         border-top: 1px solid rgba(72, 72, 72, 0.12) !important;
-        font-size: inherit !important;
+        list-style: none !important;
+        font-size: 0 !important; /* skryje čárky/pomlčky (textové uzly ", ") */
+        line-height: 0 !important;
+    }
+    .hn-nav-ready #navigation ul.menu-level-3 > li::before,
+    .hn-nav-ready #navigation ul.menu-level-3 > li::after,
+    .hn-nav-ready #navigation ul.menu-level-2 > li::before,
+    .hn-nav-ready #navigation ul.menu-level-2 > li::after {
+        content: none !important;
+        display: none !important;
     }
     .hn-nav-ready #navigation ul.menu-level-3 > li > a {
         display: flex !important;
@@ -1174,15 +1212,22 @@
         color: var(--dark-grey-text) !important;
     }
 
-    /* Telefon: fullscreen panel přes celý viewport */
+    /* Telefon: fullscreen — výslovně 100vw (left+right:0 dávalo 425px
+       kvůli Shoptet containing block / overflow). */
     @media (max-width: 767px) {
         .hn-nav-ready #navigation {
             max-width: 100vw !important;
         }
         html.hn-nav-ready body.navigation-window-visible #navigation {
+            left: 0 !important;
+            right: auto !important;
             width: 100vw !important;
             max-width: 100vw !important;
             box-shadow: none !important;
+        }
+        .hn-nav-ready #navigation .navigation-in {
+            width: 100% !important;
+            max-width: none !important;
         }
     }
 }
