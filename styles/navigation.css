@@ -560,7 +560,7 @@
         max-width: 100% !important;
     }
 
-    /* ---------- HORNÍ LIŠTA (64 px) ----------
+    /* ---------- HORNÍ LIŠTA (70 px — logo 50px + dech) ----------
        Stejný inset vlevo (hamburger) i vpravo (košík) = obsahová osa. */
     .hn-nav-ready .top-navigation-bar {
         position: sticky !important;
@@ -572,8 +572,8 @@
         box-sizing: border-box !important;
         width: 100% !important;
         max-width: 100% !important;
-        min-height: 64px !important;
-        height: 64px !important;
+        min-height: 70px !important;
+        height: 70px !important;
         overflow: visible !important;
     }
 
@@ -584,9 +584,9 @@
         display: flex !important;
         align-items: center !important;
         justify-content: flex-start !important;
-        height: 64px !important;
-        min-height: 64px !important;
-        max-height: 64px !important;
+        height: 70px !important;
+        min-height: 70px !important;
+        max-height: 70px !important;
         width: 100% !important;
         max-width: none !important;
         margin: 0 !important;
@@ -627,21 +627,26 @@
         opacity: 1 !important;
         visibility: visible !important;
     }
+    /* 18px glyph centrovaný v 30px hit-boxu (dřív 2px+shadow → opticky výš) */
     .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"]::before {
         content: "" !important;
         display: block !important;
         box-sizing: border-box !important;
         width: 30px !important;
-        height: 2px !important;
+        height: 18px !important;
         margin: 0 !important;
         padding: 0 !important;
         border: none !important;
         border-radius: 0 !important;
-        background-color: var(--dark-grey-text) !important;
-        background-image: none !important;
-        box-shadow:
-            0 8px 0 var(--dark-grey-text),
-            0 16px 0 var(--dark-grey-text) !important;
+        background-color: transparent !important;
+        background-image:
+            linear-gradient(var(--dark-grey-text, #484848), var(--dark-grey-text, #484848)),
+            linear-gradient(var(--dark-grey-text, #484848), var(--dark-grey-text, #484848)),
+            linear-gradient(var(--dark-grey-text, #484848), var(--dark-grey-text, #484848)) !important;
+        background-size: 30px 2px !important;
+        background-position: center 0, center 8px, center 16px !important;
+        background-repeat: no-repeat !important;
+        box-shadow: none !important;
         font-size: 0 !important;
         line-height: 0 !important;
         color: transparent !important;
@@ -685,17 +690,18 @@
         display: inline-flex !important;
         align-items: center !important;
         height: auto !important;
-        max-height: 48px !important;
+        max-height: 50px !important;
     }
     .hn-nav-ready .top-navigation-bar .site-name-wrapper img,
     .hn-nav-ready .top-navigation-bar .site-name img {
         display: block !important;
-        max-height: 36px !important;
+        height: 50px !important;
+        max-height: 50px !important;
         width: auto !important;
         margin: 0 auto !important;
     }
 
-    /* --- Pravé ikony: stejné hit-boxy → opticky rovnoměrné mezery --- */
+    /* --- Pravé ikony: search · login · cart (i na /kosik/ a ordering-process) --- */
     .hn-nav-ready .top-navigation-bar .container > .top-navigation-tools {
         display: flex !important;
         justify-content: flex-end !important;
@@ -706,17 +712,21 @@
         flex: 0 0 auto !important;
         margin: 0 0 0 auto !important; /* pin vpravo */
         padding: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
-    /* Shoptet schovává .responsive-tools od 768px — vynutíme */
+    /* Shoptet schovává .responsive-tools od 768 / na košíku — vynutíme */
     .hn-nav-ready .top-navigation-tools .responsive-tools {
         display: contents !important;
+        visibility: visible !important;
     }
 
-    .hn-nav-ready .top-navigation-tools .responsive-tools a[data-target="search"],
+    .hn-nav-ready .top-navigation-tools a[data-target="search"],
     .hn-nav-ready .top-navigation-tools .top-nav-button-login,
     .hn-nav-ready .top-navigation-tools .navigation-buttons,
-    .hn-nav-ready .top-navigation-tools .navigation-buttons a[data-target="cart"] {
+    .hn-nav-ready .top-navigation-tools .navigation-buttons a[data-target="cart"],
+    .hn-nav-ready .top-navigation-tools a.hn-cart-link {
         box-sizing: border-box !important;
         width: var(--hn-tool-slot) !important;
         height: var(--hn-tool-slot) !important;
@@ -731,12 +741,15 @@
         border: none !important;
         font-size: 0 !important;
         line-height: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
     }
 
-    .hn-nav-ready .top-navigation-tools .responsive-tools a[data-target="search"] {
+    .hn-nav-ready .top-navigation-tools a[data-target="search"] {
         order: 1 !important;
     }
-    .hn-nav-ready .top-navigation-tools .responsive-tools a[data-target="search"]::before {
+    .hn-nav-ready .top-navigation-tools a[data-target="search"]::before {
         content: '' !important;
         position: absolute !important;
         width: 21px !important;
@@ -748,6 +761,9 @@
         border-radius: 0 !important;
         font-size: 0 !important;
         color: transparent !important;
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
     }
 
     .hn-nav-ready .top-navigation-tools .responsive-tools a[data-target="login"],
@@ -770,13 +786,19 @@
         top: 50% !important;
         transform: translate(-50%, -50%) !important;
         background: url('/user/documents/upload/assets/icons/login.svg') center/contain no-repeat !important;
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
     }
 
     .hn-nav-ready .top-navigation-tools .navigation-buttons {
         order: 3 !important;
         float: none !important;
+        display: inline-flex !important;
+        visibility: visible !important;
     }
-    .hn-nav-ready .top-navigation-tools .navigation-buttons a.btn {
+    .hn-nav-ready .top-navigation-tools .navigation-buttons a.btn,
+    .hn-nav-ready .top-navigation-tools a.hn-cart-link {
         background: transparent !important;
         border: none !important;
         box-shadow: none !important;
@@ -797,18 +819,20 @@
     .hn-nav-ready .top-navigation-tools .navigation-buttons a[data-target="cart"] i {
         display: none !important;
     }
-    .hn-nav-ready .top-navigation-tools .navigation-buttons a[data-target="cart"]::before {
+    .hn-nav-ready .top-navigation-tools .navigation-buttons a[data-target="cart"]::before,
+    .hn-nav-ready .top-navigation-tools a.hn-cart-link::before {
         content: '' !important;
         position: absolute !important;
         width: 22px !important;
         height: 21px !important;
-        /* centrované v 44px slotu — stejné optické mezery jako search/login;
-           pravý okraj slotu drží gutter (= inset hamburgeru). */
         left: 50% !important;
         right: auto !important;
         top: 50% !important;
         transform: translate(-50%, -50%) !important;
         background: url('/user/documents/upload/assets/icons/basket.svg') center/contain no-repeat !important;
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
     }
 
     /* ---------- #header jen hostí off-canvas menu (žádná druhá lišta) ---------- */
@@ -874,7 +898,7 @@
         min-width: 0 !important;
         flex: 1 1 auto !important;
         margin: 0 !important;
-        padding: 64px var(--hn-mobile-gutter) 24px !important;
+        padding: 70px var(--hn-mobile-gutter) 24px !important;
         overflow-x: hidden !important;
         overflow-y: auto !important;
         font-size: inherit !important;
@@ -883,11 +907,11 @@
         box-sizing: border-box !important;
     }
 
-    /* X = stejný top-left jako hamburger v 64px liště (gutter + vert. střed) */
+    /* X = stejný top-left jako hamburger v 70px liště (gutter + vert. střed) */
     .hn-nav-ready #navigation .navigation-close {
         display: block !important;
         position: absolute !important;
-        top: 17px !important; /* (64 − 30) / 2 — střed shodný s hamburgerem */
+        top: 20px !important; /* (70 − 30) / 2 — střed shodný s hamburgerem */
         left: var(--hn-mobile-gutter) !important;
         right: auto !important;
         z-index: 3 !important;

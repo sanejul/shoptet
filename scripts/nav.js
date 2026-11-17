@@ -2,6 +2,8 @@
    NAV.JS — horní řada dle Figmy + mobilní accordion.
    Shoptet má logo a košík v #header; design je chce v .top-navigation-bar.
    Mobil (<1024): hamburger vlevo; šipka rozbalí podmenu, text odkazuje.
+   Na /kosik/ a ordering-process Shoptet často vynechá cart v tools —
+   doplníme odkaz; search/login drží CSS.
    ================================================================= */
 (function () {
     var MQ_DESKTOP = window.matchMedia('(min-width: 1024px)');
@@ -20,8 +22,8 @@
         if (logo && logo.parentElement !== topContainer) {
             topContainer.appendChild(logo);
         }
-        if (cart && tools && cart.parentElement !== tools) {
-            tools.insertBefore(cart, tools.firstChild);
+        if (tools) {
+            ensureTools(tools, cart);
         }
         if (hamburger && hamburger.parentElement !== topContainer) {
             topContainer.insertBefore(hamburger, topContainer.firstChild);
@@ -30,6 +32,39 @@
         document.documentElement.classList.add('hn-nav-ready');
         neutralizeMenuHelper();
         setupMobileAccordion();
+    }
+
+    /* Search + login zůstávají v DOM; cart na košíku často chybí / je prázdný. */
+    function ensureTools(tools, cartFromPage) {
+        var navButtons = tools.querySelector('.navigation-buttons');
+        if (!navButtons && cartFromPage) {
+            navButtons = cartFromPage;
+        }
+        if (!navButtons) {
+            navButtons = document.createElement('div');
+            navButtons.className = 'navigation-buttons';
+        }
+        if (navButtons.parentElement !== tools) {
+            tools.appendChild(navButtons);
+        }
+
+        var cartLink =
+            navButtons.querySelector('a[data-target="cart"]') ||
+            tools.querySelector('a[data-target="cart"]');
+        if (!cartLink) {
+            cartLink = document.createElement('a');
+            cartLink.href = '/kosik/';
+            cartLink.className = 'btn btn-icon cart-count hn-cart-link';
+            cartLink.setAttribute('data-target', 'cart');
+            cartLink.setAttribute('aria-label', 'Košík');
+            cartLink.setAttribute('data-testid', 'cartWidget');
+            navButtons.appendChild(cartLink);
+        }
+
+        // Pořadí ve flexu řídí CSS order; držme cart ve .navigation-buttons
+        if (cartLink.parentElement !== navButtons) {
+            navButtons.appendChild(cartLink);
+        }
     }
 
     function neutralizeMenuHelper() {
@@ -117,7 +152,6 @@
                     toggle(e);
                     return;
                 }
-                // Text / zbytek odkazu → jdi na URL, nenech Shoptet rozbalit
                 e.stopPropagation();
             },
             true
@@ -130,6 +164,7 @@
         helperTimer = setTimeout(function () {
             neutralizeMenuHelper();
             setupMobileAccordion();
+            build();
         }, 50);
     }
 
@@ -142,6 +177,7 @@
     window.addEventListener('load', function () {
         neutralizeMenuHelper();
         setupMobileAccordion();
+        setTimeout(build, 300);
         setTimeout(neutralizeMenuHelper, 300);
         setTimeout(setupMobileAccordion, 300);
         setTimeout(neutralizeMenuHelper, 1000);
