@@ -64,24 +64,35 @@
         box-sizing: border-box !important;
     }
 
-    /* kontakty vlevo */
-    .top-navigation-contacts {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-        margin: 0;
+    /* kontakty vlevo — Shoptet dává flex:1 1 40% → box naroste pod logo.
+       Držíme auto šířku jen podle obsahu, max do středu. */
+    .hn-nav-ready .top-navigation-contacts {
+        display: flex !important;
+        align-items: center !important;
+        gap: 30px !important;
+        margin: 0 !important;
+        flex: 0 1 auto !important;
+        flex-grow: 0 !important;
+        flex-shrink: 1 !important;
+        flex-basis: auto !important;
+        width: auto !important;
+        max-width: calc(50% - 60px) !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
     }
 
-    .top-navigation-contacts a {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
+    .hn-nav-ready .top-navigation-contacts a {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        flex: 0 0 auto !important;
         font-family: 'Fabrikat', sans-serif;
         font-size: 18px;
         line-height: 1.5;
         color: var(--dark-grey-text) !important;
         border: none !important;
         text-decoration: none;
+        white-space: nowrap !important;
     }
 
     /* content:'' !important přebije Shoptet font-glyph (.project-phone:before
@@ -116,12 +127,27 @@
         transform: translate(-50%, -50%);
         margin: 0 !important;
         width: auto !important;
-        z-index: 2;
+        z-index: 3;
+        pointer-events: auto;
     }
 
     .top-navigation-bar .site-name-wrapper img {
         max-height: 75px !important;
         width: auto;
+    }
+
+    /* Úzký desktop (1024–1279): menší mezery, ať kontakty nelezou do loga */
+    @media (max-width: 1279px) {
+        .hn-nav-ready .top-navigation-contacts {
+            gap: 16px !important;
+        }
+        .hn-nav-ready .top-navigation-contacts a {
+            font-size: 16px !important;
+            gap: 8px !important;
+        }
+        .hn-nav-ready .top-navigation-bar .container > .top-navigation-tools {
+            gap: 24px !important;
+        }
     }
 
     /* ---------- PRAVÉ IKONY ----------
@@ -314,9 +340,15 @@
         align-items: center;
         gap: 41px;
         height: 72px;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
         padding: 0 !important;
         margin: 0 !important;
         list-style: none;
+        /* Shoptet #navigation má color:white — text musí zůstat tmavý */
+        color: var(--dark-grey-text) !important;
     }
 
     /* li přes celou výšku řádku (72px) → aktivní je celé pole a dropdown
@@ -536,7 +568,8 @@
         display: none !important;
     }
 
-    /* --- Hamburger vlevo (nav.js ho přesunul jako dítě .container) --- */
+    /* --- Hamburger vlevo (nav.js ho přesunul jako dítě .container) ---
+       Bez menu.svg (na Shoptetu často 404) — 3 čáry čistě CSS. */
     .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"] {
         display: inline-block !important;
         position: relative !important; /* zruš Shoptet absolute right:16px */
@@ -551,20 +584,39 @@
         padding: 0 !important;
         font-size: 0 !important;
         line-height: 0 !important;
-        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
         border: none !important;
         z-index: 2 !important;
+        overflow: visible !important;
+        opacity: 1 !important;
+        visibility: visible !important;
     }
     .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"]::before {
-        content: '' !important;
+        content: "" !important;
         display: block !important;
+        box-sizing: border-box !important;
         width: 30px !important;
-        height: 18px !important;
-        background: url('/user/documents/upload/assets/icons/menu.svg') center/contain no-repeat !important;
+        height: 2px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
         border-radius: 0 !important;
+        background-color: var(--dark-grey-text) !important;
+        background-image: none !important;
+        box-shadow:
+            0 8px 0 var(--dark-grey-text),
+            0 16px 0 var(--dark-grey-text) !important;
         font-size: 0 !important;
         line-height: 0 !important;
         color: transparent !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    /* Shoptet glyph / kruhové pozadí na :before vypnout */
+    .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"]::after {
+        content: none !important;
+        display: none !important;
     }
 
     /* --- Logo uprostřed ---
@@ -738,7 +790,10 @@
         display: none !important;
     }
 
-    /* ---------- Off-canvas drawer (i 768–1023, kde Shoptet chce relativní menu) ---------- */
+    /* ---------- Off-canvas drawer (i 768–1023, kde Shoptet chce relativní menu) ----------
+       Shoptet #navigation má color:#fff — bez přepsání je ul „white on white"
+       v DevTools a po unveil/resize můžou položky blikat / mizet. Šířku
+       držíme na 100% (jinak flex row spočítá ~140000px). */
     .hn-nav-ready #navigation {
         position: fixed !important;
         top: 0 !important;
@@ -746,17 +801,21 @@
         left: auto !important;
         height: 100% !important;
         width: 0 !important;
+        max-width: min(100vw, 400px) !important;
         margin: 0 !important;
         padding: 0 !important;
         z-index: 1000 !important;
         overflow-x: hidden !important;
         overflow-y: auto !important;
         background: var(--white) !important;
+        background-color: var(--white) !important;
         border: none !important;
         box-shadow: none !important;
         transition: width .3s ease-out !important;
         display: flex !important;
         flex-direction: column !important;
+        color: var(--dark-grey-text) !important;
+        box-sizing: border-box !important;
     }
     html.hn-nav-ready body.navigation-window-visible #navigation {
         width: min(100vw, 400px) !important;
@@ -766,12 +825,18 @@
     .hn-nav-ready #navigation .navigation-in {
         position: static !important;
         height: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
         flex: 1 1 auto !important;
         margin: 0 !important;
         padding: 64px 24px 24px !important;
+        overflow-x: hidden !important;
         overflow-y: auto !important;
         font-size: inherit !important;
         line-height: inherit !important;
+        color: var(--dark-grey-text) !important;
+        box-sizing: border-box !important;
     }
 
     .hn-nav-ready #navigation .navigation-close {
@@ -784,24 +849,54 @@
         height: 24px !important;
         padding: 0 !important;
         cursor: pointer !important;
+        color: var(--dark-grey-text) !important;
     }
 
     .hn-nav-ready #navigation .menu-level-1 {
         display: flex !important;
         flex-direction: column !important;
+        flex-wrap: nowrap !important;
         align-items: stretch !important;
         gap: 0 !important;
         height: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
         list-style: none !important;
+        color: var(--dark-grey-text) !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        box-sizing: border-box !important;
+        transform: none !important;
+        left: auto !important;
+        right: auto !important;
     }
 
-    .hn-nav-ready #navigation .menu-level-1 > li {
+    .hn-nav-ready #navigation .menu-level-1 > li,
+    .hn-nav-ready #navigation .menu-level-1 > li.splitted {
         display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
         height: auto !important;
+        float: none !important;
+        position: relative !important;
         border: none !important;
         border-bottom: 1px solid rgba(72, 72, 72, 0.12) !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        box-sizing: border-box !important;
+    }
+
+    .hn-nav-ready #navigation .menu-level-1 > li > a,
+    .hn-nav-ready #navigation .menu-level-1 > li > a b,
+    .hn-nav-ready #navigation .menu-level-1 > li > a span {
+        color: var(--dark-grey-text) !important;
+        -webkit-text-fill-color: var(--dark-grey-text) !important;
+        opacity: 1 !important;
+        visibility: visible !important;
     }
 
     .hn-nav-ready #navigation .menu-level-1 > li > a {
@@ -809,6 +904,8 @@
         align-items: center !important;
         justify-content: space-between !important;
         gap: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
         height: auto !important;
         padding: 18px 0 !important;
         font-family: 'Fabrikat', sans-serif !important;
@@ -816,15 +913,17 @@
         line-height: 1.5 !important;
         font-weight: 400 !important;
         text-transform: none !important;
-        color: var(--dark-grey-text) !important;
         background: transparent !important;
+        box-sizing: border-box !important;
     }
     .hn-nav-ready #navigation .menu-level-1 > li > a b {
         font-weight: 400 !important;
     }
     .hn-nav-ready #navigation .menu-level-1 > li > a:hover,
-    .hn-nav-ready #navigation .menu-level-1 > li > a:hover b {
+    .hn-nav-ready #navigation .menu-level-1 > li > a:hover b,
+    .hn-nav-ready #navigation .menu-level-1 > li > a:hover span {
         color: var(--rtenka) !important;
+        -webkit-text-fill-color: var(--rtenka) !important;
     }
 
     /* Figma header nemá „Konzultace" */
@@ -919,7 +1018,16 @@
         font-size: 18px !important;
         letter-spacing: -0.05em !important;
         color: var(--maly-text) !important;
+        -webkit-text-fill-color: var(--maly-text) !important;
         text-decoration: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    .hn-nav-ready #navigation .navigationActions > li.ext > a span {
+        color: var(--maly-text) !important;
+        -webkit-text-fill-color: var(--maly-text) !important;
+        opacity: 1 !important;
+        visibility: visible !important;
     }
     .hn-nav-ready #navigation .navigationActions__submenu {
         display: none !important;
