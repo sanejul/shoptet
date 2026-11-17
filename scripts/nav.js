@@ -1,13 +1,11 @@
 /* =================================================================
-   NAV.JS — poskládá horní řadu navigace dle Figmy.
-   Shoptet má logo a košík v samostatném #header řádku; design je chce
-   v horní liště (.top-navigation-bar) spolu s kontakty a ikonami.
-   CSS neumí přesunout prvek do jiného kontejneru → uděláme to zde.
-
-   Mobil (<1024): hamburger vlevo v liště (ne floating / menu-helper).
-   Nahrát do správce souborů a připojit přes <script src=...> v hlavičce.
+   NAV.JS — horní řada dle Figmy + mobilní accordion.
+   Shoptet má logo a košík v #header; design je chce v .top-navigation-bar.
+   Mobil (<1024): hamburger vlevo; šipka rozbalí podmenu, text odkazuje.
    ================================================================= */
 (function () {
+    var MQ_DESKTOP = window.matchMedia('(min-width: 1024px)');
+
     function build() {
         var topContainer = document.querySelector('.top-navigation-bar .container');
         if (!topContainer) return;
@@ -19,26 +17,21 @@
             '.top-navigation-bar a[data-target="navigation"]'
         );
 
-        // Logo doprostřed horní lišty
         if (logo && logo.parentElement !== topContainer) {
             topContainer.appendChild(logo);
         }
-        // Košík mezi pravé ikony (na začátek nástrojů)
         if (cart && tools && cart.parentElement !== tools) {
             tools.insertBefore(cart, tools.firstChild);
         }
-        // Hamburger jako přímý potomek lišty (vlevo na mobilu; desktop CSS skryje)
         if (hamburger && hamburger.parentElement !== topContainer) {
             topContainer.insertBefore(hamburger, topContainer.firstChild);
         }
 
         document.documentElement.classList.add('hn-nav-ready');
         neutralizeMenuHelper();
+        setupMobileAccordion();
     }
 
-    /* Shoptet menu-helper při úzkém desktopu „splítne" položky (class splitted
-       + visibility:hidden) a ukáže floating „Více" hamburger. My helper
-       nepoužíváme — položky vrátíme a helper držíme pryč. */
     function neutralizeMenuHelper() {
         var helper = document.querySelector('#header .menu-helper');
         if (helper) {
@@ -52,10 +45,92 @@
         }
     }
 
+    /* Šipka zůstává v <a> (desktop layout). Mobil:
+       klik na .submenu-arrow → toggle; klik na text → navigace. */
+    function setupMobileAccordion() {
+        var list = document.querySelector('#navigation .menu-level-1');
+        if (!list) return;
+
+        var items = list.querySelectorAll(':scope > li');
+        for (var i = 0; i < items.length; i++) {
+            wireAccordionItem(items[i]);
+        }
+    }
+
+    function wireAccordionItem(li) {
+        if (li.dataset.hnAccWired === '1') return;
+        var link = li.querySelector(':scope > a');
+        var sub = li.querySelector(':scope > ul.menu-level-2');
+        if (!link || !sub) return;
+        li.dataset.hnAccWired = '1';
+
+        var arrow = link.querySelector('.submenu-arrow');
+        if (!arrow) {
+            arrow = document.createElement('span');
+            arrow.className = 'submenu-arrow';
+            link.appendChild(arrow);
+        }
+        arrow.classList.add('hn-submenu-toggle');
+        arrow.setAttribute('role', 'button');
+        arrow.setAttribute('tabindex', '0');
+        arrow.setAttribute('aria-label', 'Rozbalit podmenu');
+
+        function setOpen(open) {
+            if (open) li.classList.add('exp');
+            else li.classList.remove('exp');
+            link.setAttribute('aria-expanded', open ? 'true' : 'false');
+            arrow.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        function toggle(e) {
+            if (MQ_DESKTOP.matches) return;
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            }
+            var willOpen = !li.classList.contains('exp');
+            var siblings = li.parentElement
+                ? li.parentElement.querySelectorAll(':scope > li.exp')
+                : [];
+            for (var s = 0; s < siblings.length; s++) {
+                if (siblings[s] !== li) {
+                    siblings[s].classList.remove('exp');
+                    var sa = siblings[s].querySelector(':scope > a');
+                    if (sa) sa.setAttribute('aria-expanded', 'false');
+                }
+            }
+            setOpen(willOpen);
+        }
+
+        arrow.addEventListener('click', toggle);
+        arrow.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') toggle(e);
+        });
+
+        // Capture: šipka = accordion; text = navigace (zastav Shoptet toggle)
+        link.addEventListener(
+            'click',
+            function (e) {
+                if (MQ_DESKTOP.matches) return;
+                if (e.target.closest('.submenu-arrow, .hn-submenu-toggle')) {
+                    toggle(e);
+                    return;
+                }
+                // Text / zbytek odkazu → jdi na URL, nenech Shoptet rozbalit
+                e.stopPropagation();
+            },
+            true
+        );
+    }
+
     var helperTimer;
     function scheduleNeutralize() {
         clearTimeout(helperTimer);
-        helperTimer = setTimeout(neutralizeMenuHelper, 50);
+        helperTimer = setTimeout(function () {
+            neutralizeMenuHelper();
+            setupMobileAccordion();
+        }, 50);
     }
 
     if (document.readyState !== 'loading') {
@@ -64,10 +139,11 @@
         document.addEventListener('DOMContentLoaded', build);
     }
     window.addEventListener('resize', scheduleNeutralize);
-    // Shoptet split běží po loadu / po layoutech
     window.addEventListener('load', function () {
         neutralizeMenuHelper();
+        setupMobileAccordion();
         setTimeout(neutralizeMenuHelper, 300);
+        setTimeout(setupMobileAccordion, 300);
         setTimeout(neutralizeMenuHelper, 1000);
     });
 })();
