@@ -601,20 +601,20 @@
         display: none !important;
     }
 
-    /* --- Hamburger vlevo (nav.js ho přesunul jako dítě .container) ---
-       Bez menu.svg (na Shoptetu často 404) — 3 čáry čistě CSS. */
+    /* --- Hamburger vlevo — stejný 44px slot + abs. střed glyphu jako tools ---
+       (flex+static ::before držel čáry opticky výš než search/login/cart). */
     .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"] {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
+        display: block !important;
         position: relative !important; /* zruš Shoptet absolute right:16px */
         right: auto !important;
         left: auto !important;
         top: auto !important;
+        bottom: auto !important;
         order: 1 !important;
-        flex: 0 0 auto !important;
-        width: 30px !important;
-        height: 30px !important; /* stejný hit-box / střed jako close X */
+        flex: 0 0 var(--hn-tool-slot) !important;
+        align-self: center !important;
+        width: var(--hn-tool-slot) !important;
+        height: var(--hn-tool-slot) !important;
         margin: 0 !important;
         padding: 0 !important;
         font-size: 0 !important;
@@ -627,9 +627,13 @@
         opacity: 1 !important;
         visibility: visible !important;
     }
-    /* 18px glyph centrovaný v 30px hit-boxu (dřív 2px+shadow → opticky výš) */
+    /* 18×30 glyph absolutně ve středu 44×44 slotu (= search/login/cart) */
     .hn-nav-ready .top-navigation-bar .container > a[data-target="navigation"]::before {
         content: "" !important;
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
         display: block !important;
         box-sizing: border-box !important;
         width: 30px !important;
@@ -672,10 +676,13 @@
         margin: 0 !important;
         width: auto !important;
         max-width: 40% !important;
-        height: auto !important;
+        height: 50px !important; /* = img — ať mid Y = 35 v 70px baru */
         z-index: 1 !important;
         text-align: center !important;
         pointer-events: auto !important;
+        line-height: 0 !important;
+        font-size: 0 !important;
+        overflow: hidden !important;
     }
     .hn-nav-ready .top-navigation-bar .site-name {
         display: block !important;
@@ -685,12 +692,14 @@
         transform: none !important;
         max-width: none !important;
         margin: 0 !important;
+        height: 50px !important;
+        line-height: 0 !important;
     }
     .hn-nav-ready .top-navigation-bar .site-name > a {
-        display: inline-flex !important;
-        align-items: center !important;
-        height: auto !important;
+        display: block !important;
+        height: 50px !important;
         max-height: 50px !important;
+        line-height: 0 !important;
     }
     .hn-nav-ready .top-navigation-bar .site-name-wrapper img,
     .hn-nav-ready .top-navigation-bar .site-name img {
@@ -907,16 +916,16 @@
         box-sizing: border-box !important;
     }
 
-    /* X = stejný top-left jako hamburger v 70px liště (gutter + vert. střed) */
+    /* X = střed Y shodný s hamburgerem (44px slot → top (70−44)/2 = 13) */
     .hn-nav-ready #navigation .navigation-close {
         display: block !important;
         position: absolute !important;
-        top: 20px !important; /* (70 − 30) / 2 — střed shodný s hamburgerem */
+        top: 13px !important;
         left: var(--hn-mobile-gutter) !important;
         right: auto !important;
         z-index: 3 !important;
-        width: 30px !important;
-        height: 30px !important;
+        width: 44px !important;
+        height: 44px !important;
         padding: 0 !important;
         margin: 0 !important;
         cursor: pointer !important;

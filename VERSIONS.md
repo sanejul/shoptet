@@ -9,22 +9,23 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 | `styles/fonts.css` | `/user/documents/upload/styles/fonts.css` | `3` | |
 | `styles/base.css` | `/user/documents/upload/styles/base.css` | `5` | |
 | `styles/home.css` | `/user/documents/upload/styles/home.css` | `7` | |
-| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `18` | **re-upload** → bump to **`19`** (logo 50px, ham align, cart tools) |
+| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `18` | **re-upload** → bump to **`20`** (ham/logo/tools exact mid-Y) |
 | `styles/style.css` | `/user/documents/upload/styles/style.css` | `50` | |
 | `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | _(missing `?v=`)_ | **re-upload** → add **`?v=2`** (ensure cart link on /kosik/) |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
-## Next upload (header polish 2026-11-17c)
+## Next upload (header mid-Y fix 2026-11-17c)
 
 1. Replace `styles/navigation.css` + `scripts/nav.js` (delete then upload).
-2. Záhlaví: `navigation.css?v=19`; `nav.js?v=2`.
+2. Záhlaví: `navigation.css?v=20`; `nav.js?v=2`.
 3. Hard refresh https://759082.myshoptet.com/ and `/kosik/`.
 
 ## History
 
 | Date | Change |
 |------|--------|
+| 2026-11-17 | Ham/logo/tools exact vertical mid (44px slot + abs glyph) → css→20. |
 | 2026-11-17 | Header: logo 50px, ham optical center, cart/search on /kosik/ → css→19, nav.js→2. |
 | 2026-11-17 | Live bugs: kill 64px mobile gutter, fullscreen menu, hide submenu commas, restore header → base→5, home→7, css→18. |
 | 2026-11-17 | UX: left/fullscreen drawer, close X, accordion + arrow split, gutters → css→17, nav.js→2. |
