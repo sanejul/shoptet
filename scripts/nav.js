@@ -8,7 +8,29 @@
 (function () {
     var MQ_DESKTOP = window.matchMedia('(min-width: 1024px)');
 
+    /* Homepage = / or index. Subpages get html.hn-subpage so desktop CSS
+       can draw the hairline under the bottom nav row. */
+    function isHomepage() {
+        var path = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+        if (path === '/' || path === '/index' || path === '/index.php' || path === '/index.html') {
+            return true;
+        }
+        return !!(document.body && document.body.classList.contains('in-index'));
+    }
+
+    function markPageKind() {
+        var root = document.documentElement;
+        if (isHomepage()) {
+            root.classList.remove('hn-subpage');
+            root.classList.add('hn-homepage');
+        } else {
+            root.classList.add('hn-subpage');
+            root.classList.remove('hn-homepage');
+        }
+    }
+
     function build() {
+        markPageKind();
         var topContainer = document.querySelector('.top-navigation-bar .container');
         if (!topContainer) return;
 
@@ -169,9 +191,13 @@
     }
 
     if (document.readyState !== 'loading') {
+        markPageKind();
         build();
     } else {
-        document.addEventListener('DOMContentLoaded', build);
+        document.addEventListener('DOMContentLoaded', function () {
+            markPageKind();
+            build();
+        });
     }
     window.addEventListener('resize', scheduleNeutralize);
     window.addEventListener('load', function () {

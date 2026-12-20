@@ -326,6 +326,11 @@
         padding: 0 !important;
         box-sizing: border-box !important;
     }
+    /* Subpages only: same hairline as under the top header bar.
+       Homepage stays open. Class is set by nav.js from the URL. */
+    html.hn-subpage.hn-nav-ready #header .navigation-wrapper {
+        border-bottom: 1px solid var(--dark-grey-text) !important;
+    }
     .hn-nav-ready #header .header-top { display: none !important; }
 
     #navigation {
