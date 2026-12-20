@@ -331,6 +331,42 @@
     html.hn-subpage.hn-nav-ready #header .navigation-wrapper {
         border-bottom: 1px solid var(--dark-grey-text) !important;
     }
+    /* Non-homepage content uses the same column as the nav:
+       page gutter + --content-max. Homepage keeps its own .hn-container.
+       Shoptet #content-wrapper.container otherwise sits 3.5px in from the header. */
+    body:not(.in-index) #content-wrapper.container,
+    body:not(.in-index) #content-wrapper {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+    body:not(.in-index) #content {
+        width: 100% !important;
+        max-width: calc(var(--content-max) + (2 * var(--page-gutter))) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: var(--page-gutter) !important;
+        padding-right: var(--page-gutter) !important;
+        box-sizing: border-box !important;
+        float: none !important;
+    }
+    /* Bootstrap rows pull outside the padded column; keep their edges on the nav. */
+    body:not(.in-index) #content .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    /* Text, blog and account pages cap .content-inner at 800px. */
+    body:not(.in-index) #content .content-inner {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
     .hn-nav-ready #header .header-top { display: none !important; }
 
     #navigation {

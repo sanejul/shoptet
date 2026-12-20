@@ -9,24 +9,25 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 | `styles/fonts.css` | `/user/documents/upload/styles/fonts.css` | `3` | |
 | `styles/base.css` | `/user/documents/upload/styles/base.css` | `5` | |
 | `styles/home.css` | `/user/documents/upload/styles/home.css` | `9` | |
-| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `21` | **re-upload** → bump to **`22`** (subpage bottom-nav hairline) |
+| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `22` | **re-upload** → bump to **`23`** (subpage content width = nav) |
 | `styles/style.css` | `/user/documents/upload/styles/style.css` | `51` | |
-| `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `2` | **re-upload** → bump to **`3`** (sets `html.hn-subpage` off the URL) |
+| `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
-## Next upload (subpage nav line 2026-12-20)
+## Next upload (subpage content width 2026-12-20)
 
-1. Replace `styles/navigation.css` and `scripts/nav.js` (delete then upload).
-2. Záhlaví: `navigation.css?v=22`, `nav.js?v=3`.
-3. Hard refresh a category page and the homepage.
+1. Replace `styles/navigation.css` (delete then upload).
+2. Záhlaví: `navigation.css?v=23`.
+3. Hard refresh homepage, a category, a product, and the cart.
 
-Homepage must stay without the bottom-nav line. Mobile &lt;1024 is unchanged.
+Desktop subpage content should share the nav left/right edges. Homepage and mobile stay as they are.
 
 ## History
 
 | Date | Change |
 |------|--------|
+| 2026-12-20 | Desktop subpage content width matches nav column → navigation.css→23. |
 | 2026-12-20 | Desktop subpage hairline under bottom nav → navigation.css→22, nav.js→3. |
 | 2026-12-20 | Restore full-width split hairlines; enlarge category arrow hit area → home→9. |
 | 2026-12-20 | Homepage Figma match: hero wordmark text, card arrows 2px links, split photo flush, Pořádáme + CTA → home→8, banner paste. |
