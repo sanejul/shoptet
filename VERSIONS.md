@@ -8,24 +8,26 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 |------|-----------|--------------|--------|
 | `styles/fonts.css` | `/user/documents/upload/styles/fonts.css` | `3` | |
 | `styles/base.css` | `/user/documents/upload/styles/base.css` | `5` | |
-| `styles/home.css` | `/user/documents/upload/styles/home.css` | `7` | **re-upload** → bump to **`8`** (homepage Figma match) |
+| `styles/home.css` | `/user/documents/upload/styles/home.css` | `8` | **re-upload** → bump to **`9`** (full-width hairlines + arrow hit area) |
 | `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `21` | |
 | `styles/style.css` | `/user/documents/upload/styles/style.css` | `50` | |
 | `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `2` | |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
-## Next upload (homepage Figma 2026-12-20)
+## Next upload (homepage follow-up 2026-12-20)
 
-1. Paste `banner.html` into homepage **textový banner** (wordmark as text, category arrows as `href="#"`, Pořádáme / CTA copy).
-2. Replace `styles/home.css` (delete then upload).
-3. Záhlaví: `home.css?v=8`.
-4. Hard refresh https://759082.myshoptet.com/
+1. Replace `styles/home.css` (delete then upload).
+2. Záhlaví: `home.css?v=9`.
+3. Hard refresh https://759082.myshoptet.com/
+
+`banner.html` does not need another paste for this follow-up.
 
 ## History
 
 | Date | Change |
 |------|--------|
+| 2026-12-20 | Restore full-width split hairlines; enlarge category arrow hit area → home→9. |
 | 2026-12-20 | Homepage Figma match: hero wordmark text, card arrows 2px links, split photo flush, Pořádáme + CTA → home→8, banner paste. |
 | 2026-11-22 | Hide all `ul.menu-level-3` desktop + mobile → css→21. |
 | 2026-11-17 | Ham/logo/tools exact vertical mid (44px slot + abs glyph) → css→20. |
