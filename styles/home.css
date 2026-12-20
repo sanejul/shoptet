@@ -95,21 +95,33 @@ body.in-index .welcome > div {
     align-items: flex-start;
     gap: 8px;
     width: 166px;
-    text-decoration: none;
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+.hn-btn:hover,
+.hn-btn:focus,
+.hn-btn:visited,
+.hn-btn .hn-btn__label,
+.hn-btn:hover .hn-btn__label,
+.hn-btn:focus .hn-btn__label {
+    text-decoration: none !important;
+    border-bottom: none !important;
 }
 
 .hn-btn__label {
     font-family: 'Fabrikat Medium', sans-serif;
-    font-size: 20px;
-    line-height: 1.2;
+    font-size: 20.2px;
+    line-height: 33.6px;
     text-transform: lowercase;
     color: var(--rtenka);
+    text-decoration: none !important;
 }
 
 .hn-btn__line {
     position: relative;
     width: 100%;
-    height: 1px;
+    height: 2px;
     background: var(--rtenka);
     transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -119,10 +131,10 @@ body.in-index .welcome > div {
     position: absolute;
     right: 0;
     top: 50%;
-    width: 8px;
-    height: 8px;
-    border-top: 1px solid var(--rtenka);
-    border-right: 1px solid var(--rtenka);
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid var(--rtenka);
+    border-right: 2px solid var(--rtenka);
     transform: translateY(-50%) rotate(45deg);
 }
 
@@ -169,7 +181,16 @@ body.in-index .welcome > div {
     left: 46px;
     top: 187px;
     width: 380px;
-    height: auto;
+    height: 219px;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--white);
+    font-family: 'Fabrikat Black', sans-serif !important;
+    /* Figma wordmark is outlined in a 380×219 box; 145/109.5 fills that lockup. */
+    font-size: 145px !important;
+    line-height: 109.5px !important;
+    letter-spacing: -0.01em !important;
+    font-weight: 400 !important;
 }
 
 .hn-hero__claim {
@@ -233,6 +254,12 @@ body.in-index .welcome > div {
         width: 100% !important;
         max-width: none !important;
     }
+    .hn-hero__wordmark {
+        width: min(380px, calc(100% - 46px));
+        height: auto;
+        font-size: clamp(72px, 28vw, 145px) !important;
+        line-height: 0.76 !important;
+    }
     .hn-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 16px !important;
@@ -282,8 +309,16 @@ body.in-index .welcome > div {
     top: 24px;
     left: 29px;
     right: 24px;
-    color: var(--white);
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--white) !important;
+    line-height: 44px !important;
 }
+
+.hn-card--hydratace .hn-card__title { left: 29px; }
+.hn-card--objem .hn-card__title { left: 23.76px; }
+.hn-card--uhlazeni .hn-card__title { left: 26.13px; }
+.hn-card--cistota .hn-card__title { left: 29.46px; }
 
 .hn-card__desc {
     margin: 0;
@@ -313,21 +348,30 @@ body.in-index .welcome > div {
 .hn-card__arrow {
     display: block;
     width: 166px;
-    height: 1px;
+    height: 2px;
     background: var(--rtenka);
     position: relative;
+    text-decoration: none !important;
+    border: none !important;
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.hn-card__arrow:hover,
+.hn-card__arrow:focus,
+.hn-card__arrow:visited {
+    text-decoration: none !important;
 }
 .hn-card__arrow::after {
     content: '';
     position: absolute;
     right: 0;
     top: 50%;
-    width: 8px;
-    height: 8px;
-    border-top: 1px solid var(--rtenka);
-    border-right: 1px solid var(--rtenka);
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid var(--rtenka);
+    border-right: 2px solid var(--rtenka);
     transform: translateY(-50%) rotate(45deg);
 }
+.hn-card__arrow:hover { width: 207px; }
 /* když Shoptet ořízne obal karty, desc/šipka jsou sourozenci media */
 .hn-cards > .hn-card__desc { margin-top: 32px; }
 .hn-cards > .hn-card__arrow { margin-top: 32px; }
@@ -350,7 +394,7 @@ body.in-index .welcome > div {
 .hn-split {
     display: flex;
     gap: clamp(48px, 11%, 144px); /* 144/1312 ≈ 11 % šířky řádku */
-    align-items: flex-start;
+    align-items: flex-start !important;
 }
 
 .hn-split--reversed { flex-direction: row-reverse; }
@@ -359,10 +403,17 @@ body.in-index .welcome > div {
     flex: 1 1 48.78%; /* 640/1312 */
     max-width: none;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
 }
 .hn-split__media {
     flex: 1 1 40.24%; /* 528/1312 */
     min-width: 0;
+    align-self: flex-start !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 .hn-split__media img {
@@ -370,16 +421,19 @@ body.in-index .welcome > div {
     height: auto;
     aspect-ratio: 528 / 376;
     object-fit: cover;
+    margin: 0 !important;
+    display: block;
 }
 
 .hn-split__title {
+    margin: 0 !important;
     padding-top: 32px;
     border-top: 1px solid var(--dark-grey-text);
 }
 
 .hn-split__text {
-    margin: 24px 0 32px;
-    color: var(--dark-grey-text);
+    margin: 0;
+    color: #828282;
 }
 
 /* =================================================================
@@ -400,25 +454,39 @@ body.in-index .welcome > div {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center bottom;
 }
 
 .hn-feature__title {
     position: absolute;
-    left: clamp(24px, 3.05%, 40px); /* 40/1312 */
-    top: 42px;
+    left: 40.11px;
+    top: 42.03px;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 .hn-feature__panel {
     position: absolute;
-    left: 51.37%; /* 674/1312 */
-    top: 142px;
-    width: 41.31%; /* 542/1312 */
-    max-width: 542px;
+    left: 51.43%; /* 674.8/1312 */
+    top: 142.29px;
+    width: 41.27%; /* 541.442/1312 */
+    max-width: 541.442px;
+}
+
+.hn-feature__heading,
+.hn-feature__panel h3 {
+    margin: 0 0 17.17px !important;
+    padding: 0 !important;
+    color: var(--white) !important;
 }
 
 .hn-feature__text {
-    margin-top: 16px;
-    color: var(--white);
+    margin: 0;
+    color: var(--white) !important;
+}
+
+.hn-feature__text + .hn-feature__text {
+    margin-top: 0;
 }
 
 /* =================================================================
@@ -457,10 +525,25 @@ body.in-index .welcome > div {
     left: 53px;
     top: 458px;
     max-width: 512px;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--white) !important;
+    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-size: 36px !important;
+    line-height: 44px !important;
+    letter-spacing: -0.01em !important;
+    font-weight: 400 !important;
 }
 
 .hn-cta__btn {
     position: absolute;
     left: 53px;
-    top: 690px;
+    top: 681px;
+}
+
+.hn-cta__btn .hn-btn__label {
+    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-size: 20.2px;
+    line-height: 33.6px;
+    color: var(--white);
 }
