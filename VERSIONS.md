@@ -8,12 +8,20 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 |------|-----------|--------------|--------|
 | `styles/fonts.css` | `/user/documents/upload/styles/fonts.css` | `3` | |
 | `styles/base.css` | `/user/documents/upload/styles/base.css` | `5` | |
-| `styles/home.css` | `/user/documents/upload/styles/home.css` | `9` | |
+| `styles/home.css` | `/user/documents/upload/styles/home.css` | `9` | **re-upload** → bump to **`10`** (mobile card grid + Pořádáme width) |
 | `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `22` | **re-upload** → bump to **`23`** (subpage content width = nav) |
 | `styles/style.css` | `/user/documents/upload/styles/style.css` | `51` | |
 | `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
+
+## Next upload (homepage mobile grid 2026-12-21)
+
+1. Replace `styles/home.css` (delete then upload).
+2. Záhlaví: `home.css?v=10`.
+3. Hard refresh homepage below 1024px and at 1024px+.
+
+Cards Hydratace / Objem / Uhlazení / Čistota should form a regular 2×2 grid below 1024. Banner Pořádáme should share the page content width. Desktop from 1024px stays as it is.
 
 ## Next upload (subpage content width 2026-12-20)
 
@@ -27,6 +35,7 @@ Desktop subpage content should share the nav left/right edges. Homepage and mobi
 
 | Date | Change |
 |------|--------|
+| 2026-12-21 | Homepage below 1024: equal 2×2 cards, Pořádáme content width → home.css→10. |
 | 2026-12-20 | Desktop subpage content width matches nav column → navigation.css→23. |
 | 2026-12-20 | Desktop subpage hairline under bottom nav → navigation.css→22, nav.js→3. |
 | 2026-12-20 | Restore full-width split hairlines; enlarge category arrow hit area → home→9. |
