@@ -21,7 +21,7 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 2. Záhlaví: `home.css?v=10`.
 3. Hard refresh homepage below 1024px and at 1024px+.
 
-Cards Hydratace / Objem / Uhlazení / Čistota should form a regular 2×2 grid below 1024. Banner Pořádáme should share the page content width. Desktop from 1024px stays as it is.
+Cards Hydratace / Objem / Uhlazení / Čistota should form a regular 2×2 grid below 1024. Banner Pořádáme should share the page content width, with Figma inner padding so the paragraph does not run to the banner edge. Desktop from 1024px stays as it is.
 
 ## Next upload (subpage content width 2026-12-20)
 

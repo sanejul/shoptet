@@ -617,14 +617,18 @@ body.in-index .welcome > div {
         max-width: min(166px, 100%);
     }
 
-    /* Padding na sekci nechá fotku edge-to-edge; šířku řídí margin. */
+    /* Stejná šířka jako ostatní obsah (20px). Uvnitř banneru padding
+       z mobilní Figmy 723:2300: text vlevo 16, odstavec končí ~32 px
+       před pravým okrajem, nahoře 21, dole místo pod posledním řádkem.
+       Šířka textu 313 px = sloupec z Figmy, ať řádky na tabletu
+       nepřetékají přes celý banner. */
     .hn-wrapper .hn-container > .hn-feature {
         box-sizing: border-box !important;
         width: calc(100% - 40px) !important;
         max-width: none !important;
         margin-left: 20px !important;
         margin-right: 20px !important;
-        padding: 28px 20px 24px !important;
+        padding: 21px 32px 48px 16px !important;
         height: auto !important;
         min-height: 361px;
         display: flex;
@@ -644,6 +648,7 @@ body.in-index .welcome > div {
         left: auto;
         top: auto;
         width: 100%;
+        max-width: 328px;
         font-size: 28px !important;
         line-height: 36px !important;
     }
@@ -654,7 +659,7 @@ body.in-index .welcome > div {
         left: auto;
         top: auto;
         width: 100% !important;
-        max-width: none !important;
+        max-width: 328px !important;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -671,7 +676,7 @@ body.in-index .welcome > div {
 
     .hn-feature__text {
         width: 100%;
-        max-width: 100%;
+        max-width: 313px;
         font-size: 15px !important;
         line-height: 1.6 !important;
     }
