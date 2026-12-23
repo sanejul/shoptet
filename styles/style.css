@@ -53,13 +53,20 @@
 /* =================================================================
    PRODUKTY (výpisy, kategorie)
    ================================================================= */
+
+.breadcrumbs-wrapper {
+    display: none;
+}
+
 .p .name {
     color: var(--dark) !important;
 }
 
 .products-block.products .p .name {
+    font-family: 'Fabrikat Medium', sans-serif !important;
     margin-bottom: 0 !important;
     align-content: center;
+    font-size: 1.7rem;
 }
 
 .p-in {
@@ -75,8 +82,9 @@
 }
 
 .products-block.products .p .price strong {
-    font-size: 0.8rem;
+    font-size: 1.5rem;
     color: var(--gray) !important;
+    font-family: 'Fabrikat Regular', sans-serif !important;
 }
 
 .products-block.products .p .name {
