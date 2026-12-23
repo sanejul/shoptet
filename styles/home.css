@@ -158,12 +158,17 @@ body.in-index .welcome > div {
     overflow: hidden;
 }
 
+.hn-hero__picture,
 .hn-hero__bg {
     position: absolute;
     inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
+}
+.hn-hero__bg {
     object-fit: cover;
+    object-position: center;
 }
 
 .hn-hero__title {
@@ -217,8 +222,8 @@ body.in-index .welcome > div {
     max-width: 100% !important;
 }
 
-/* Mobil: full-bleed chrome/hero; text inset ≈20px.
-   Shoptet `.container.content-wrapper` má 10px pad → bledý pruh. */
+/* Mobil: chrome bez desktop gutteru. Hero má v exportu stejný 16px inset
+   jako ostatní bannery. Detailní layout je v bloku na konci souboru. */
 @media (max-width: 1023px) {
     body.in-index #content,
     body.in-index #content .container.content-wrapper,
@@ -233,36 +238,26 @@ body.in-index .welcome > div {
         max-width: 100% !important;
     }
 
-    /* Textové sekce drž í 20px; hero edge-to-edge */
     .hn-wrapper .hn-container {
         padding-left: 0 !important;
         padding-right: 0 !important;
     }
-    .hn-wrapper .hn-container > *:not(.hn-hero) {
-        padding-left: 20px !important;
-        padding-right: 20px !important;
-        box-sizing: border-box !important;
-    }
-    .hn-hero {
-        width: 100% !important;
+    .hn-wrapper .hn-container > .hn-hero {
+        width: calc(100% - 32px) !important;
         max-width: none !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
+        margin-left: 16px !important;
+        margin-right: 16px !important;
     }
+    .hn-hero__picture,
     .hn-hero__bg,
     .hn-hero img {
         width: 100% !important;
         max-width: none !important;
+        height: 100% !important;
     }
-    .hn-hero__wordmark {
-        width: min(380px, calc(100% - 46px));
-        height: auto;
-        font-size: clamp(72px, 28vw, 145px) !important;
-        line-height: 0.76 !important;
-    }
-    .hn-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 16px !important;
+    .hn-hero__bg {
+        object-fit: cover;
+        object-position: center;
     }
 }
 
@@ -385,6 +380,7 @@ body.in-index .welcome > div {
    BANNERY S TEXTEM (text je součástí obrázku)
    ================================================================= */
 .hn-banner { width: 100%; height: auto; }
+.hn-banner-picture { display: block; width: 100%; }
 
 /* =================================================================
    SPLIT SEKCE (text + obrázek + odkaz)
@@ -556,24 +552,82 @@ body.in-index .welcome > div {
 }
 
 /* =================================================================
-   MOBIL / TABLET < 1024 — musí přebít desktopová pravidla výše
-   Karty: 2×2, stejná šířka i výška fotek (object-fit: cover).
-   Pořádáme: stejná šířka jako ostatní obsah, text uvnitř banneru.
+   MOBIL / TABLET < 1024 — Figma „iPhone 16 - Home page - finalni texty"
+   Spec: 3x PNG haaro-zadani/mobile-final-2.png (1179×31927).
    Desktop ≥1024 zůstává beze změny (tento blok se neuplatní).
    ================================================================= */
 @media (max-width: 1023px) {
-    .hn-cards {
-        justify-items: stretch !important;
-        align-items: stretch;
+    .hn-wrapper .br-desktop { display: none; }
+    .hn-wrapper .br-mobile { display: inline; }
+    .hn-card__desc .br-desktop { display: inline; }
+
+    .hn-wrapper .hn-container > *:not(.hn-hero):not(.hn-feature):not(.hn-cta) {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        box-sizing: border-box !important;
+    }
+    .hn-wrapper .hn-container > .hn-hero,
+    .hn-wrapper .hn-container > .hn-feature,
+    .hn-wrapper .hn-container > .hn-cta {
+        width: calc(100% - 32px) !important;
+        max-width: none !important;
+        margin-left: 16px !important;
+        margin-right: 16px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
     }
 
+    .hn-container > * + * { margin-top: 56px; }
+
+    /* 1) HERO — inset 16, 361×480, text ~20 px uvnitř fotky */
+    .hn-hero {
+        height: 480px;
+    }
+    .hn-hero__title {
+        left: 21px;
+        top: 24px;
+        max-width: calc(100% - 36px);
+        font-size: 37px !important;
+        line-height: 44px !important;
+    }
+    .hn-hero__wordmark {
+        left: 16px;
+        top: 192px;
+        width: auto;
+        height: auto;
+        font-size: 84px !important;
+        line-height: 68px !important;
+    }
+    .hn-hero__claim {
+        left: 20px;
+        top: auto;
+        bottom: 20px;
+        max-width: calc(100% - 32px);
+        font-size: 20px !important;
+        line-height: 25px !important;
+    }
+
+    /* 2) Nadpisy sekcí */
+    .hn-section__title {
+        margin-top: 0 !important;
+        margin-bottom: 40px;
+        font-size: 32px !important;
+        line-height: 36px !important;
+    }
+
+    /* Karty: jeden sloupec, stejné poměry fotek jako desktop */
+    .hn-cards {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 40px !important;
+        justify-items: stretch !important;
+    }
     .hn-card {
         width: 100% !important;
         max-width: none !important;
-        height: 100%;
-        align-items: stretch;
+        gap: 24px;
+        align-items: flex-start;
     }
-
     .hn-card__media,
     .hn-card--hydratace .hn-card__media,
     .hn-card--objem .hn-card__media,
@@ -589,8 +643,15 @@ body.in-index .welcome > div {
     .hn-cards > .hn-card__media:nth-child(7) {
         width: 100% !important;
         height: auto !important;
-        aspect-ratio: 3 / 4;
     }
+    .hn-card--hydratace .hn-card__media,
+    .hn-cards > .hn-card:nth-child(1) .hn-card__media { aspect-ratio: 304 / 424; }
+    .hn-card--objem .hn-card__media,
+    .hn-cards > .hn-card:nth-child(2) .hn-card__media { aspect-ratio: 304 / 360; }
+    .hn-card--uhlazeni .hn-card__media,
+    .hn-cards > .hn-card:nth-child(3) .hn-card__media { aspect-ratio: 304 / 432; }
+    .hn-card--cistota .hn-card__media,
+    .hn-cards > .hn-card:nth-child(4) .hn-card__media { aspect-ratio: 304 / 392; }
 
     .hn-card__media img {
         width: 100% !important;
@@ -598,86 +659,164 @@ body.in-index .welcome > div {
         object-fit: cover;
         object-position: center;
     }
-
     .hn-card__title {
-        top: 16px;
-        left: 16px !important;
-        right: 12px;
-        font-size: clamp(22px, 5.5vw, 36px) !important;
-        line-height: 1.15 !important;
+        top: 32px;
+        left: 32px !important;
+        right: 16px;
+        font-size: 32px !important;
+        line-height: 36px !important;
     }
-
     .hn-card__desc {
         width: 100%;
+        font-size: 17px !important;
+        line-height: 1.6 !important;
     }
-
     .hn-card__arrow {
-        margin-top: auto;
+        margin-top: 0;
         align-self: flex-start;
         max-width: min(166px, 100%);
     }
 
-    /* Stejná šířka jako ostatní obsah (20px). Uvnitř banneru padding
-       z mobilní Figmy 723:2300: text vlevo 16, odstavec končí ~32 px
-       před pravým okrajem, nahoře 21, dole místo pod posledním řádkem.
-       Šířka textu 313 px = sloupec z Figmy, ať řádky na tabletu
-       nepřetékají přes celý banner. */
+    /* 4/6/8) Split: nadpis, fotka, text, odkaz. Hairline mezi položkami. */
+    .hn-splits {
+        gap: 0;
+    }
+    .hn-split,
+    .hn-split--reversed {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        flex-direction: column;
+        padding: 0 0 24px;
+        margin: 0 0 24px;
+        border-bottom: 1px solid var(--dark-grey-text);
+    }
+    .hn-split:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .hn-splits:has(+ .hn-loyalty) .hn-split:last-child {
+        border-bottom: 1px solid var(--dark-grey-text);
+        margin-bottom: 0;
+        padding-bottom: 24px;
+    }
+    .hn-split__body {
+        display: contents;
+    }
+    .hn-split__title {
+        order: 1;
+        padding-top: 0;
+        border-top: none;
+        font-size: 24px !important;
+        line-height: 32px !important;
+    }
+    .hn-split__media {
+        order: 2;
+        width: 100%;
+    }
+    .hn-split__text {
+        order: 3;
+        font-size: 17px !important;
+        line-height: 1.6 !important;
+        color: #828282;
+    }
+    .hn-split .hn-btn {
+        order: 4;
+        margin-top: 8px;
+    }
+    .hn-banner-picture + .hn-splits .hn-split__media img,
+    .hn-container > .hn-splits:first-of-type .hn-split__media img {
+        aspect-ratio: 361 / 220;
+    }
+    .hn-section + .hn-splits .hn-split__media img,
+    .hn-feature + .hn-splits .hn-split__media img {
+        aspect-ratio: 361 / 240;
+    }
+
+    /* 7) Pořádáme — čtvercový banner, text uvnitř, odstavec bez mezery */
     .hn-wrapper .hn-container > .hn-feature {
-        box-sizing: border-box !important;
-        width: calc(100% - 40px) !important;
-        max-width: none !important;
-        margin-left: 20px !important;
-        margin-right: 20px !important;
-        padding: 21px 32px 48px 16px !important;
+        padding: 24px 16px 24px 16px !important;
         height: auto !important;
         min-height: 361px;
+        aspect-ratio: 1 / 1;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
-        gap: 8px;
+        gap: 16px;
     }
-
-    .hn-feature__bg {
-        z-index: 0;
-    }
-
+    .hn-feature__bg { z-index: 0; }
     .hn-feature__title {
         position: relative;
         z-index: 1;
         left: auto;
         top: auto;
         width: 100%;
-        max-width: 328px;
+        max-width: none;
         font-size: 28px !important;
-        line-height: 36px !important;
+        line-height: 32px !important;
     }
-
-    .hn-feature__panel {
+    .hn-wrapper .hn-feature__panel {
         position: relative;
         z-index: 1;
         left: auto;
         top: auto;
         width: 100% !important;
-        max-width: 328px !important;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
+        max-width: 314px !important;
+        margin: 0 !important;
+        display: block;
     }
-
     .hn-feature__heading,
     .hn-feature__panel h3 {
-        margin: 0 !important;
+        margin: 0 0 8px !important;
         font-size: 24px !important;
-        line-height: 32px !important;
+        line-height: 28px !important;
         color: var(--white) !important;
     }
-
     .hn-feature__text {
-        width: 100%;
-        max-width: 313px;
+        display: inline;
+        width: auto;
+        max-width: none;
         font-size: 15px !important;
-        line-height: 1.6 !important;
+        line-height: 24px !important;
+    }
+    .hn-feature__text + .hn-feature__text::before {
+        content: " ";
+    }
+    .hn-feature .br-desktop { display: none; }
+
+    /* 9) Věrnostní program — vodorovně, odznak 110 px */
+    .hn-loyalty {
+        gap: 12px;
+        min-height: 110px;
+    }
+    .hn-loyalty h3 {
+        font-size: 20px !important;
+        line-height: 24px !important;
+        white-space: nowrap;
+    }
+    .hn-loyalty__badge {
+        width: 110px;
+        height: 110px;
+    }
+
+    /* 10) CTA — 361×360, text nahoře */
+    .hn-cta {
+        height: auto;
+        min-height: 360px;
+        aspect-ratio: 361 / 360;
+    }
+    .hn-cta__title {
+        left: 16px;
+        top: 80px;
+        max-width: calc(100% - 28px);
+        font-size: 24px !important;
+        line-height: 36px !important;
+    }
+    .hn-cta__btn {
+        left: 16px;
+        top: auto;
+        bottom: 17px;
     }
 }

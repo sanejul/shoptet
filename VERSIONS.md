@@ -8,33 +8,29 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 |------|-----------|--------------|--------|
 | `styles/fonts.css` | `/user/documents/upload/styles/fonts.css` | `3` | |
 | `styles/base.css` | `/user/documents/upload/styles/base.css` | `5` | |
-| `styles/home.css` | `/user/documents/upload/styles/home.css` | `9` | **re-upload** → bump to **`10`** (mobile card grid + Pořádáme width) |
-| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `22` | **re-upload** → bump to **`23`** (subpage content width = nav) |
+| `styles/home.css` | `/user/documents/upload/styles/home.css` | `10` | **re-upload** → bump to **`11`** (mobile homepage match + hero-mobile) |
+| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `23` | |
 | `styles/style.css` | `/user/documents/upload/styles/style.css` | `51` | |
 | `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
-## Next upload (homepage mobile grid 2026-12-21)
+## Next upload (homepage mobile match + hero-mobile 2026-12-23)
 
-1. Replace `styles/home.css` (delete then upload).
-2. Záhlaví: `home.css?v=10`.
-3. Hard refresh homepage below 1024px and at 1024px+.
+1. Upload `assets/home/optimized/hero-mobile.png` to `/user/documents/upload/assets/home/hero-mobile.png`.
+2. Upload `assets/home/optimized/banner-byliny-mobile.jpg` and `banner-barvy-mobile.jpg` to the same folder if they are not already there.
+3. Replace `styles/home.css` (delete then upload).
+4. Záhlaví: `home.css?v=11`.
+5. Paste the current `banner.html` into the homepage textový banner.
+6. Hard refresh homepage below 1024px and at 1024px+.
 
-Cards Hydratace / Objem / Uhlazení / Čistota should form a regular 2×2 grid below 1024. Banner Pořádáme should share the page content width, with Figma inner padding so the paragraph does not run to the banner edge. Desktop from 1024px stays as it is.
-
-## Next upload (subpage content width 2026-12-20)
-
-1. Replace `styles/navigation.css` (delete then upload).
-2. Záhlaví: `navigation.css?v=23`.
-3. Hard refresh homepage, a category, a product, and the cart.
-
-Desktop subpage content should share the nav left/right edges. Homepage and mobile stay as they are.
+Below 1024px the first hero uses `hero-mobile.png`. From 1024px the hero stays `hero.jpg`. Cards stack in one column. Byliny and barvy banners use the mobile photos. Other banners keep inserted text.
 
 ## History
 
 | Date | Change |
 |------|--------|
+| 2026-12-23 | Homepage below 1024 matches mobile-final-2; hero uses hero-mobile.png → home.css→11, banner paste. |
 | 2026-12-21 | Homepage below 1024: equal 2×2 cards, Pořádáme content width → home.css→10. |
 | 2026-12-20 | Desktop subpage content width matches nav column → navigation.css→23. |
 | 2026-12-20 | Desktop subpage hairline under bottom nav → navigation.css→22, nav.js→3. |
