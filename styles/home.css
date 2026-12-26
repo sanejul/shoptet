@@ -742,7 +742,7 @@ body.in-index .welcome > div {
         order: 3;
         font-size: 17px !important;
         line-height: 1.6 !important;
-        color: #828282;
+        color: var(--maly-text);
     }
     .hn-split .hn-btn {
         order: 4;
