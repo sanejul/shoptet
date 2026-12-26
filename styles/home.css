@@ -611,9 +611,9 @@ body.in-index .welcome > div {
     /* 2) Nadpisy sekcí */
     .hn-section__title {
         margin-top: 0 !important;
-        margin-bottom: 40px;
-        font-size: 32px !important;
-        line-height: 36px !important;
+        margin-bottom: 43px;
+        font-size: 36px !important;
+        line-height: 34px !important;
     }
 
     /* Karty: jeden sloupec, stejné poměry fotek jako desktop */
@@ -625,7 +625,7 @@ body.in-index .welcome > div {
     .hn-card {
         width: 100% !important;
         max-width: none !important;
-        gap: 24px;
+        gap: 24.5px;
         align-items: flex-start;
     }
     .hn-card__media,
@@ -683,7 +683,7 @@ body.in-index .welcome > div {
         line-height: 1.6 !important;
     }
     .hn-card__arrow {
-        margin-top: 0;
+        margin-top: -19px;
         align-self: flex-start;
         max-width: min(166px, 100%);
     }

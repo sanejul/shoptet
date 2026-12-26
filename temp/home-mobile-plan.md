@@ -25,7 +25,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: fotka 361×480, jas, poloha nadpisu, wordmarku „haaro naturo“ a claimu.
   Hotovo když: výřez y 63–544 odpovídá exportu v poloze textů (±2 px) a jas fotky je srovnatelný.
 
-- [ ] **T2 — karty (hydratace / objem / uhlazení / čistota)**
+- [x] **T2 — karty (hydratace / objem / uhlazení / čistota)**
   Rozsah: nadpis sekce, výšky fotek (506 / 429 / 514 / 466), zalomení popisků (3 / 2 / 3 / 2 řádky),
   mezery popisek → šipka → další karta.
   Hotovo když: začátky fotek sedí s exportem (675 / 1347 / 1917 / 2599) ±2 px.
