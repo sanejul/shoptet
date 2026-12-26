@@ -10,7 +10,7 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 | `styles/base.css` | `/user/documents/upload/styles/base.css` | `6` | **re-upload** → bump to **`7`** (palette: functional colors removed) |
 | `styles/home.css` | `/user/documents/upload/styles/home.css` | `12` | **re-upload** → bump to **`13`** (palette) |
 | `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `24` | **re-upload** → bump to **`25`** (palette) |
-| `styles/style.css` | `/user/documents/upload/styles/style.css` | `53` | **re-upload** → bump to **`54`** (palette) |
+| `styles/style.css` | `/user/documents/upload/styles/style.css` | `53` | **re-upload** → bump to **`54`** (palette + Shoptet template colors → palette) |
 | `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
@@ -23,12 +23,13 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 2. Replace `styles/navigation.css` → záhlaví `navigation.css?v=25`.
 3. Replace `styles/home.css` → záhlaví `home.css?v=13`.
 4. Replace `styles/base.css` → záhlaví `base.css?v=7`.
-5. Hard refresh category, product (variant error), cart with a product, `/registrace/`, and the homepage below 600px (hero darkening) and below 1024px (loyalty row).
+5. Hard refresh category (sidebar greys), product (variant error bar in rtenka), cart with a product (× in rtenka, free-shipping bar black), product (variant error), cart with a product, `/registrace/`, and the homepage below 600px (hero darkening) and below 1024px (loyalty row).
 
 ## History
 
 | Date | Change |
 |------|--------|
+| 2026-12-26 | Shoptet template colors → palette (plan T10–T13): template tokens, message bars, admin theme #111 colors, cart × always rtenka → still style.css→54 (pending, same batch). |
 | 2026-12-26 | Palette unification (temp/color-palette-plan.md T2–T8): all repo colors from the Figma palette (mobile loyalty row black per Julie) → style.css→54, navigation.css→25, home.css→13, base.css→7 (pending). |
 | 2026-12-26 | Julie uploaded style.css→53 (tiles variant B live). |
 | 2026-12-26 | Product tiles variant B (Julie): name Fabrikat Regular 24/28, price Fabrikat Medium 20/24 → style.css→53. |
