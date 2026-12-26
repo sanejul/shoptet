@@ -43,7 +43,7 @@ Pravidla:
   Rozsah: `style.css`.
   Hotovo když: v `style.css` není `--bg` ani `#fff`.
 
-- [ ] **T3 — tmavá: `--dark` → `--black`**
+- [x] **T3 — tmavá: `--dark` → `--black`**
   Rozsah: `style.css` (tlačítka, formuláře, košík, hvězdičky).
   Hotovo když: v `style.css` není `--dark`.
 

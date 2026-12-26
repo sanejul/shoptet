@@ -45,7 +45,7 @@
 }
 
 .latest-contribution-box {
-    border-top: 1px solid var(--dark);
+    border-top: 1px solid var(--black);
     background-color: var(--white);
     margin: 0 1rem;
 }
@@ -120,7 +120,7 @@
 
 :where(body.ums_a11y_category_page--on) .listSorting__control--current,
 button, .breadcrumbs span {
-    color: var(--dark) !important;
+    color: var(--black) !important;
 }
 
 .products > div {
@@ -138,7 +138,7 @@ small {
 
 a.link-icon:hover,
 .subcategories li a:hover {
-    color: var(--dark) !important;
+    color: var(--black) !important;
 }
 
 .products-block .p-bottom > div {
@@ -218,27 +218,27 @@ a.link-icon:hover,
 a.btn.btn-conversion,
 .add-to-cart-button {
     color: var(--white) !important;
-    background-color: var(--dark) !important;
-    border: 1px solid var(--dark) !important;
+    background-color: var(--black) !important;
+    border: 1px solid var(--black) !important;
 }
 
 a.btn.btn-conversion:hover,
 .add-to-cart-button:hover {
-    color: var(--dark) !important;
+    color: var(--black) !important;
     background-color: var(--white) !important;
 }
 
 a.next-step-back,
 .toggle-contacts {
-    color: var(--dark) !important;
+    color: var(--black) !important;
     background-color: var(--white) !important;
-    border: 1px solid var(--dark) !important;
+    border: 1px solid var(--black) !important;
 }
 
 .btn.btn-secondary {
-    color: var(--dark) !important;
+    color: var(--black) !important;
     background-color: var(--white) !important;
-    border: 1px solid var(--dark) !important;
+    border: 1px solid var(--black) !important;
 }
 
 .btn, a.btn {
@@ -274,10 +274,10 @@ input[type="email"]:focus-visible,
 input[type="password"]:focus-visible,
 select:focus-visible {
     padding: 0.5rem 0.8rem;
-    border: 1px solid var(--dark) !important;
-    border-color: var(--dark) !important;
+    border: 1px solid var(--black) !important;
+    border-color: var(--black) !important;
     border-radius: 1px !important;
-    color: var(--dark) !important;
+    color: var(--black) !important;
     background-color: var(--white) !important;
     box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
     outline: none !important;
@@ -286,8 +286,8 @@ select:focus-visible {
 :where(.ums_forms_redesign--off) .form-control,
 :where(.ums_forms_redesign--off) select {
     background-color: var(--white) !important;
-    border-color: var(--dark) !important;
-    color: var(--dark) !important;
+    border-color: var(--black) !important;
+    color: var(--black) !important;
 }
 
 :where(.ums_forms_redesign--off) .form-control {
@@ -295,12 +295,12 @@ select:focus-visible {
 }
 
 .radio-wrapper input[type=radio]:checked + label > span b {
-    color: var(--dark) !important;
+    color: var(--black) !important;
 }
 
 .radio-wrapper input[type=radio]:checked + label:before,
 .radio-wrapper input[type=radio] + label:before {
-    border-color: var(--dark) !important;
+    border-color: var(--black) !important;
 }
 
 /* =================================================================
@@ -310,7 +310,7 @@ ol.cart-header li strong span:before,
 ol.cart-header li a span:before {
     border-radius: 0 !important;
     border-width: 1px !important;
-    border-color: var(--dark) !important;
+    border-color: var(--black) !important;
     background-color: var(--white) !important;
 }
 
@@ -322,7 +322,7 @@ ol.cart-header li.active strong span:before,
 ol.cart-header li.active a span:before,
 ol.cart-header li.active {
     color: var(--white) !important;
-    background-color: var(--dark) !important;
+    background-color: var(--black) !important;
     border-color: var(--white) !important;
 }
 
@@ -356,7 +356,7 @@ ol.cart-header li strong span:before {
 }
 
 .extra strong {
-    color: var(--dark) !important;
+    color: var(--black) !important;
 }
 
 .for-free {
@@ -366,7 +366,7 @@ ol.cart-header li strong span:before {
 .quantity,
 .quantity .decrease,
 .quantity .increase {
-    border-color: var(--dark) !important;
+    border-color: var(--black) !important;
     border-radius: 1px !important;
     background-color: var(--white) !important;
 }
@@ -377,13 +377,13 @@ ol.cart-header li strong span:before {
 
 .quantity-form .quantity .increase {
     border-top-right-radius: 1px;
-    border-color: var(--dark) !important;
+    border-color: var(--black) !important;
     background-color: var(--white) !important;
 }
 
 .quantity-form .quantity .decrease {
     border-bottom-right-radius: 1px;
-    border-color: var(--dark) !important;
+    border-color: var(--black) !important;
     background-color: var(--white) !important;
 }
 
@@ -484,5 +484,5 @@ tr.removeable .remove-item:hover {
 
 /* ---- Hodnocení (hvězdičky) ---- */
 .stars .star.star-on:before {
-    color: var(--dark) !important;
+    color: var(--black) !important;
 }
