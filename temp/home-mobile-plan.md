@@ -76,11 +76,8 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   `mastne-vlasy-mobile.jpg`. V `banner.html` přes `<picture>` pod 1024 px; desktop beze změny.
 - T6: stejný postup jako T4 — `barveni-doma-mobile.jpg`, `barveni-v-salonu-mobile.jpg`, `konzultace-mobile.jpg`
   (1083×720, vyříznuté z exportu), pod 1024 px přes `<picture>`.
-- T7 OTEVŘENÉ: pozadí Pořádáme v exportu je **jiný obrázek** než náš `workshopy.jpg` (jiný poměr velikosti
-  kreseb vůči textu „Tilia.“ / „Lindenb…“), takže žádný ořez/zoom naší fotky ho netrefí. Z exportu ho
-  vyříznout nejde (je přes něj text). Potřeba: z Figmy exportovat pozadí mobilního bloku Pořádáme
-  bez textu (361×361 @3×), uložit jako `assets/home/optimized/workshopy-mobile.jpg` — pak jen `<picture>`
-  v `banner.html`. Pozice bloku a všech řádků textu už sedí (±1 px).
+- [x] T7 (vyřešeno): Julie vyexportovala pozadí bez textu → `workshopy-mobile.jpg` (1080×1083, přeuloženo
+  na ~200 kB), pod 1024 px přes `<picture>` v `banner.html`. Kresba sedí s exportem bez posunu ořezu.
 - T8: `kurz-barveni-mobile.jpg`, `skoleni-mobile.jpg` (1083×720, z exportu), pod 1024 px přes `<picture>`.
 - T10: drobnost — tmavé zelené v exportu mají o něco vyšší kontrast než naše fotka se `brightness(0.73)`;
   světla a střední tóny sedí. Neřešeno dál.

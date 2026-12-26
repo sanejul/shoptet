@@ -452,6 +452,11 @@ body.in-index .welcome > div {
     color: var(--white);
 }
 
+.hn-feature__picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
 .hn-feature__bg {
     position: absolute;
     inset: 0;
