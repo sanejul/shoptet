@@ -623,7 +623,7 @@ body.in-index .welcome > div {
         font-size: 32px !important;
         line-height: 36px !important;
     }
-    .hn-container > .hn-splits + .hn-section { margin-top: 46px; }
+    .hn-container > .hn-splits + .hn-section { margin-top: 17px; }
     .hn-container > .hn-section + .hn-splits { margin-top: 50px; }
     .hn-container > .hn-splits + .hn-feature { margin-top: 44px; }
     .hn-container > .hn-feature + .hn-splits { margin-top: 50px; }
@@ -720,6 +720,11 @@ body.in-index .welcome > div {
         border-bottom: none;
         margin-bottom: 0;
         padding-bottom: 0;
+    }
+    .hn-splits:has(+ .hn-section) .hn-split:last-child {
+        border-bottom: 1px solid var(--dark-grey-text);
+        margin-bottom: 0;
+        padding-bottom: 37px;
     }
     .hn-splits:has(+ .hn-loyalty) .hn-split:last-child {
         border-bottom: 1px solid var(--dark-grey-text);
