@@ -19,6 +19,10 @@
     --maly-text:      #5b5b5b; /* Figma: Maly text — menší / sekundární text */
     --rtenka:         #c45c63; /* Figma: Rtěnka — akcent (odkazy, tlačítka) */
     --horcice:        #BBA747; /* Figma: Hořčice */
+    --hneda: #665350; /* Figma: Hnědá */
+    --green: #9AA839; /* Figma: Green */
+    --light-green: #C4DD99; /* Figma: Light green */
+
 
     /* ---- LAYOUT (desktop ≥1024 px; mobilní nav <1024) ----
        Obsah max 1312; boční gutter 64 px na rodiči (padding). Bez 100vw —
@@ -35,7 +39,7 @@
     --bg:    #ffffff;
     --dark:  #111111;
     --gray:  #767676;
-    --green: #24ae60;
+    /*--green: #24ae60;*/
     --red:   #e74b3b;
 }
 
