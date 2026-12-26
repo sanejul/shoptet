@@ -7,26 +7,26 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 | File | Live path | Current `v=` | Notes |
 |------|-----------|--------------|--------|
 | `styles/fonts.css` | `/user/documents/upload/styles/fonts.css` | `3` | |
-| `styles/base.css` | `/user/documents/upload/styles/base.css` | `5` | |
-| `styles/home.css` | `/user/documents/upload/styles/home.css` | `11` | **re-upload** → bump to **`12`** (hairline under last hair-type split + Pořádáme mobile picture) |
-| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `23` | **re-upload** → bump to **`24`** (mobile gutter 16px) |
-| `styles/style.css` | `/user/documents/upload/styles/style.css` | `51` | |
+| `styles/base.css` | `/user/documents/upload/styles/base.css` | `5` | **re-upload** → bump to **`6`** (`--horcice`, `--hneda`, `--green`, `--light-green` palette) |
+| `styles/home.css` | `/user/documents/upload/styles/home.css` | `12` | |
+| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `24` | |
+| `styles/style.css` | `/user/documents/upload/styles/style.css` | `51` | **re-upload** → bump to **`52`** (product tiles: name + price) |
 | `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
-## Next upload (2026-12-26, after v11 went live)
+## Next upload (2026-12-26, product tiles)
 
-1. Upload `assets/home/optimized/workshopy-mobile.jpg` to `/user/documents/upload/assets/home/workshopy-mobile.jpg`.
-2. Replace `styles/home.css` (delete then upload) → záhlaví `home.css?v=12`.
-3. Replace `styles/navigation.css` (delete then upload) → záhlaví `navigation.css?v=24`.
-4. Paste the current `banner.html` into the homepage textový banner (Pořádáme `<picture>`).
-5. Hard refresh homepage below 1024px (header, open menu incl. currency row, Pořádáme) and check 1024px+.
+1. Replace `styles/base.css` (delete then upload) → záhlaví `base.css?v=6`. Must go first or together: the tile price uses `var(--horcice)`, which live `base.css?v=5` does not have yet.
+2. Replace `styles/style.css` (delete then upload) → záhlaví `style.css?v=52`.
+3. Hard refresh a category (e.g. `/vlasova-kosmetika/`) at 1024px+ and below 1024px: name Fabrikat Medium 24px dark grey, price hořčice, prices on one line per row.
 
 ## History
 
 | Date | Change |
 |------|--------|
+| 2026-12-26 | Product tiles in listings: name H3 dark grey face at 24/28, price Fabrikat Bold 20 hořčice, prices aligned per row → style.css→52, base.css→6 (palette incl. `--horcice`) (pending). |
+| 2026-12-26 | Live head shows home.css?v=12 and navigation.css?v=24 (Julie's upload of the previous batch). |
 | 2026-12-26 | Mobile Pořádáme background `workshopy-mobile.jpg` via `<picture>` → home.css→12 (same pending bump), banner paste. |
 | 2026-12-26 | Mobile nav: header/menu/currency side inset 20→16px (currency row no longer double-inset) → navigation.css→24 (pending). |
 | 2026-12-26 | Mobile: hairline under „Lupy a mastné vlasy“ → home.css→12 (pending). |
