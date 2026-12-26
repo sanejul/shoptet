@@ -18,6 +18,7 @@
     --dark-grey-text: #484848; /* Figma: Dark grey TEXT — hlavní text a nadpisy */
     --maly-text:      #5b5b5b; /* Figma: Maly text — menší / sekundární text */
     --rtenka:         #c45c63; /* Figma: Rtěnka — akcent (odkazy, tlačítka) */
+    --horcice:        #BBA747; /* Figma: Hořčice */
 
     /* ---- LAYOUT (desktop ≥1024 px; mobilní nav <1024) ----
        Obsah max 1312; boční gutter 64 px na rodiči (padding). Bez 100vw —
