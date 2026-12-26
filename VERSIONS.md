@@ -29,7 +29,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 
 | Date | Change |
 |------|--------|
-| 2026-12-26 | Palette unification (temp/color-palette-plan.md T2–T8): all repo colors from the Figma palette (exception `#1a1a1a` loyalty row) → style.css→54, navigation.css→25, home.css→13, base.css→7 (pending). |
+| 2026-12-26 | Palette unification (temp/color-palette-plan.md T2–T8): all repo colors from the Figma palette (mobile loyalty row black per Julie) → style.css→54, navigation.css→25, home.css→13, base.css→7 (pending). |
 | 2026-12-26 | Julie uploaded style.css→53 (tiles variant B live). |
 | 2026-12-26 | Product tiles variant B (Julie): name Fabrikat Regular 24/28, price Fabrikat Medium 20/24 → style.css→53. |
 | 2026-12-26 | Julie uploaded base.css→6 and style.css→52 (product tiles live). |
