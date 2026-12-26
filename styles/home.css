@@ -238,7 +238,10 @@ body.in-index .welcome > div {
         max-width: 100% !important;
     }
 
+    /* Export definuje jen rám 393 px; 394–1023 drží stejný sloupec
+       vycentrovaný, aby se fotky a typografie neroztahovaly. */
     .hn-wrapper .hn-container {
+        max-width: 393px !important;
         padding-left: 0 !important;
         padding-right: 0 !important;
     }

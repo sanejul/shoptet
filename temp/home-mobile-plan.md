@@ -15,7 +15,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
 
 ## Úkoly
 
-- [ ] **T0 — společný mobilní základ**
+- [x] **T0 — společný mobilní základ**
   Rozsah: šířka obsahu 361 px a boční odsazení 16 px, mezery mezi sekcemi (56 px), základní typografie
   (nadpis sekce 32/36, text 17/1.6, nadpis splitu 24/32), chování 394–1023 px.
   Hotovo když: na 393 px sedí odsazení 16 px a mezery mezi sekcemi s exportem; na 394–1023 px
@@ -65,4 +65,5 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
 
 ## Otevřené body
 
-(zatím žádné)
+- T0: mezi 394 a 1023 px je sloupec pevně 393 px a vycentrovaný (export jinou šířku nedefinuje).
+  Pokud chceš na tabletu širší sloupec (např. 600 px), je to jedna hodnota v `home.css`.
