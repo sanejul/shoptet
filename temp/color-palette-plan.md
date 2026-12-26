@@ -113,6 +113,6 @@ Mapování (šedé → `--maly-text` / `--dark-grey-text`, tmavé → `--black`,
 
 - [x] **T10 — tokeny šablony → paleta** (`style.css`)
 - [x] **T11 — pevné barvy šablony** (lišta chyby `.msg-error` pozadí + rámeček → `--rtenka`)
-- [ ] **T12 — křížek „odebrat“ v košíku vždy `--rtenka`**
+- [x] **T12 — křížek „odebrat“ v košíku vždy `--rtenka`**
 - [ ] **T13 — zbytky z nového auditu** (co po T10–T12 na stránkách zůstane mimo paletu)
 - [ ] **T14 — snímky `media/shoptet-palette/template/`, VERSIONS**

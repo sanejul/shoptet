@@ -557,11 +557,9 @@ ol.cart-header li strong span:before {
     display: none;
 }
 
-tr.removeable .remove-item {
-    opacity: 0.2;
-}
-
-tr.removeable .remove-item:hover {
+/* Křížek je ikona v ::before. */
+tr.removeable .remove-item,
+tr.removeable .remove-item::before {
     opacity: 1;
     color: var(--rtenka) !important;
 }
