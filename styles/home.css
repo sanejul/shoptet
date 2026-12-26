@@ -579,6 +579,8 @@ body.in-index .welcome > div {
     }
 
     .hn-container > * + * { margin-top: 56px; }
+    .hn-container > .hn-section + .hn-banner-picture,
+    .hn-container > .hn-banner-picture + .hn-splits { margin-top: 48px; }
 
     /* 1) HERO — inset 16, 361×480, text ~20 px uvnitř fotky */
     .hn-hero {

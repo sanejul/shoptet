@@ -30,7 +30,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   mezery popisek → šipka → další karta.
   Hotovo když: začátky fotek sedí s exportem (675 / 1347 / 1917 / 2599) ±2 px.
 
-- [ ] **T3 — banner byliny**
+- [x] **T3 — banner byliny**
   Rozsah: mobilní obrázek s textem, výška 175 px, ořez, mezery nad a pod.
   Hotovo když: banner je na y 3216–3390 a ořez odpovídá exportu.
 
