@@ -552,12 +552,12 @@
    MOBIL / TABLET (< 1024 px) — Figma iPhone header + drawer menu
    -----------------------------------------------------------------
    Panel otevírá ZLEVA. Telefon (≤767): fullscreen. Tablet: partial.
-   Accordion podmenu tlačí položky dolů. Gutter ~20px = Figma osnovy.
+   Accordion podmenu tlačí položky dolů. Gutter 16px = inset obsahu titulky.
    ================================================================= */
 @media (max-width: 1023px) {
 
     html.hn-nav-ready {
-        --hn-mobile-gutter: 20px;
+        --hn-mobile-gutter: 16px;
         --hn-tool-slot: 44px;
     }
 
@@ -1196,7 +1196,7 @@
         display: block !important;
         flex: 0 0 auto !important;
         margin: auto 0 0 0 !important;
-        padding: 16px var(--hn-mobile-gutter) 28px !important;
+        padding: 16px 0 28px !important; /* gutter už dává .navigation-in */
         border-top: 1px solid rgba(72, 72, 72, 0.12) !important;
         list-style: none !important;
     }

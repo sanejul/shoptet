@@ -9,7 +9,7 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 | `styles/fonts.css` | `/user/documents/upload/styles/fonts.css` | `3` | |
 | `styles/base.css` | `/user/documents/upload/styles/base.css` | `5` | |
 | `styles/home.css` | `/user/documents/upload/styles/home.css` | `11` | **re-upload** → bump to **`12`** (hairline under last hair-type split) |
-| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `23` | |
+| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `23` | **re-upload** → bump to **`24`** (mobile gutter 16px) |
 | `styles/style.css` | `/user/documents/upload/styles/style.css` | `51` | |
 | `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | |
 
@@ -18,7 +18,8 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 ## Next upload (2026-12-26, after v11 went live)
 
 1. Replace `styles/home.css` (delete then upload) → záhlaví `home.css?v=12`.
-2. Hard refresh homepage below 1024px.
+2. Replace `styles/navigation.css` (delete then upload) → záhlaví `navigation.css?v=24`.
+3. Hard refresh homepage below 1024px (header, open menu incl. currency row) and check 1024px+ nav.
 
 No new images and no `banner.html` paste needed.
 
@@ -26,6 +27,7 @@ No new images and no `banner.html` paste needed.
 
 | Date | Change |
 |------|--------|
+| 2026-12-26 | Mobile nav: header/menu/currency side inset 20→16px (currency row no longer double-inset) → navigation.css→24 (pending). |
 | 2026-12-26 | Mobile: hairline under „Lupy a mastné vlasy“ → home.css→12 (pending). |
 | 2026-12-26 | Julie uploaded homepage mobile T0–T10: home.css→11 live, banner pasted, mobile images live. |
 | 2026-12-26 | Homepage mobile T0–T10 vs mobile-final-2; 8 new split mobile crops; hero.jpg from 600px → home.css→11 (pending), banner paste. |
