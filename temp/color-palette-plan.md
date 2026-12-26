@@ -51,7 +51,7 @@ Pravidla:
   Rozsah: `style.css`, `navigation.css` (linka drobečkové navigace).
   Hotovo když: v repu není `--gray`.
 
-- [ ] **T5 — chybové stavy: `--red` → `--rtenka`**
+- [x] **T5 — chybové stavy: `--red` → `--rtenka`**
   Rozsah: `style.css` (nevybraná varianta, `.red`, odebrání z košíku).
   Hotovo když: v repu není `--red`; chybový stav je čitelný a odlišný od zelené.
 

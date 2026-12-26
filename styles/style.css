@@ -393,12 +393,12 @@ ol.cart-header li strong span:before {
 }
 
 .variant-not-chosen .variant-list:not(.variant-selected) select {
-    border-color: var(--red);
+    border-color: var(--rtenka);
     box-shadow: none !important;
 }
 
 .red {
-    color: var(--red) !important;
+    color: var(--rtenka) !important;
 }
 
 .discount-coupon {
@@ -475,7 +475,7 @@ tr.removeable .remove-item {
 
 tr.removeable .remove-item:hover {
     opacity: 1;
-    color: var(--red) !important;
+    color: var(--rtenka) !important;
 }
 
 .cart-free-shipping strong {
