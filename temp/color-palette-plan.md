@@ -1,0 +1,72 @@
+# Sjednocení barev na paletu z Figmy: plán
+
+Cíl: každá barva ve stylech e-shopu pochází z palety Figmy v `styles/base.css`
+(`--white`, `--black`, `--dark-grey-text`, `--maly-text`, `--rtenka`, `--horcice`,
+`--hneda`, `--green`, `--light-green`). Blok „funkčních barev“ (`--bg`, `--dark`,
+`--gray`, `--red`) zmizí.
+
+Soubory: `styles/base.css`, `styles/style.css`, `styles/navigation.css`, `styles/home.css`, `VERSIONS.md`.
+`scripts/nav.js` barvy nenastavuje. `index.js` je nepoužívaný Tailwind config (nenahrává se) — beze změny.
+
+Pravidla:
+- Každý úkol = jeden commit `palette: Tn …` + odškrtnutí zde.
+- Náhrada = nejbližší barva palety; když by nejbližší barva rozbila význam nebo kontrast, úkol se zastaví a hlásí.
+- Kontrola: živé HTML Shoptetu s lokálním CSS (headless), kategorie, košík s produktem, formulář.
+- Verze `?v=` ve `VERSIONS.md` se zvedají na konci jen u změněných souborů.
+- `base.css` (smazání bloku) nahrát až spolu s ostatními soubory, jinak by staré soubory ztratily proměnné.
+
+## Mapování
+
+| Dnes | Kontrast na bílé | Nahrada | Kontrast | Proč |
+|------|------------------|---------|----------|------|
+| `--bg` `#ffffff`, `#fff` | – | `--white` | – | totožná barva |
+| `--dark` `#111111` | 18,9 | `--black` `#000000` | 21 | nejbližší (vzdálenost 29 vs. 95 k dark grey) |
+| `--gray` `#767676` | 4,54 | `--maly-text` `#5b5b5b` | 6,79 | nejbližší šedá, kontrast se zlepší |
+| `--red` `#e74b3b` (chyby, odebrání) | 3,84 | `--rtenka` `#c45c63` | 4,15 | jediná červená v paletě, kontrast se mírně zlepší; zůstává odlišná od zelené |
+| `--green` | – | už je Figma Green `#9AA839` (Julie) | 2,61 | beze změny; pozn.: zelený text má nízký kontrast |
+| stín `rgba(149,157,165,.2)` | – | `--maly-text` na 12 % | – | neutrální šedá místo modrošedé; 12 % drží stejnou sílu stínu (nejbližší RGB by byla světle zelená — nedává smysl) |
+| linky `rgba(72,72,72,.12)` | – | `--dark-grey-text` na 12 % | – | totožná barva, jen přes proměnnou |
+| `home.css` `#828282` (text splitu) | 3,84 | `--maly-text` | 6,79 | nejbližší šedá |
+| `home.css` `#1a1a1a` (věrnostní program + odznak) | – | `--black` | – | nejbližší; odznak filtrem do černé |
+| `home.css` `rgba(40,31,24,.37)` (ztmavení hero pod 600 px) | – | `--black` na 37 % | – | nejbližší, ztmavení prakticky stejné |
+
+## Úkoly
+
+- [x] **T0 — plán**
+  Hotovo když: tento soubor je v repu.
+
+- [ ] **T1 — snímky „před“**
+  Rozsah: kategorie `/vlasova-kosmetika/`, košík s produktem `/kosik/`, formulář `/registrace/`; 1440 a 390 px; živý web.
+  Hotovo když: snímky jsou v `media/shoptet-palette/before/` v Agent Store.
+
+- [ ] **T2 — bílá: `--bg` a `#fff` → `--white`**
+  Rozsah: `style.css`.
+  Hotovo když: v `style.css` není `--bg` ani `#fff`.
+
+- [ ] **T3 — tmavá: `--dark` → `--black`**
+  Rozsah: `style.css` (tlačítka, formuláře, košík, hvězdičky).
+  Hotovo když: v `style.css` není `--dark`.
+
+- [ ] **T4 — šedá: `--gray` → `--maly-text`**
+  Rozsah: `style.css`, `navigation.css` (linka drobečkové navigace).
+  Hotovo když: v repu není `--gray`.
+
+- [ ] **T5 — chybové stavy: `--red` → `--rtenka`**
+  Rozsah: `style.css` (nevybraná varianta, `.red`, odebrání z košíku).
+  Hotovo když: v repu není `--red`; chybový stav je čitelný a odlišný od zelené.
+
+- [ ] **T6 — stíny a linky přes paletu**
+  Rozsah: `style.css`, `navigation.css`.
+  Hotovo když: v nich není `rgba(…)` s barvou mimo paletu.
+
+- [ ] **T7 — titulka**
+  Rozsah: `home.css` (`--bg`, `#828282`, `#1a1a1a` + filtr odznaku, ztmavení hero).
+  Hotovo když: v `home.css` není barva mimo paletu.
+
+- [ ] **T8 — smazat funkční blok v `base.css`**
+  Rozsah: `--bg`, `--dark`, `--gray`, `--red`, zakomentovaná stará zelená; `body` pozadí → `--white`.
+  Hotovo když: grep na `--bg|--dark\b|--gray|--red` v `styles/` nic nenajde.
+
+- [ ] **T9 — snímky „po“, kontrola barev Shoptetu, VERSIONS**
+  Rozsah: stejné stránky jako T1 s lokálním CSS; výpis barev, které na stránkách zůstávají ze šablony Shoptetu (CDN, mimo repo) — jen hlášení; `VERSIONS.md`.
+  Hotovo když: snímky jsou v `media/shoptet-palette/after/` a seznam k nahrání má nové `?v=`.
