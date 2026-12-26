@@ -78,6 +78,22 @@
     --colors-tags-turquoise: var(--maly-text);
 }
 
+/* Barvy vzhledu nastavené v administraci (inline <style> v hlavičce před
+   našimi soubory): sekundární, terciární a hovery jsou #111111. Složky -l
+   šablona používá v hsl() výpočtech, proto se mění s nimi. */
+:root {
+    --color-primary-hover: var(--black);
+    --color-primary-hover-l: 0%;
+    --color-secondary: var(--black);
+    --color-secondary-l: 0%;
+    --color-secondary-hover: var(--black);
+    --color-secondary-hover-l: 0%;
+    --color-tertiary: var(--black);
+    --color-tertiary-l: 0%;
+    --color-tertiary-hover: var(--black);
+    --color-tertiary-hover-l: 0%;
+}
+
 .sidebar {
     --colors-foregrounds-content-tertiary: var(--maly-text);
 }

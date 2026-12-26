@@ -112,7 +112,7 @@ Mapování (šedé → `--maly-text` / `--dark-grey-text`, tmavé → `--black`,
 | overlay / overlay-light / overlay-dark | `#ffffffa6` / `#000000a6` | bílá / černá se stejnou průhledností |
 
 - [x] **T10 — tokeny šablony → paleta** (`style.css`)
-- [x] **T11 — pevné barvy šablony** (lišta chyby `.msg-error` pozadí + rámeček → `--rtenka`)
+- [x] **T11 — pevné barvy šablony** (lišta chyby `.msg-error` pozadí + rámeček → `--rtenka`; dále `.msg-success/notice` → `--green`, `.msg-warning` → `--horcice`, `.msg-info` → `--maly-text`, stejně texty validátoru)
 - [x] **T12 — křížek „odebrat“ v košíku vždy `--rtenka`**
-- [ ] **T13 — zbytky z nového auditu** (co po T10–T12 na stránkách zůstane mimo paletu)
+- [x] **T13 — zbytky z nového auditu** — barvy vzhledu z administrace (`--color-secondary`, `--color-tertiary` a všechny `-hover` = `#111111`, např. lišta „doprava zdarma“ v košíku) → `--black` (+ složky `-l` na 0 %). Audit 1440 i 390 poté bez barev mimo paletu, žádná pravidla šablony s pevnou barvou.
 - [ ] **T14 — snímky `media/shoptet-palette/template/`, VERSIONS**
