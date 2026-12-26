@@ -19,10 +19,9 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: šířka obsahu 361 px a boční odsazení 16 px, mezery mezi sekcemi (56 px), základní typografie
   (nadpis sekce 32/36, text 17/1.6, nadpis splitu 24/32), chování 394–1023 px.
   Hotovo když: na 393 px sedí odsazení 16 px a mezery mezi sekcemi s exportem; na 394–1023 px
-  zůstává jeden sloupec se stejnou typografií a odsazením jako na 393 a fotky se neroztahují
-  přes celou šířku tabletu (sloupec má strop šířky a je vycentrovaný).
+  zůstává jeden sloupec přes celou šířku s odsazením 16 px, typografie jako na 393 a fotky mají strop výšky.
 
-- [ ] **T1 — hero**
+- [x] **T1 — hero**
   Rozsah: fotka 361×480, jas, poloha nadpisu, wordmarku „haaro naturo“ a claimu.
   Hotovo když: výřez y 63–544 odpovídá exportu v poloze textů (±2 px) a jas fotky je srovnatelný.
 
@@ -59,11 +58,15 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: řádek „věrnostní – odznak 110 – program“, linka nad ním, mezery.
   Hotovo když: blok je na y 9141–9250.
 
-- [ ] **T10 — spodní CTA**
+- [x] **T10 — spodní CTA**
   Rozsah: fotka 361×361, jas a ořez, poloha textu a odkazu.
   Hotovo když: výřez y 9298–9658 odpovídá exportu v poloze textu a ořezu.
 
 ## Otevřené body
 
-- T0: mezi 394 a 1023 px je sloupec pevně 393 px a vycentrovaný (export jinou šířku nedefinuje).
-  Pokud chceš na tabletu širší sloupec (např. 600 px), je to jedna hodnota v `home.css`.
+- T0 (rozhodnuto Julií): 394–1023 px = obsah přes celou šířku s bočním odsazením 16 px, typografie jako na 393.
+  Fotky drží poměr z 393, ale mají strop výšky 1,5× výšky z exportu (karty 759/643/770/698, splity 330/360,
+  Pořádáme 542, CTA 540); nad stropem se ořezávají (cover). Bannery byliny/barvy mají text v obrázku,
+  takže se neořezávají a drží přirozený poměr.
+- T1: na tabletu (např. 1023 px) je hero 991×480 z `hero-mobile.png` — fotka je zvětšená a ořízlá na obličej.
+  Zvážit, zda od určité šířky (např. 600 px) nepoužít širokou desktopovou `hero.jpg`. Neřešeno, čeká na rozhodnutí.

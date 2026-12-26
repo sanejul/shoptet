@@ -238,10 +238,7 @@ body.in-index .welcome > div {
         max-width: 100% !important;
     }
 
-    /* Export definuje jen rám 393 px; 394–1023 drží stejný sloupec
-       vycentrovaný, aby se fotky a typografie neroztahovaly. */
     .hn-wrapper .hn-container {
-        max-width: 393px !important;
         padding-left: 0 !important;
         padding-right: 0 !important;
     }
@@ -594,18 +591,24 @@ body.in-index .welcome > div {
         font-size: 37px !important;
         line-height: 44px !important;
     }
+    .hn-hero__picture::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(40, 31, 24, 0.37);
+    }
     .hn-hero__wordmark {
         left: 16px;
-        top: 192px;
+        top: 196.5px;
         width: auto;
         height: auto;
         font-size: 84px !important;
-        line-height: 68px !important;
+        line-height: 59px !important;
     }
     .hn-hero__claim {
         left: 20px;
         top: auto;
-        bottom: 20px;
+        bottom: 21.5px;
         max-width: calc(100% - 32px);
         font-size: 20px !important;
         line-height: 25px !important;
@@ -655,6 +658,17 @@ body.in-index .welcome > div {
     .hn-cards > .hn-card:nth-child(3) .hn-card__media { aspect-ratio: 304 / 432; }
     .hn-card--cistota .hn-card__media,
     .hn-cards > .hn-card:nth-child(4) .hn-card__media { aspect-ratio: 304 / 392; }
+
+    /* Na tabletu (394–1023) by poměr stran z 393 dal až ~1400 px vysoké
+       fotky; strop = 1,5× výšky z exportu, dál se ořezává (cover). */
+    .hn-card--hydratace .hn-card__media,
+    .hn-cards > .hn-card:nth-child(1) .hn-card__media { max-height: 759px; }
+    .hn-card--objem .hn-card__media,
+    .hn-cards > .hn-card:nth-child(2) .hn-card__media { max-height: 643px; }
+    .hn-card--uhlazeni .hn-card__media,
+    .hn-cards > .hn-card:nth-child(3) .hn-card__media { max-height: 770px; }
+    .hn-card--cistota .hn-card__media,
+    .hn-cards > .hn-card:nth-child(4) .hn-card__media { max-height: 698px; }
 
     .hn-card__media img {
         width: 100% !important;
@@ -731,10 +745,12 @@ body.in-index .welcome > div {
     .hn-banner-picture + .hn-splits .hn-split__media img,
     .hn-container > .hn-splits:first-of-type .hn-split__media img {
         aspect-ratio: 361 / 220;
+        max-height: 330px;
     }
     .hn-section + .hn-splits .hn-split__media img,
     .hn-feature + .hn-splits .hn-split__media img {
         aspect-ratio: 361 / 240;
+        max-height: 360px;
     }
 
     /* 7) Pořádáme — čtvercový banner, text uvnitř, odstavec bez mezery */
@@ -742,6 +758,7 @@ body.in-index .welcome > div {
         padding: 24px 16px 24px 16px !important;
         height: auto !important;
         min-height: 361px;
+        max-height: 542px;
         aspect-ratio: 1 / 1;
         display: flex;
         flex-direction: column;
@@ -808,6 +825,7 @@ body.in-index .welcome > div {
     .hn-cta {
         height: auto;
         min-height: 360px;
+        max-height: 540px;
         aspect-ratio: 361 / 360;
     }
     .hn-cta__title {
