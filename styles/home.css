@@ -625,6 +625,7 @@ body.in-index .welcome > div {
     }
     .hn-container > .hn-splits + .hn-section { margin-top: 46px; }
     .hn-container > .hn-section + .hn-splits { margin-top: 50px; }
+    .hn-container > .hn-splits + .hn-feature { margin-top: 44px; }
 
     /* Karty: jeden sloupec, stejné poměry fotek jako desktop */
     .hn-cards {
@@ -769,7 +770,7 @@ body.in-index .welcome > div {
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
-        gap: 16px;
+        gap: 12px;
     }
     .hn-feature__bg { z-index: 0; }
     .hn-feature__title {
@@ -794,7 +795,7 @@ body.in-index .welcome > div {
     }
     .hn-feature__heading,
     .hn-feature__panel h3 {
-        margin: 0 0 8px !important;
+        margin: 0 0 10px !important;
         font-size: 24px !important;
         line-height: 28px !important;
         color: var(--white) !important;
