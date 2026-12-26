@@ -55,7 +55,7 @@ Pravidla:
   Rozsah: `style.css` (nevybraná varianta, `.red`, odebrání z košíku).
   Hotovo když: v repu není `--red`; chybový stav je čitelný a odlišný od zelené.
 
-- [ ] **T6 — stíny a linky přes paletu**
+- [x] **T6 — stíny a linky přes paletu**
   Rozsah: `style.css`, `navigation.css`.
   Hotovo když: v nich není `rgba(…)` s barvou mimo paletu.
 
