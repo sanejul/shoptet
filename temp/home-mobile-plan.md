@@ -58,7 +58,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: řádek „věrnostní – odznak 110 – program“, linka nad ním, mezery.
   Hotovo když: blok je na y 9141–9250.
 
-- [ ] **T10 — spodní CTA**
+- [x] **T10 — spodní CTA**
   Rozsah: fotka 361×361, jas a ořez, poloha textu a odkazu.
   Hotovo když: výřez y 9298–9658 odpovídá exportu v poloze textu a ořezu.
 
@@ -82,3 +82,5 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   bez textu (361×361 @3×), uložit jako `assets/home/optimized/workshopy-mobile.jpg` — pak jen `<picture>`
   v `banner.html`. Pozice bloku a všech řádků textu už sedí (±1 px).
 - T8: `kurz-barveni-mobile.jpg`, `skoleni-mobile.jpg` (1083×720, z exportu), pod 1024 px přes `<picture>`.
+- T10: drobnost — tmavé zelené v exportu mají o něco vyšší kontrast než naše fotka se `brightness(0.73)`;
+  světla a střední tóny sedí. Neřešeno dál.
