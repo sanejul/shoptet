@@ -1286,4 +1286,4 @@
 /* drobečková navigace */
 .breadcrumbs span { text-transform: lowercase !important; }
 .breadcrumbs { border-bottom-style: none; }
-.breadcrumbs-wrapper { border-bottom: 1px solid var(--gray); }
+.breadcrumbs-wrapper { border-bottom: 1px solid var(--maly-text); }

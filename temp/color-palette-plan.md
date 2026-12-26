@@ -47,7 +47,7 @@ Pravidla:
   Rozsah: `style.css` (tlačítka, formuláře, košík, hvězdičky).
   Hotovo když: v `style.css` není `--dark`.
 
-- [ ] **T4 — šedá: `--gray` → `--maly-text`**
+- [x] **T4 — šedá: `--gray` → `--maly-text`**
   Rozsah: `style.css`, `navigation.css` (linka drobečkové navigace).
   Hotovo když: v repu není `--gray`.
 

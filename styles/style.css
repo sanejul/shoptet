@@ -327,7 +327,7 @@ ol.cart-header li.active {
 }
 
 ol.cart-header li.active {
-    border-bottom: 1px solid var(--gray) !important;
+    border-bottom: 1px solid var(--maly-text) !important;
 }
 
 ol.cart-header li strong {
@@ -439,7 +439,7 @@ ol.cart-header li strong span:before {
 }
 
 .cart-widget-product-name > span {
-    color: var(--gray);
+    color: var(--maly-text);
 }
 
 .cart-widget-button .btn:after {
@@ -462,7 +462,7 @@ ol.cart-header li strong span:before {
 }
 
 .cart-summary .main-link-variant {
-    color: var(--gray) !important;
+    color: var(--maly-text) !important;
 }
 
 .cart-related-product .btn-primary {
