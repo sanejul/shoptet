@@ -91,6 +91,32 @@
     --express-checkout-color-red: var(--rtenka);
 }
 
+/* Hlášky šablony mají barvy napevno, ne přes tokeny. */
+.msg.msg-error {
+    background-color: var(--rtenka);
+    border-color: var(--rtenka);
+}
+
+.msg.msg-notice,
+.msg.msg-success {
+    background-color: var(--green);
+    border-color: var(--green);
+}
+
+.msg.msg-warning {
+    background-color: var(--horcice);
+    border-color: var(--horcice);
+}
+
+.msg.msg-info {
+    background-color: var(--maly-text);
+    border-color: var(--maly-text);
+}
+
+.js-validator-msg.msg-error { color: var(--rtenka); }
+.js-validator-msg.msg-warning { color: var(--horcice); }
+.js-validator-msg.msg-info { color: var(--maly-text); }
+
 /* ---- Ikony Font Awesome ---- */
 .fa, .fas, .far, .fab, .glyphicon {
     font-family: 'Font Awesome 5 Free', 'FontAwesome', serif !important;
