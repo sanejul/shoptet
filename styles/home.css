@@ -618,6 +618,13 @@ body.in-index .welcome > div {
         font-size: 36px !important;
         line-height: 34px !important;
     }
+    .hn-splits + .hn-section .hn-section__title {
+        margin-bottom: 24px;
+        font-size: 32px !important;
+        line-height: 36px !important;
+    }
+    .hn-container > .hn-splits + .hn-section { margin-top: 46px; }
+    .hn-container > .hn-section + .hn-splits { margin-top: 50px; }
 
     /* Karty: jeden sloupec, stejné poměry fotek jako desktop */
     .hn-cards {

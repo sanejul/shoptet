@@ -38,7 +38,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: nadpis, fotka 361×221, text, odkaz, linka mezi položkami; ořez fotek Jemné a Lupy.
   Hotovo když: polohy nadpisů a fotek sedí s exportem a ořezy Jemné/Lupy odpovídají.
 
-- [ ] **T5 — barvy (nadpis „Vstupte do světa…“ + banner)**
+- [x] **T5 — barvy (nadpis „Vstupte do světa…“ + banner)**
   Rozsah: nadpis na 2 řádky, banner s textem v obrázku 175 px.
   Hotovo když: nadpis a banner sedí s exportem (banner y 5290–5464).
 
