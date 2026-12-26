@@ -627,6 +627,7 @@ body.in-index .welcome > div {
     .hn-container > .hn-section + .hn-splits { margin-top: 50px; }
     .hn-container > .hn-splits + .hn-feature { margin-top: 44px; }
     .hn-container > .hn-feature + .hn-splits { margin-top: 50px; }
+    .hn-container > .hn-splits + .hn-loyalty { margin-top: 31px; }
 
     /* Karty: jeden sloupec, stejné poměry fotek jako desktop */
     .hn-cards {
@@ -722,7 +723,7 @@ body.in-index .welcome > div {
     .hn-splits:has(+ .hn-loyalty) .hn-split:last-child {
         border-bottom: 1px solid var(--dark-grey-text);
         margin-bottom: 0;
-        padding-bottom: 24px;
+        padding-bottom: 46px;
     }
     .hn-split__body {
         display: contents;
@@ -815,17 +816,22 @@ body.in-index .welcome > div {
 
     /* 9) Věrnostní program — vodorovně, odznak 110 px */
     .hn-loyalty {
-        gap: 12px;
-        min-height: 110px;
+        justify-content: center;
+        gap: 45px;
+        min-height: 115px;
     }
     .hn-loyalty h3 {
-        font-size: 20px !important;
+        margin: 0 !important;
+        font-size: 22px !important;
         line-height: 24px !important;
+        color: #1a1a1a !important;
         white-space: nowrap;
     }
+    /* odznak je PNG v #484848; export ho má v #1a1a1a */
     .hn-loyalty__badge {
-        width: 110px;
-        height: 110px;
+        width: 115px;
+        height: 115px;
+        filter: brightness(0.361);
     }
 
     /* 10) CTA — 361×360, text nahoře */

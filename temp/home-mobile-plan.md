@@ -54,7 +54,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: fotky 361×241, ořez a zalomení textu „Školení pro kadeřnice“.
   Hotovo když: ořez a počet řádků odpovídají exportu.
 
-- [ ] **T9 — věrnostní program**
+- [x] **T9 — věrnostní program**
   Rozsah: řádek „věrnostní – odznak 110 – program“, linka nad ním, mezery.
   Hotovo když: blok je na y 9141–9250.
 
