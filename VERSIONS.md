@@ -7,24 +7,31 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 | File | Live path | Current `v=` | Notes |
 |------|-----------|--------------|--------|
 | `styles/fonts.css` | `/user/documents/upload/styles/fonts.css` | `3` | |
-| `styles/base.css` | `/user/documents/upload/styles/base.css` | `6` | |
-| `styles/home.css` | `/user/documents/upload/styles/home.css` | `12` | |
-| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `24` | |
-| `styles/style.css` | `/user/documents/upload/styles/style.css` | `52` | **re-upload** → bump to **`53`** (product tiles: name Regular, price Medium) |
+| `styles/base.css` | `/user/documents/upload/styles/base.css` | `6` | **re-upload** → bump to **`7`** (palette: functional colors removed) |
+| `styles/home.css` | `/user/documents/upload/styles/home.css` | `12` | **re-upload** → bump to **`13`** (palette) |
+| `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `24` | **re-upload** → bump to **`25`** (palette) |
+| `styles/style.css` | `/user/documents/upload/styles/style.css` | `53` | **re-upload** → bump to **`54`** (palette) |
 | `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
-## Next upload (2026-12-26, product tiles variant B)
+## Next upload (2026-12-26, palette unification)
 
-1. Replace `styles/style.css` (delete then upload) → záhlaví `style.css?v=53`.
-2. Hard refresh a category (e.g. `/vlasova-kosmetika/`) at 1024px+ and below 1024px: name Fabrikat Regular 24px dark grey, price Fabrikat Medium 20px hořčice.
+Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, which live `style.css` v53 and `navigation.css` v24 still use.
+
+1. Replace `styles/style.css` → záhlaví `style.css?v=54`.
+2. Replace `styles/navigation.css` → záhlaví `navigation.css?v=25`.
+3. Replace `styles/home.css` → záhlaví `home.css?v=13`.
+4. Replace `styles/base.css` → záhlaví `base.css?v=7`.
+5. Hard refresh category, product (variant error), cart with a product, `/registrace/`, and the homepage below 600px (hero darkening) and below 1024px (loyalty row).
 
 ## History
 
 | Date | Change |
 |------|--------|
-| 2026-12-26 | Product tiles variant B (Julie): name Fabrikat Regular 24/28, price Fabrikat Medium 20/24 → style.css→53 (pending). |
+| 2026-12-26 | Palette unification (temp/color-palette-plan.md T2–T8): all repo colors from the Figma palette (exception `#1a1a1a` loyalty row) → style.css→54, navigation.css→25, home.css→13, base.css→7 (pending). |
+| 2026-12-26 | Julie uploaded style.css→53 (tiles variant B live). |
+| 2026-12-26 | Product tiles variant B (Julie): name Fabrikat Regular 24/28, price Fabrikat Medium 20/24 → style.css→53. |
 | 2026-12-26 | Julie uploaded base.css→6 and style.css→52 (product tiles live). |
 | 2026-12-26 | Product tiles in listings: name H3 dark grey face at 24/28, price Fabrikat Bold 20 hořčice, prices aligned per row → style.css→52, base.css→6 (palette incl. `--horcice`). |
 | 2026-12-26 | Live head shows home.css?v=12 and navigation.css?v=24 (Julie's upload of the previous batch). |

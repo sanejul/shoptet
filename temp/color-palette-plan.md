@@ -68,6 +68,22 @@ Pravidla:
   Rozsah: `--bg`, `--dark`, `--gray`, `--red`, zakomentovaná stará zelená; `body` pozadí → `--white`.
   Hotovo když: grep na `--bg|--dark\b|--gray|--red` v `styles/` nic nenajde.
 
-- [ ] **T9 — snímky „po“, kontrola barev Shoptetu, VERSIONS**
+- [x] **T9 — snímky „po“, kontrola barev Shoptetu, VERSIONS**
   Rozsah: stejné stránky jako T1 s lokálním CSS; výpis barev, které na stránkách zůstávají ze šablony Shoptetu (CDN, mimo repo) — jen hlášení; `VERSIONS.md`.
   Hotovo když: snímky jsou v `media/shoptet-palette/after/` a seznam k nahrání má nové `?v=`.
+
+## Zjištění z T9 — barvy ze šablony Shoptetu (mimo repo, nepřebito)
+
+Na kategorii, produktu (chyba varianty), košíku a `/registrace/` zůstávají barvy z CSS šablony Shoptetu (CDN).
+Nejsou v repu; přebití by bylo nové rozhodnutí. Návrh, kdyby se mělo pokračovat:
+
+| Barva šablony | Kde | Nejbližší paleta | Problém |
+|---|---|---|---|
+| `#767676` | text podkategorií, drobné texty | `--maly-text` | bez problému |
+| `#4d4d4d` | počet položek, e-mail v hlavičce košíku | `--dark-grey-text` | bez problému |
+| `#1f1f1f` | nadpisy (název kategorie, filtry) | `--black` | bez problému |
+| `#111111` | 1 prvek v košíku (lišta doprava zdarma) | `--black` | bez problému |
+| `#dadada` | rámečky filtrů, oddělovače | žádná světle šedá — nejbližší `--white` | **rámečky by zmizely** |
+| `#f6f6f6` | pozadí hlavičky kategorie, filtrů, záložek | `--white` | **panely by splynuly s pozadím** |
+| `#d33a36` | lišta chyby („Zvolte variantu“), texty validace formuláře | `--rtenka` | **bílý text na rtěnce 4,15 : 1 (pod 4,5)**; text rtěnkou na bílé 4,15 |
+| `#c42b41` | rámeček lišty chyby | `--rtenka` | spolu s lištou výše |
