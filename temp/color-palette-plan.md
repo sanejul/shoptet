@@ -111,7 +111,7 @@ Mapování (šedé → `--maly-text` / `--dark-grey-text`, tmavé → `--black`,
 | focus-primary | `#09367e` | `--dark-grey-text` (nejbližší) |
 | overlay / overlay-light / overlay-dark | `#ffffffa6` / `#000000a6` | bílá / černá se stejnou průhledností |
 
-- [ ] **T10 — tokeny šablony → paleta** (`style.css`)
+- [x] **T10 — tokeny šablony → paleta** (`style.css`)
 - [ ] **T11 — pevné barvy šablony** (lišta chyby `.msg-error` pozadí + rámeček → `--rtenka`)
 - [ ] **T12 — křížek „odebrat“ v košíku vždy `--rtenka`**
 - [ ] **T13 — zbytky z nového auditu** (co po T10–T12 na stránkách zůstane mimo paletu)

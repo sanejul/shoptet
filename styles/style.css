@@ -29,6 +29,68 @@
    později; zatím jde o sjednocení vzhledu se značkou.
    ================================================================= */
 
+/* ---- Barvy šablony Shoptetu → paleta Figmy ----
+   Šablona bere barvy z těchto tokenů (main-11.less…css na CDN). Stejný
+   selektor načtený po šabloně je přepíše. Mapování: temp/color-palette-plan.md. */
+:root {
+    --colors-surface-primary: var(--white);
+    --colors-surface-secondary: var(--white);
+    --colors-surface-subtle: var(--white);
+    --colors-surface-tertiary: var(--white);
+    --colors-surface-quaternary: var(--maly-text);
+    --colors-surface-disabled: var(--white);
+    --colors-surface-overlay: rgba(255, 255, 255, 0.65);
+    --colors-surface-overlay-light: rgba(255, 255, 255, 0.65);
+    --colors-surface-overlay-dark: rgba(0, 0, 0, 0.65);
+    --colors-surface-white: var(--white);
+    --colors-surface-black: var(--black);
+    --colors-surface-rating: var(--horcice);
+    --colors-focus-primary: var(--dark-grey-text);
+    --colors-focus-secondary: var(--white);
+    --colors-foregrounds-headlines-primary: var(--black);
+    --colors-foregrounds-content-primary: var(--black);
+    --colors-foregrounds-content-primary-dark: var(--black);
+    --colors-foregrounds-content-secondary: var(--dark-grey-text);
+    --colors-foregrounds-content-quaternary: var(--maly-text);
+    --colors-foregrounds-content-tertiary: var(--maly-text);
+    --colors-foregrounds-content-inverted: var(--white);
+    --colors-foregrounds-icons-primary: var(--maly-text);
+    --colors-foregrounds-borders-primary: var(--maly-text);
+    --colors-foregrounds-borders-secondary: var(--white);
+    --colors-foregrounds-borders-tertiary: var(--maly-text);
+    --colors-forms-background: var(--white);
+    --colors-forms-border: var(--maly-text);
+    --colors-forms-activated: var(--maly-text);
+    --colors-forms-informative: var(--maly-text);
+    --colors-forms-positive: var(--green);
+    --colors-forms-warning: var(--horcice);
+    --colors-forms-critical: var(--rtenka);
+    --colors-forms-disabled: var(--white);
+    --colors-state-danger: var(--rtenka);
+    --colors-state-warning: var(--horcice);
+    --colors-state-informative: var(--maly-text);
+    --colors-state-success: var(--green);
+    --colors-tags-green: var(--green);
+    --colors-tags-pink: var(--rtenka);
+    --colors-tags-red: var(--rtenka);
+    --colors-tags-yellow: var(--horcice);
+    --colors-tags-blue: var(--maly-text);
+    --colors-tags-turquoise: var(--maly-text);
+}
+
+.sidebar {
+    --colors-foregrounds-content-tertiary: var(--maly-text);
+}
+
+.express-checkout {
+    --express-checkout-color-black: var(--black);
+    --express-checkout-color-white: var(--white);
+    --express-checkout-color-gray: var(--maly-text);
+    --express-checkout-color-gray-light: var(--white);
+    --express-checkout-color-green: var(--green);
+    --express-checkout-color-red: var(--rtenka);
+}
+
 /* ---- Ikony Font Awesome ---- */
 .fa, .fas, .far, .fab, .glyphicon {
     font-family: 'Font Awesome 5 Free', 'FontAwesome', serif !important;
