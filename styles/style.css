@@ -71,6 +71,7 @@
     font-size: 24px !important;
     line-height: 28px !important;
     letter-spacing: -0.01em;
+    text-align: center;
     margin-bottom: 0 !important;
     align-content: center;
 }
@@ -85,6 +86,18 @@
 
 .products-block {
     justify-content: left;
+}
+
+/* Název + cena drží u spodku dlaždice, aby ceny v řadě seděly na jedné
+   linii i při jedno- a dvouřádkových názvech. */
+.products-block.products .p .p-in {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    padding-top: 16px;
+}
+
+.products-block.products .p .p-bottom {
+    margin-top: 8px;
 }
 
 /* Cena: řez a velikost jako ceny v ceníku Kadeřnictví ve Figmě (Fabrikat Bold 20). */
