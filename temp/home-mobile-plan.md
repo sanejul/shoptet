@@ -50,7 +50,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: čtverec 361×362, zalomení textu, poloha botanické kresby (ořez fotky).
   Hotovo když: zalomení řádků a poloha kresby odpovídají exportu (y 7463–7824).
 
-- [ ] **T8 — splity kurz / školení**
+- [x] **T8 — splity kurz / školení**
   Rozsah: fotky 361×241, ořez a zalomení textu „Školení pro kadeřnice“.
   Hotovo když: ořez a počet řádků odpovídají exportu.
 
@@ -81,3 +81,4 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   vyříznout nejde (je přes něj text). Potřeba: z Figmy exportovat pozadí mobilního bloku Pořádáme
   bez textu (361×361 @3×), uložit jako `assets/home/optimized/workshopy-mobile.jpg` — pak jen `<picture>`
   v `banner.html`. Pozice bloku a všech řádků textu už sedí (±1 px).
+- T8: `kurz-barveni-mobile.jpg`, `skoleni-mobile.jpg` (1083×720, z exportu), pod 1024 px přes `<picture>`.

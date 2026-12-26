@@ -626,6 +626,7 @@ body.in-index .welcome > div {
     .hn-container > .hn-splits + .hn-section { margin-top: 46px; }
     .hn-container > .hn-section + .hn-splits { margin-top: 50px; }
     .hn-container > .hn-splits + .hn-feature { margin-top: 44px; }
+    .hn-container > .hn-feature + .hn-splits { margin-top: 50px; }
 
     /* Karty: jeden sloupec, stejné poměry fotek jako desktop */
     .hn-cards {
