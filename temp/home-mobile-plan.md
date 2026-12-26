@@ -34,7 +34,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: mobilní obrázek s textem, výška 175 px, ořez, mezery nad a pod.
   Hotovo když: banner je na y 3216–3390 a ořez odpovídá exportu.
 
-- [ ] **T4 — splity typy vlasů (jemné / silné / lupy)**
+- [x] **T4 — splity typy vlasů (jemné / silné / lupy)**
   Rozsah: nadpis, fotka 361×221, text, odkaz, linka mezi položkami; ořez fotek Jemné a Lupy.
   Hotovo když: polohy nadpisů a fotek sedí s exportem a ořezy Jemné/Lupy odpovídají.
 
@@ -70,3 +70,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   takže se neořezávají a drží přirozený poměr.
 - T1 (rozhodnuto Julií): hero pod 600 px = `hero-mobile.png` se ztmavením (overlay jen pod 600 px);
   od 600 px = široká desktopová `hero.jpg` bez ztmavení, stejně jako desktop od 1024 px.
+- T4: ořezy fotek splitů nešly trefit přes CSS — export ukazuje širší záběr, než obsahují naše zdrojové fotky.
+  Figma MCP je na Starter plánu vyčerpaný (limit volání), proto jsou mobilní fotky vyříznuté přímo
+  z exportu `mobile-final-2.png` (3×, 1083×660): `jemne-vlasy-mobile.jpg`, `silne-vlasy-mobile.jpg`,
+  `mastne-vlasy-mobile.jpg`. V `banner.html` přes `<picture>` pod 1024 px; desktop beze změny.
