@@ -58,7 +58,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: řádek „věrnostní – odznak 110 – program“, linka nad ním, mezery.
   Hotovo když: blok je na y 9141–9250.
 
-- [x] **T10 — spodní CTA**
+- [ ] **T10 — spodní CTA**
   Rozsah: fotka 361×361, jas a ořez, poloha textu a odkazu.
   Hotovo když: výřez y 9298–9658 odpovídá exportu v poloze textu a ořezu.
 
