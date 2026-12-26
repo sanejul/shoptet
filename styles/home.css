@@ -835,14 +835,15 @@ body.in-index .welcome > div {
         margin: 0 !important;
         font-size: 22px !important;
         line-height: 24px !important;
-        color: var(--black) !important;
+        color: #1a1a1a !important;
         white-space: nowrap;
     }
-    /* odznak je PNG v #484848, filtrem do černé jako nadpis */
+    /* Výjimka z palety: export mobile-final-2 má nadpis i odznak v #1a1a1a;
+       černá (--black) by se od exportu lišila o ~30 úrovní. Odznak je PNG v #484848. */
     .hn-loyalty__badge {
         width: 115px;
         height: 115px;
-        filter: brightness(0);
+        filter: brightness(0.361);
     }
 
     /* 10) CTA — 361×360, text nahoře */
@@ -878,6 +879,6 @@ body.in-index .welcome > div {
         content: '';
         position: absolute;
         inset: 0;
-        background: rgba(0, 0, 0, 0.37);
+        background: rgba(0, 0, 0, 0.25);
     }
 }

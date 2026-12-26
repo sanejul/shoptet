@@ -28,8 +28,8 @@ Pravidla:
 | stín `rgba(149,157,165,.2)` | – | `rgba(91,91,91,.12)` = `--maly-text` na 12 % | – | neutrální šedá místo modrošedé; 12 % drží stejnou sílu stínu (nejbližší RGB by byla světle zelená — nedává smysl) |
 | linky `rgba(72,72,72,.12)` | – | beze změny = `--dark-grey-text` na 12 % | – | už je barva palety |
 | `home.css` `#828282` (text splitu) | 3,84 | `--maly-text` | 6,79 | nejbližší šedá |
-| `home.css` `#1a1a1a` (věrnostní program + odznak) | – | `--black` | – | nejbližší; odznak filtrem do černé |
-| `home.css` `rgba(40,31,24,.37)` (ztmavení hero pod 600 px) | – | `rgba(0,0,0,.37)` = `--black` na 37 % | – | nejbližší, ztmavení prakticky stejné |
+| `home.css` `#1a1a1a` (věrnostní program + odznak) | – | **výjimka: zůstává `#1a1a1a`** | – | export `mobile-final-2` má text ≈ `#1e1e1e`; černá je o ~30 úrovní tmavší, `#484848` o ~42 → žádná barva palety není v toleranci shody |
+| `home.css` `rgba(40,31,24,.37)` (ztmavení hero pod 600 px) | – | `rgba(0,0,0,.25)` = `--black` na 25 % | – | černá na 37 % byla vůči exportu o 6–9 úrovní tmavší; na 25 % sedí průměr ±0,5 úrovně (třetiny −2,7…+3,5) |
 
 ## Úkoly
 
