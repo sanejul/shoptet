@@ -64,7 +64,7 @@ Pravidla:
   Rozsah: `home.css` (`--bg`, `#828282`, `#1a1a1a` + filtr odznaku, ztmavení hero).
   Hotovo když: v `home.css` není barva mimo paletu.
 
-- [ ] **T8 — smazat funkční blok v `base.css`**
+- [x] **T8 — smazat funkční blok v `base.css`**
   Rozsah: `--bg`, `--dark`, `--gray`, `--red`, zakomentovaná stará zelená; `body` pozadí → `--white`.
   Hotovo když: grep na `--bg|--dark\b|--gray|--red` v `styles/` nic nenajde.
 

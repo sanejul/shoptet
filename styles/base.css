@@ -30,17 +30,6 @@
        dítě width:100% + max-width: var(--content-max). */
     --content-max:    1312px;
     --page-gutter:    64px;
-
-    /* ---- FUNKČNÍ BARVY E-SHOPU ----
-       Nejsou součástí Figma palety titulní stránky. Používají je
-       přebíjené stránky Shoptetu (košík, stavy, formuláře). Kompletní
-       redesign těchto stránek (a sjednocení s paletou výše) přijde
-       později — viz navigation.css / style.css. */
-    --bg:    #ffffff;
-    --dark:  #111111;
-    --gray:  #767676;
-    /*--green: #24ae60;*/
-    --red:   #e74b3b;
 }
 
 /* Mobil / tablet: žádný desktopový 64px gutter — jinak welcome-wrapper
@@ -57,7 +46,7 @@
    ================================================================= */
 body {
     color: var(--dark-grey-text);
-    background-color: var(--bg);
+    background-color: var(--white);
     font-family: 'Inter', sans-serif;  /* běžný text = Inter (dle Figmy) */
     overflow-x: hidden !important;     /* probití titulky na plnou šířku nesmí vyvolat vodorovný posuvník */
 }
