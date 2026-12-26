@@ -42,7 +42,7 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Rozsah: nadpis na 2 řádky, banner s textem v obrázku 175 px.
   Hotovo když: nadpis a banner sedí s exportem (banner y 5290–5464).
 
-- [ ] **T6 — splity barvení (doma / v salonu / konzultace)**
+- [x] **T6 — splity barvení (doma / v salonu / konzultace)**
   Rozsah: fotky 361×241, ořez „Barvení v salonu“, zalomení textů.
   Hotovo když: polohy a ořezy sedí s exportem.
 
@@ -74,3 +74,5 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Figma MCP je na Starter plánu vyčerpaný (limit volání), proto jsou mobilní fotky vyříznuté přímo
   z exportu `mobile-final-2.png` (3×, 1083×660): `jemne-vlasy-mobile.jpg`, `silne-vlasy-mobile.jpg`,
   `mastne-vlasy-mobile.jpg`. V `banner.html` přes `<picture>` pod 1024 px; desktop beze změny.
+- T6: stejný postup jako T4 — `barveni-doma-mobile.jpg`, `barveni-v-salonu-mobile.jpg`, `konzultace-mobile.jpg`
+  (1083×720, vyříznuté z exportu), pod 1024 px přes `<picture>`.
