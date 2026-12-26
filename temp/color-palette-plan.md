@@ -39,7 +39,7 @@ Pravidla:
   Rozsah: kategorie `/vlasova-kosmetika/`, košík s produktem `/kosik/`, formulář `/registrace/`; 1440 a 390 px; živý web.
   Hotovo když: snímky jsou v `media/shoptet-palette/before/` v Agent Store.
 
-- [ ] **T2 — bílá: `--bg` a `#fff` → `--white`**
+- [x] **T2 — bílá: `--bg` a `#fff` → `--white`**
   Rozsah: `style.css`.
   Hotovo když: v `style.css` není `--bg` ani `#fff`.
 

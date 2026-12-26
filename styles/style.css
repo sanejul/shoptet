@@ -46,7 +46,7 @@
 
 .latest-contribution-box {
     border-top: 1px solid var(--dark);
-    background-color: var(--bg);
+    background-color: var(--white);
     margin: 0 1rem;
 }
 
@@ -133,7 +133,7 @@ small {
 }
 
 .products-page .product {
-    background-color: #fff !important;
+    background-color: var(--white) !important;
 }
 
 a.link-icon:hover,
@@ -217,7 +217,7 @@ a.link-icon:hover,
    ================================================================= */
 a.btn.btn-conversion,
 .add-to-cart-button {
-    color: var(--bg) !important;
+    color: var(--white) !important;
     background-color: var(--dark) !important;
     border: 1px solid var(--dark) !important;
 }
@@ -225,19 +225,19 @@ a.btn.btn-conversion,
 a.btn.btn-conversion:hover,
 .add-to-cart-button:hover {
     color: var(--dark) !important;
-    background-color: var(--bg) !important;
+    background-color: var(--white) !important;
 }
 
 a.next-step-back,
 .toggle-contacts {
     color: var(--dark) !important;
-    background-color: var(--bg) !important;
+    background-color: var(--white) !important;
     border: 1px solid var(--dark) !important;
 }
 
 .btn.btn-secondary {
     color: var(--dark) !important;
-    background-color: var(--bg) !important;
+    background-color: var(--white) !important;
     border: 1px solid var(--dark) !important;
 }
 
@@ -254,7 +254,7 @@ a.next-step-back,
 }
 
 .btn.btn-arrow-right:before {
-    color: var(--bg) !important;
+    color: var(--white) !important;
 }
 
 /* =================================================================
@@ -278,14 +278,14 @@ select:focus-visible {
     border-color: var(--dark) !important;
     border-radius: 1px !important;
     color: var(--dark) !important;
-    background-color: var(--bg) !important;
+    background-color: var(--white) !important;
     box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
     outline: none !important;
 }
 
 :where(.ums_forms_redesign--off) .form-control,
 :where(.ums_forms_redesign--off) select {
-    background-color: var(--bg) !important;
+    background-color: var(--white) !important;
     border-color: var(--dark) !important;
     color: var(--dark) !important;
 }
@@ -311,7 +311,7 @@ ol.cart-header li a span:before {
     border-radius: 0 !important;
     border-width: 1px !important;
     border-color: var(--dark) !important;
-    background-color: var(--bg) !important;
+    background-color: var(--white) !important;
 }
 
 .cart-header .step span {
@@ -321,9 +321,9 @@ ol.cart-header li a span:before {
 ol.cart-header li.active strong span:before,
 ol.cart-header li.active a span:before,
 ol.cart-header li.active {
-    color: var(--bg) !important;
+    color: var(--white) !important;
     background-color: var(--dark) !important;
-    border-color: var(--bg) !important;
+    border-color: var(--white) !important;
 }
 
 ol.cart-header li.active {
@@ -368,7 +368,7 @@ ol.cart-header li strong span:before {
 .quantity .increase {
     border-color: var(--dark) !important;
     border-radius: 1px !important;
-    background-color: var(--bg) !important;
+    background-color: var(--white) !important;
 }
 
 .quantity input[type=number]:focus-visible {
@@ -378,13 +378,13 @@ ol.cart-header li strong span:before {
 .quantity-form .quantity .increase {
     border-top-right-radius: 1px;
     border-color: var(--dark) !important;
-    background-color: var(--bg) !important;
+    background-color: var(--white) !important;
 }
 
 .quantity-form .quantity .decrease {
     border-bottom-right-radius: 1px;
     border-color: var(--dark) !important;
-    background-color: var(--bg) !important;
+    background-color: var(--white) !important;
 }
 
 .cart-table tr > td {
