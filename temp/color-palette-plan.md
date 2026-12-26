@@ -60,7 +60,7 @@ Pravidla:
   Rozsah: `style.css`, `navigation.css`.
   Hotovo když: v nich není `rgba(…)` s barvou mimo paletu.
 
-- [ ] **T7 — titulka**
+- [x] **T7 — titulka**
   Rozsah: `home.css` (`--bg`, `#828282`, `#1a1a1a` + filtr odznaku, ztmavení hero).
   Hotovo když: v `home.css` není barva mimo paletu.
 

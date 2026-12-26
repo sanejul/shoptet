@@ -46,9 +46,9 @@ body.in-index .welcome > div {
 }
 
 .homepage-box {
-    background-color: var(--bg);
-    border-top-color: var(--bg);
-    border-bottom-color: var(--bg);
+    background-color: var(--white);
+    border-top-color: var(--white);
+    border-bottom-color: var(--white);
 }
 
 /* =================================================================
@@ -437,7 +437,7 @@ body.in-index .welcome > div {
 .hn-split__text {
     width: 100%;
     margin: 0;
-    color: #828282;
+    color: var(--maly-text);
 }
 
 /* =================================================================
@@ -835,14 +835,14 @@ body.in-index .welcome > div {
         margin: 0 !important;
         font-size: 22px !important;
         line-height: 24px !important;
-        color: #1a1a1a !important;
+        color: var(--black) !important;
         white-space: nowrap;
     }
-    /* odznak je PNG v #484848; export ho má v #1a1a1a */
+    /* odznak je PNG v #484848, filtrem do černé jako nadpis */
     .hn-loyalty__badge {
         width: 115px;
         height: 115px;
-        filter: brightness(0.361);
+        filter: brightness(0);
     }
 
     /* 10) CTA — 361×360, text nahoře */
@@ -878,6 +878,6 @@ body.in-index .welcome > div {
         content: '';
         position: absolute;
         inset: 0;
-        background: rgba(40, 31, 24, 0.37);
+        background: rgba(0, 0, 0, 0.37);
     }
 }
