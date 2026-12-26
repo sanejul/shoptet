@@ -9,6 +9,7 @@ Soubory: `styles/base.css`, `styles/style.css`, `styles/navigation.css`, `styles
 `scripts/nav.js` barvy nenastavuje. `index.js` je nepoužívaný Tailwind config (nenahrává se) — beze změny.
 
 Pravidla:
+- Průhledné barvy se píšou jako `rgba()` s RGB barvy palety (`--maly-text` = 91,91,91; `--dark-grey-text` = 72,72,72), ne `color-mix()` — kvůli starším prohlížečům.
 - Každý úkol = jeden commit `palette: Tn …` + odškrtnutí zde.
 - Náhrada = nejbližší barva palety; když by nejbližší barva rozbila význam nebo kontrast, úkol se zastaví a hlásí.
 - Kontrola: živé HTML Shoptetu s lokálním CSS (headless), kategorie, košík s produktem, formulář.
@@ -24,11 +25,11 @@ Pravidla:
 | `--gray` `#767676` | 4,54 | `--maly-text` `#5b5b5b` | 6,79 | nejbližší šedá, kontrast se zlepší |
 | `--red` `#e74b3b` (chyby, odebrání) | 3,84 | `--rtenka` `#c45c63` | 4,15 | jediná červená v paletě, kontrast se mírně zlepší; zůstává odlišná od zelené |
 | `--green` | – | už je Figma Green `#9AA839` (Julie) | 2,61 | beze změny; pozn.: zelený text má nízký kontrast |
-| stín `rgba(149,157,165,.2)` | – | `--maly-text` na 12 % | – | neutrální šedá místo modrošedé; 12 % drží stejnou sílu stínu (nejbližší RGB by byla světle zelená — nedává smysl) |
-| linky `rgba(72,72,72,.12)` | – | `--dark-grey-text` na 12 % | – | totožná barva, jen přes proměnnou |
+| stín `rgba(149,157,165,.2)` | – | `rgba(91,91,91,.12)` = `--maly-text` na 12 % | – | neutrální šedá místo modrošedé; 12 % drží stejnou sílu stínu (nejbližší RGB by byla světle zelená — nedává smysl) |
+| linky `rgba(72,72,72,.12)` | – | beze změny = `--dark-grey-text` na 12 % | – | už je barva palety |
 | `home.css` `#828282` (text splitu) | 3,84 | `--maly-text` | 6,79 | nejbližší šedá |
 | `home.css` `#1a1a1a` (věrnostní program + odznak) | – | `--black` | – | nejbližší; odznak filtrem do černé |
-| `home.css` `rgba(40,31,24,.37)` (ztmavení hero pod 600 px) | – | `--black` na 37 % | – | nejbližší, ztmavení prakticky stejné |
+| `home.css` `rgba(40,31,24,.37)` (ztmavení hero pod 600 px) | – | `rgba(0,0,0,.37)` = `--black` na 37 % | – | nejbližší, ztmavení prakticky stejné |
 
 ## Úkoly
 

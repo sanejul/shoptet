@@ -175,7 +175,7 @@ a.link-icon:hover,
 }
 
 .advanced-parameter-inner {
-    box-shadow: color-mix(in srgb, var(--maly-text) 12%, transparent) 0px 8px 24px;
+    box-shadow: rgba(91, 91, 91, 0.12) 0px 8px 24px;
 }
 
 .p-short-description {
@@ -188,7 +188,7 @@ a.link-icon:hover,
 
 .p-detail .add-to-cart .quantity {
     border-style: solid !important;
-    box-shadow: color-mix(in srgb, var(--maly-text) 12%, transparent) 0px 8px 24px;
+    box-shadow: rgba(91, 91, 91, 0.12) 0px 8px 24px;
 }
 
 .p-thumbnails a img {
@@ -279,7 +279,7 @@ select:focus-visible {
     border-radius: 1px !important;
     color: var(--black) !important;
     background-color: var(--white) !important;
-    box-shadow: color-mix(in srgb, var(--maly-text) 12%, transparent) 0px 8px 24px;
+    box-shadow: rgba(91, 91, 91, 0.12) 0px 8px 24px;
     outline: none !important;
 }
 
