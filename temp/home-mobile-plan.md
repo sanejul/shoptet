@@ -68,5 +68,5 @@ Souřadnice v exportu jsou v bodech 393 px rámu (export ÷ 3). Hero začíná n
   Fotky drží poměr z 393, ale mají strop výšky 1,5× výšky z exportu (karty 759/643/770/698, splity 330/360,
   Pořádáme 542, CTA 540); nad stropem se ořezávají (cover). Bannery byliny/barvy mají text v obrázku,
   takže se neořezávají a drží přirozený poměr.
-- T1: na tabletu (např. 1023 px) je hero 991×480 z `hero-mobile.png` — fotka je zvětšená a ořízlá na obličej.
-  Zvážit, zda od určité šířky (např. 600 px) nepoužít širokou desktopovou `hero.jpg`. Neřešeno, čeká na rozhodnutí.
+- T1 (rozhodnuto Julií): hero pod 600 px = `hero-mobile.png` se ztmavením (overlay jen pod 600 px);
+  od 600 px = široká desktopová `hero.jpg` bez ztmavení, stejně jako desktop od 1024 px.

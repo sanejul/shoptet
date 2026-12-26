@@ -591,12 +591,6 @@ body.in-index .welcome > div {
         font-size: 37px !important;
         line-height: 44px !important;
     }
-    .hn-hero__picture::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: rgba(40, 31, 24, 0.37);
-    }
     .hn-hero__wordmark {
         left: 16px;
         top: 196.5px;
@@ -839,5 +833,16 @@ body.in-index .welcome > div {
         left: 16px;
         top: auto;
         bottom: 17px;
+    }
+}
+
+/* Pod 600 px hero používá hero-mobile.png (zdroj v banner.html), který je
+   oproti exportu světlejší; od 600 px je široká hero.jpg bez ztmavení. */
+@media (max-width: 599px) {
+    .hn-hero__picture::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(40, 31, 24, 0.37);
     }
 }
