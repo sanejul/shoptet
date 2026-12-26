@@ -17,7 +17,7 @@ Pravidla:
 
 ## Mapování
 
-| Dnes | Kontrast na bílé | Nahrada | Kontrast | Proč |
+| Dnes | Kontrast na bílé | Náhrada | Kontrast | Proč |
 |------|------------------|---------|----------|------|
 | `--bg` `#ffffff`, `#fff` | – | `--white` | – | totožná barva |
 | `--dark` `#111111` | 18,9 | `--black` `#000000` | 21 | nejbližší (vzdálenost 29 vs. 95 k dark grey) |
@@ -35,7 +35,7 @@ Pravidla:
 - [x] **T0 — plán**
   Hotovo když: tento soubor je v repu.
 
-- [ ] **T1 — snímky „před“**
+- [x] **T1 — snímky „před“**
   Rozsah: kategorie `/vlasova-kosmetika/`, košík s produktem `/kosik/`, formulář `/registrace/`; 1440 a 390 px; živý web.
   Hotovo když: snímky jsou v `media/shoptet-palette/before/` v Agent Store.
 
