@@ -87,3 +87,32 @@ Nejsou v repu; přebití by bylo nové rozhodnutí. Návrh, kdyby se mělo pokra
 | `#f6f6f6` | pozadí hlavičky kategorie, filtrů, záložek | `--white` | **panely by splynuly s pozadím** |
 | `#d33a36` | lišta chyby („Zvolte variantu“), texty validace formuláře | `--rtenka` | **bílý text na rtěnce 4,15 : 1 (pod 4,5)**; text rtěnkou na bílé 4,15 |
 | `#c42b41` | rámeček lišty chyby | `--rtenka` | spolu s lištou výše |
+
+## Druhá fáze — přebití barev šablony Shoptetu (rozhodla Julie: vše na paletu, doladí se později)
+
+Šablona (CDN `main-11.less…css`) bere barvy z vlastních tokenů v `:root` (`--colors-foregrounds-*`, `--colors-forms-*`,
+`--colors-state-*`, `--colors-surface-*`, `--colors-tags-*`, `--express-checkout-color-*`) a `.sidebar`.
+Přebíjíme je v `style.css` stejným selektorem (načítá se po šabloně, takže vyhrává), plus pár pravidel s pevnou barvou.
+
+Mapování (šedé → `--maly-text` / `--dark-grey-text`, tmavé → `--black`, chyby → `--rtenka`):
+
+| Token šablony | Hodnota | Paleta |
+|---|---|---|
+| content-primary, headlines-primary, content-primary-dark, surface-black | `#1f1f1f` / `#000` | `--black` |
+| content-secondary | `#4d4d4d` | `--dark-grey-text` |
+| content-tertiary, content-quaternary, icons-primary, borders-primary, borders-tertiary, surface-quaternary, forms-border | `#767676` / `#707070` / `#666` / `#919191` | `--maly-text` |
+| **světle šedé**: borders-secondary `#dadada`, surface-secondary `#f6f6f6`, surface-subtle `#e6e6e6`, surface-tertiary `#ccc`, surface-disabled `#d1d1d1`, forms-disabled `#ebebeb`, express gray-light `#cfcfcf` | | `--white` (nejbližší k `#dadada` i `#f6f6f6`; jedna barva pro všechny světle šedé — rámečky a panely splynou s pozadím) |
+| content-inverted, surface-primary/white, forms-background, focus-secondary | `#fff` | `--white` |
+| state-danger, forms-critical, tags red/pink, express red | `#d33a36` / `#d00000` / `#d34343` / `#e60000` | `--rtenka` |
+| state-success, forms-positive, tags green, express green | `#3a800e` / `#2a5c0a` / `#2a861d` | `--green` |
+| state-warning, forms-warning, tags yellow | `#c75300` / `#ffc702` | `--horcice` (varování zůstává odlišné od chyby) |
+| surface-rating (hvězdičky) | `#b87800` | `--horcice` (nejbližší) |
+| state/forms-informative, forms-activated, tags turquoise/blue | modré / tyrkysová | `--maly-text` (modrá v paletě není) |
+| focus-primary | `#09367e` | `--dark-grey-text` (nejbližší) |
+| overlay / overlay-light / overlay-dark | `#ffffffa6` / `#000000a6` | bílá / černá se stejnou průhledností |
+
+- [ ] **T10 — tokeny šablony → paleta** (`style.css`)
+- [ ] **T11 — pevné barvy šablony** (lišta chyby `.msg-error` pozadí + rámeček → `--rtenka`)
+- [ ] **T12 — křížek „odebrat“ v košíku vždy `--rtenka`**
+- [ ] **T13 — zbytky z nového auditu** (co po T10–T12 na stránkách zůstane mimo paletu)
+- [ ] **T14 — snímky `media/shoptet-palette/template/`, VERSIONS**
