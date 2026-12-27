@@ -27,6 +27,7 @@ Changed files ( `?v=` numbers unchanged until Julie reports the upload):
 - `scripts/nav.js` — cart variant line: bold only the value after the colon
 - `styles/style.css` — checkout `/objednavka/krok-1/`: cart-like type and stepper, visible radio check, readable larger continue/back buttons
 - `styles/style.css` — checkout `/objednavka/krok-2/`: same type, stepper, visible checkbox check, readable order/back; cart and customer-info back/continue 17 px
+- `styles/style.css` — cart, shipping and customer info: headings and forms left; desktop card padding 20 px left and right
 
 ## Next upload (2026-12-26, palette unification)
 
@@ -49,6 +50,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 | 2026-12-27 | Cart: all stepper steps Fabrikat, product names Fabrikat Medium 20 px, variant values bold, total Fabrikat Bold 29 px. `v=` unchanged. |
 | 2026-12-27 | Checkout shipping/payment: Fabrikat stepper like cart, Inter 17 text, black radio check, continue/back 17 px with contrast. `v=` unchanged. |
 | 2026-12-27 | Checkout customer info: same type and stepper, black checkbox check, order/back contrast; cart and customer-info back/continue 17 px. `v=` unchanged. |
+| 2026-12-27 | Cart, shipping and customer info: headings and forms left; desktop cards 20 px padding on both sides. `v=` unchanged. |
 | 2026-12-27 | Mobile &lt;1024: cart icon skips overlay and opens `/kosik/`; desktop hover preview unchanged → nav.js→4 (pending). |
 | 2026-12-27 | Cart/checkout: show header search icon (Shoptet `ordering-process` hid it) → still navigation.css→25 (pending). |
 | 2026-12-27 | Visible text: links/hover that Shoptet paints with admin `--color-primary` `#ffffff` → `--dark-grey-text`; photo/hero whites kept → still style.css→54 (pending). |
