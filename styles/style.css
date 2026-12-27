@@ -713,21 +713,34 @@ body.in-kosik #content .price.price-secondary {
     color: var(--maly-text) !important;
 }
 
-/* Název položky: nejbližší vzor položka ceníku Kadeřnictví („Foukaná“),
-   Inter 16 px. Medium v fonts.css není, proto Regular 400. */
-body.in-kosik .cart-table td.p-name a.main-link {
-    font-family: 'Inter', sans-serif !important;
-    font-size: 16px !important;
+/* Název položky: skill Textový odkaz s šipkou, Fabrikat Medium 20 px. */
+body.in-kosik #content .cart-table td.p-name a.main-link,
+body.in-kosik #content .cart-table td.p-name a.main-link:hover {
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 20px !important;
     line-height: 27px !important;
     font-weight: 400 !important;
     text-transform: none !important;
     color: var(--dark-grey-text) !important;
 }
 
-body.in-kosik .cart-table td.p-name .main-link-variant {
+/* Druhý řádek varianty: Inter. Hodnota je ve <strong>, jen ta je tučně. */
+body.in-kosik #content .cart-table td.p-name .main-link-variant,
+body.in-kosik #content .cart-table td.p-name a.main-link .main-link-variant {
     display: block;
+    font-family: 'Inter', sans-serif !important;
     font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
     text-transform: none !important;
+    color: var(--maly-text) !important;
+}
+
+body.in-kosik #content .cart-table td.p-name .main-link-variant strong {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 700 !important;
     color: var(--maly-text) !important;
 }
 
@@ -742,20 +755,22 @@ body.in-kosik .cart-table .price-final strong {
     color: var(--dark-grey-text) !important;
 }
 
-/* Součet: skill nemá roli součtu. Nejbližší známá velikost je H3
-   Fabrikat Medium 35 px z homepage / Kontakty / Kadeřnictví. */
+/* Popisek součtu zůstává na jednom řádku. Velikost Text 17 px, tučně. */
 body.in-kosik #content .price-wrapper .price-label.price-primary {
     font-family: 'Inter', sans-serif !important;
     font-size: 17px !important;
     line-height: 27px !important;
     font-weight: 700 !important;
     color: var(--dark-grey-text) !important;
+    white-space: nowrap !important;
 }
 
+/* Cena celkem: o stupeň níž než 35 px. Skill perex Fabrikat Medium 29 px.
+   Tučně = Fabrikat Bold, řez v fonts.css. */
 body.in-kosik .price-wrapper strong.price-primary,
-body.in-kosik .cart-content .price-primary {
-    font-family: 'Fabrikat Medium', sans-serif !important;
-    font-size: 35px !important;
+body.in-kosik .cart-content strong.price-primary {
+    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-size: 29px !important;
     line-height: 1.25 !important;
     font-weight: 400 !important;
     color: var(--dark-grey-text) !important;
@@ -779,14 +794,16 @@ body.in-kosik #content ol.cart-header li a,
 body.in-kosik #content ol.cart-header li strong,
 body.in-kosik #content ol.cart-header li span,
 body.in-kosik #content ol.cart-header li span:before {
-    font-family: 'Inter', sans-serif !important;
+    font-family: 'Fabrikat', sans-serif !important;
     font-size: 20px !important;
     line-height: 28px !important;
 }
 
-body.in-kosik ol.cart-header li:not(.active),
-body.in-kosik ol.cart-header li:not(.active) a,
-body.in-kosik ol.cart-header li:not(.active) span {
+body.in-kosik #content ol.cart-header li:not(.active),
+body.in-kosik #content ol.cart-header li:not(.active) a,
+body.in-kosik #content ol.cart-header li:not(.active) strong,
+body.in-kosik #content ol.cart-header li:not(.active) span,
+body.in-kosik #content ol.cart-header li:not(.active) span:before {
     color: var(--dark-grey-text) !important;
 }
 
@@ -941,7 +958,7 @@ body.in-kosik #content ol.cart-header li.active {
     border-bottom: none !important;
     color: var(--dark-grey-text) !important;
     text-transform: none !important;
-    font-family: 'Inter', sans-serif !important;
+    font-family: 'Fabrikat', sans-serif !important;
     font-size: 20px !important;
     line-height: 28px !important;
     font-weight: 400 !important;
@@ -959,7 +976,7 @@ body.in-kosik #content ol.cart-header li span {
     background: transparent !important;
     color: inherit !important;
     text-transform: none !important;
-    font-family: 'Inter', sans-serif !important;
+    font-family: 'Fabrikat', sans-serif !important;
     font-size: 20px !important;
     line-height: 28px !important;
     font-weight: inherit !important;
@@ -979,7 +996,7 @@ body.in-kosik #content ol.cart-header li span:before {
     background: transparent !important;
     background-color: transparent !important;
     color: inherit !important;
-    font-family: 'Inter', sans-serif !important;
+    font-family: 'Fabrikat', sans-serif !important;
     font-size: 20px !important;
     line-height: 28px !important;
     font-weight: inherit !important;
@@ -992,8 +1009,9 @@ body.in-kosik #content ol.cart-header li.active a,
 body.in-kosik #content ol.cart-header li.active strong,
 body.in-kosik #content ol.cart-header li.active span,
 body.in-kosik #content ol.cart-header li.active span:before {
+    font-family: 'Fabrikat Bold', sans-serif !important;
     color: var(--horcice) !important;
-    font-weight: 700 !important;
+    font-weight: 400 !important;
     background: transparent !important;
     background-color: transparent !important;
 }
@@ -1101,9 +1119,29 @@ body.in-kosik #content .cart-empty .empty-cart-boxes li {
     body.in-kosik #content ol.cart-header li.active strong,
     body.in-kosik #content ol.cart-header li.active span,
     body.in-kosik #content ol.cart-header li.active span:before {
+        font-family: 'Fabrikat Bold', sans-serif !important;
         color: var(--horcice) !important;
-        font-weight: 700 !important;
+        font-weight: 400 !important;
         background: transparent !important;
+    }
+
+    body.in-kosik #content .cart-table td.p-name a.main-link,
+    body.in-kosik #content .cart-table td.p-name a.main-link:hover {
+        font-family: 'Fabrikat Medium', sans-serif !important;
+        font-size: 20px !important;
+        line-height: 27px !important;
+        font-weight: 400 !important;
+    }
+
+    body.in-kosik #content .cart-table td.p-name .main-link-variant,
+    body.in-kosik #content .cart-table td.p-name .main-link-variant strong {
+        font-family: 'Inter', sans-serif !important;
+        font-size: 17px !important;
+        line-height: 27px !important;
+    }
+
+    body.in-kosik #content .cart-table td.p-name .main-link-variant strong {
+        font-weight: 700 !important;
     }
 
     body.in-kosik #content .cart-empty .empty-cart-boxes a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count),
@@ -1138,8 +1176,19 @@ body.in-kosik #content ol.cart-header li a,
 body.in-kosik #content ol.cart-header li strong,
 body.in-kosik #content ol.cart-header li span,
 body.in-kosik #content ol.cart-header li span:before {
+    font-family: 'Fabrikat', sans-serif !important;
     font-size: 20px !important;
     line-height: 28px !important;
+}
+
+body.in-kosik #content ol.cart-header li.active,
+body.in-kosik #content ol.cart-header li.active a,
+body.in-kosik #content ol.cart-header li.active strong,
+body.in-kosik #content ol.cart-header li.active span,
+body.in-kosik #content ol.cart-header li.active span:before {
+    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-weight: 400 !important;
+    color: var(--horcice) !important;
 }
 
 /* ---- Hodnocení (hvězdičky) ---- */

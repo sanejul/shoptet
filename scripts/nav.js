@@ -218,14 +218,38 @@
         }, 50);
     }
 
+    /* Košík: druhý řádek varianty je jeden text „popisek: hodnota“.
+       Hodnotu obalíme <strong>, aby šla ztučnit jen ona. */
+    function markCartVariantValues() {
+        if (!document.body || !document.body.classList.contains('in-kosik')) return;
+        var nodes = document.querySelectorAll('.cart-table .main-link-variant');
+        for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            if (el.querySelector('strong')) continue;
+            var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+            var cut = text.indexOf(':');
+            if (cut < 0) continue;
+            var label = text.slice(0, cut + 1);
+            var value = text.slice(cut + 1).trim();
+            if (!value) continue;
+            el.textContent = '';
+            el.appendChild(document.createTextNode(label + ' '));
+            var strong = document.createElement('strong');
+            strong.textContent = value;
+            el.appendChild(strong);
+        }
+    }
+
     if (document.readyState !== 'loading') {
         markPageKind();
         setupMobileCartRedirect();
+        markCartVariantValues();
         build();
     } else {
         document.addEventListener('DOMContentLoaded', function () {
             markPageKind();
             setupMobileCartRedirect();
+            markCartVariantValues();
             build();
         });
     }
@@ -234,8 +258,10 @@
         neutralizeMenuHelper();
         setupMobileAccordion();
         setTimeout(build, 300);
+        setTimeout(markCartVariantValues, 300);
         setTimeout(neutralizeMenuHelper, 300);
         setTimeout(setupMobileAccordion, 300);
         setTimeout(neutralizeMenuHelper, 1000);
+        setTimeout(markCartVariantValues, 1000);
     });
 })();
