@@ -1324,8 +1324,9 @@ body:not(.in-kosik) ol.cart-header li.active a span {
     padding-right: 0 !important;
 }
 
-:is(body.in-krok-1, body.in-krok-2) #content h2.order-icon::before,
-:is(body.in-krok-1, body.in-krok-2) #content h2.order-icon::after {
+/* Ikona je v ::before i bez třídy order-icon. Při padding-left 0 překrývá první písmeno. */
+:is(body.in-krok-1, body.in-krok-2) #content h2::before,
+:is(body.in-krok-1, body.in-krok-2) #content h2::after {
     display: none !important;
     content: none !important;
 }
