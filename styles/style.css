@@ -962,6 +962,14 @@ body.in-kosik #cart-wrapper:has(.cart-table) .cart-content:has(.contact-box):not
     display: none !important;
 }
 
+/* Desktop: souhrn začíná pod stepperem, ve stejné výšce jako první položka.
+   Stepper je 29 px + spodní margin 24 px. Jen šířky, kde sloupce stojí vedle sebe. */
+@media (min-width: 992px) {
+    body.in-kosik #cart-wrapper:has(.cart-table) .sidebar-in-cart {
+        padding-top: 53px !important;
+    }
+}
+
 /* Prázdný košík: pryč Zkuste vyhledávání, nápověda zůstává. */
 body.in-kosik .cart-empty .empty-cart-boxes > .col-md-6:has(.search),
 body.in-kosik .cart-empty .empty-cart-boxes > div:has(#formSearchFormContent) {

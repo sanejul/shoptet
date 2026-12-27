@@ -21,6 +21,7 @@ Changed files ( `?v=` numbers unchanged until Julie reports the upload):
 
 - `styles/style.css` — cart page typography (`/kosik/` only)
 - `styles/style.css` — cart stepper, empty-cart layout, hide filled-cart help, mobile cart bar
+- `styles/style.css` — filled cart: summary starts under the stepper, aligned with the first item
 
 ## Next upload (2026-12-26, palette unification)
 
@@ -38,6 +39,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 |------|--------|
 | 2026-12-27 | Cart `/kosik/` typography from Haaro PNG scale (headings, body, cart items). `v=` unchanged. |
 | 2026-12-27 | Cart `/kosik/`: plain stepper, hide filled-cart help, empty-cart search removed, mobile black bar removed. `v=` unchanged. |
+| 2026-12-27 | Filled cart: total starts under the stepper, same height as the first item. `v=` unchanged. |
 | 2026-12-27 | Mobile &lt;1024: cart icon skips overlay and opens `/kosik/`; desktop hover preview unchanged → nav.js→4 (pending). |
 | 2026-12-27 | Cart/checkout: show header search icon (Shoptet `ordering-process` hid it) → still navigation.css→25 (pending). |
 | 2026-12-27 | Visible text: links/hover that Shoptet paints with admin `--color-primary` `#ffffff` → `--dark-grey-text`; photo/hero whites kept → still style.css→54 (pending). |
