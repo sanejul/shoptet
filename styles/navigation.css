@@ -236,6 +236,8 @@
         font-size: 0 !important;
         background: transparent !important;
         border: none !important;
+        /* Shoptet na .ordering-process (košík) dává visibility:hidden */
+        visibility: visible !important;
     }
     .top-navigation-tools .responsive-tools a[data-target="search"]::before {
         content: '';
@@ -782,6 +784,7 @@
 
     .hn-nav-ready .top-navigation-tools a[data-target="search"] {
         order: 1 !important;
+        visibility: visible !important;
     }
     .hn-nav-ready .top-navigation-tools a[data-target="search"]::before {
         content: '' !important;
@@ -1271,6 +1274,12 @@
     color: var(--dark-grey-text) !important;
     background-color: transparent !important;
     font-size: 1.3rem;
+}
+
+/* Košík a objednávka: Shoptet schová lupu přes visibility:hidden. */
+body.ordering-process .responsive-tools > a[data-target="search"],
+body.ordering-process .top-navigation-tools a[data-target="search"] {
+    visibility: visible !important;
 }
 
 /* patička */

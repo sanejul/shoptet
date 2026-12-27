@@ -21,6 +21,7 @@ Hotovo: náhled 759082 má `--color-primary: #ffffff`, proto odkazy a hover mize
 5. Commit.
 
 ## Úkol 2 — ikona lupy na stránce košíku
+Hotovo: Shoptet na `.ordering-process` dává lupě `visibility:hidden`. Na desktopu košíku chyběla; mobil už ji držel.
 1. Ověřit `/kosik/` na desktopu i mobilu: HTML má `data-target="search"`, ale ikona se nemusí vykreslit (Shoptet na ordering-process).
 2. Opravit zobrazení lupy. Commit zvlášť.
 
