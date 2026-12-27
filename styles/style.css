@@ -398,6 +398,28 @@ select:focus-visible {
     border-radius: 1px !important;
 }
 
+/* Placeholdery v celém Shoptetu: nejsvětlejší šedá v paletě je --maly-text #5b5b5b.
+   #828282 v base.css není. */
+input::placeholder,
+textarea::placeholder,
+select::placeholder,
+.form-control::placeholder {
+    color: var(--maly-text) !important;
+    opacity: 1 !important;
+}
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder,
+.form-control::-webkit-input-placeholder {
+    color: var(--maly-text) !important;
+    opacity: 1 !important;
+}
+input::-moz-placeholder,
+textarea::-moz-placeholder,
+.form-control::-moz-placeholder {
+    color: var(--maly-text) !important;
+    opacity: 1 !important;
+}
+
 .radio-wrapper input[type=radio]:checked + label > span b {
     color: var(--black) !important;
 }
@@ -536,6 +558,11 @@ ol.cart-header li strong span:before {
 
 .extras-wrapper .extra .price-range {
     margin-top: 3px;
+    background-color: var(--dark-grey-text) !important;
+}
+
+.extras-wrapper .extra .price-range > div {
+    background-color: var(--green) !important;
 }
 
 .cart-widget-product > div.cart-widget-product-unit {
@@ -618,6 +645,14 @@ body.in-kosik #content h2.h4 {
     letter-spacing: -1.0px !important;
     color: var(--dark-grey-text) !important;
     text-transform: none !important;
+}
+
+/* Dárky a slevy: o stupeň níž než sekční H2 46 px → H3 sekce 35 px. */
+body.in-kosik #content .cart-summary h2,
+body.in-kosik #content .cart-summary h2.h4 {
+    font-size: 35px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.2px !important;
 }
 
 /* H3 prázdného košíku jsou sekční nadpisy stránky → stejná role jako H2. */
@@ -738,16 +773,15 @@ body.in-kosik .quantity .decrease__sign {
     color: var(--dark-grey-text) !important;
 }
 
-/* Kroky košíku: skill roli nemá. Nejbližší role Text 17 px.
-   Aktivní krok zůstává bílý na černém (čitelné). */
-body.in-kosik ol.cart-header li,
-body.in-kosik ol.cart-header li a,
-body.in-kosik ol.cart-header li strong,
-body.in-kosik ol.cart-header li span {
+/* Kroky košíku: o stupeň nad Text 17 px. Nejbližší větší velikost ve skillu je 20 px. */
+body.in-kosik #content ol.cart-header li,
+body.in-kosik #content ol.cart-header li a,
+body.in-kosik #content ol.cart-header li strong,
+body.in-kosik #content ol.cart-header li span,
+body.in-kosik #content ol.cart-header li span:before {
     font-family: 'Inter', sans-serif !important;
-    font-size: 17px !important;
-    line-height: 27px !important;
-    font-weight: 400 !important;
+    font-size: 20px !important;
+    line-height: 28px !important;
 }
 
 body.in-kosik ol.cart-header li:not(.active),
@@ -802,6 +836,14 @@ body.in-kosik #content .extra.delivery strong {
         line-height: 1.25 !important;
         letter-spacing: -0.2px !important;
         color: var(--dark-grey-text) !important;
+    }
+
+    /* Mobil: Dárky a slevy o stupeň níž než sekční H2 35 px → 31 px. */
+    body.in-kosik #content .cart-summary h2,
+    body.in-kosik #content .cart-summary h2.h4 {
+        font-size: 31px !important;
+        line-height: 34.3px !important;
+        letter-spacing: normal !important;
     }
 
     /* Mobilní text: Inter 17. Medium v fonts.css není → Regular.
@@ -882,9 +924,9 @@ body.in-kosik ol.cart-header.step-0 {
     z-index: auto !important;
 }
 
-body.in-kosik ol.cart-header li,
-body.in-kosik ol.cart-header li.step,
-body.in-kosik ol.cart-header li.active {
+body.in-kosik #content ol.cart-header li,
+body.in-kosik #content ol.cart-header li.step,
+body.in-kosik #content ol.cart-header li.active {
     display: inline-flex !important;
     align-items: baseline !important;
     float: none !important;
@@ -900,17 +942,17 @@ body.in-kosik ol.cart-header li.active {
     color: var(--dark-grey-text) !important;
     text-transform: none !important;
     font-family: 'Inter', sans-serif !important;
-    font-size: 17px !important;
-    line-height: 27px !important;
+    font-size: 20px !important;
+    line-height: 28px !important;
     font-weight: 400 !important;
     position: static !important;
     visibility: visible !important;
     opacity: 1 !important;
 }
 
-body.in-kosik ol.cart-header li a,
-body.in-kosik ol.cart-header li strong,
-body.in-kosik ol.cart-header li span {
+body.in-kosik #content ol.cart-header li a,
+body.in-kosik #content ol.cart-header li strong,
+body.in-kosik #content ol.cart-header li span {
     display: inline !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -918,14 +960,14 @@ body.in-kosik ol.cart-header li span {
     color: inherit !important;
     text-transform: none !important;
     font-family: 'Inter', sans-serif !important;
-    font-size: 17px !important;
-    line-height: 27px !important;
+    font-size: 20px !important;
+    line-height: 28px !important;
     font-weight: inherit !important;
 }
 
-body.in-kosik ol.cart-header li strong span:before,
-body.in-kosik ol.cart-header li a span:before,
-body.in-kosik ol.cart-header li span:before {
+body.in-kosik #content ol.cart-header li strong span:before,
+body.in-kosik #content ol.cart-header li a span:before,
+body.in-kosik #content ol.cart-header li span:before {
     content: counter(steps) ". " !important;
     display: inline !important;
     width: auto !important;
@@ -938,8 +980,8 @@ body.in-kosik ol.cart-header li span:before {
     background-color: transparent !important;
     color: inherit !important;
     font-family: 'Inter', sans-serif !important;
-    font-size: 17px !important;
-    line-height: 27px !important;
+    font-size: 20px !important;
+    line-height: 28px !important;
     font-weight: inherit !important;
     position: static !important;
 }
@@ -963,10 +1005,10 @@ body.in-kosik #cart-wrapper:has(.cart-table) .cart-content:has(.contact-box):not
 }
 
 /* Desktop: souhrn začíná pod stepperem, ve stejné výšce jako první položka.
-   Stepper je 29 px + spodní margin 24 px. Jen šířky, kde sloupce stojí vedle sebe. */
+   Stepper je 31 px + spodní margin 24 px. Jen šířky, kde sloupce stojí vedle sebe. */
 @media (min-width: 992px) {
     body.in-kosik #cart-wrapper:has(.cart-table) .sidebar-in-cart {
-        padding-top: 53px !important;
+        padding-top: 55px !important;
     }
 }
 
@@ -1087,6 +1129,17 @@ body.in-kosik #content .cart-empty .empty-cart-boxes li {
     body.in-kosik .quantity {
         overflow: visible !important;
     }
+}
+
+/* Stepper 20 px musí přebít #content li 17 px, i na mobilu. */
+body.in-kosik #content ol.cart-header li,
+body.in-kosik #content ol.cart-header li.step,
+body.in-kosik #content ol.cart-header li a,
+body.in-kosik #content ol.cart-header li strong,
+body.in-kosik #content ol.cart-header li span,
+body.in-kosik #content ol.cart-header li span:before {
+    font-size: 20px !important;
+    line-height: 28px !important;
 }
 
 /* ---- Hodnocení (hvězdičky) ---- */
