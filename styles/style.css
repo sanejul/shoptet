@@ -158,6 +158,10 @@
    PRODUKTY (výpisy, kategorie)
    ================================================================= */
 
+.category-top .subcategories {
+    display: none !important;
+}
+
 .breadcrumbs-wrapper {
     display: none;
 }
