@@ -1277,3 +1277,278 @@ body:not(.in-kosik) ol.cart-header li.active a span {
 .siteCookies a:hover {
     color: inherit !important;
 }
+
+/* =================================================================
+   OBJEDNÁVKA — doprava a platba (body.in-krok-1)
+   Text a stepper stejně jako košík. Checkout tlačítko je <button>,
+   proto mu nestačí pravidla pro a.btn-conversion.
+   ================================================================= */
+body.in-krok-1 #content,
+body.in-krok-1 #content p,
+body.in-krok-1 #content li,
+body.in-krok-1 #content td,
+body.in-krok-1 #content label,
+body.in-krok-1 #content .radio-wrapper,
+body.in-krok-1 #content .price-label,
+body.in-krok-1 #content select,
+body.in-krok-1 #content .form-control {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
+    color: var(--dark-grey-text) !important;
+    text-transform: none !important;
+}
+
+body.in-krok-1 #content h2,
+body.in-krok-1 #content h2.h4,
+body.in-krok-1 #content h4 {
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.2px !important;
+    color: var(--dark-grey-text) !important;
+    text-transform: none !important;
+}
+
+body.in-krok-1 #content .radio-wrapper label,
+body.in-krok-1 #content .radio-wrapper label b,
+body.in-krok-1 #content .radio-wrapper label span,
+body.in-krok-1 #content .payment-info,
+body.in-krok-1 #content .shipping-billing-name {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    text-transform: none !important;
+    color: var(--dark-grey-text) !important;
+}
+
+body.in-krok-1 #content .price-wrapper .price-label.price-primary,
+body.in-krok-1 #content .recapitulation-wrapper .price-label,
+body.in-krok-1 #content strong:not(.price):not(.price-primary):not(.price-secondary),
+body.in-krok-1 #content .order-summary-item > strong {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 700 !important;
+    color: var(--dark-grey-text) !important;
+    white-space: nowrap !important;
+}
+
+body.in-krok-1 #content .price-wrapper strong.price-primary,
+body.in-krok-1 #content .order-summary-item strong.price-primary {
+    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-size: 29px !important;
+    line-height: 1.25 !important;
+    font-weight: 400 !important;
+    color: var(--dark-grey-text) !important;
+    white-space: nowrap !important;
+}
+
+/* Zaškrtnutí: Shoptet kreslí vnitřní tečku přes --color-primary, v adminu bílou. */
+body.in-krok-1 .radio-wrapper input[type=radio]:checked + label:after,
+.radio-wrapper input[type=radio]:checked + label:after {
+    background-color: var(--black) !important;
+    border-color: var(--black) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body.in-krok-1 ol.cart-header,
+body.in-krok-1 ol.cart-header.step-1 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 8px 28px !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 0 24px 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-transform: none !important;
+    overflow: visible !important;
+}
+
+body.in-krok-1 #content ol.cart-header li,
+body.in-krok-1 #content ol.cart-header li.step,
+body.in-krok-1 #content ol.cart-header li.active,
+body.in-krok-1 #content ol.cart-header li.completed {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: none !important;
+    color: var(--dark-grey-text) !important;
+    text-transform: none !important;
+    font-family: 'Fabrikat', sans-serif !important;
+    font-size: 20px !important;
+    line-height: 28px !important;
+    font-weight: 400 !important;
+}
+
+body.in-krok-1 #content ol.cart-header li a,
+body.in-krok-1 #content ol.cart-header li strong,
+body.in-krok-1 #content ol.cart-header li span {
+    display: inline !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+    text-transform: none !important;
+    font-family: 'Fabrikat', sans-serif !important;
+    font-size: 20px !important;
+    line-height: 28px !important;
+    font-weight: inherit !important;
+}
+
+body.in-krok-1 #content ol.cart-header li span:before,
+body.in-krok-1 #content ol.cart-header li a span:before,
+body.in-krok-1 #content ol.cart-header li strong span:before {
+    content: counter(steps) ". " !important;
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    color: inherit !important;
+    font-family: 'Fabrikat', sans-serif !important;
+    font-size: 20px !important;
+    line-height: 28px !important;
+    font-weight: inherit !important;
+    position: static !important;
+}
+
+body.in-krok-1 #content ol.cart-header li.active,
+body.in-krok-1 #content ol.cart-header li.active a,
+body.in-krok-1 #content ol.cart-header li.active strong,
+body.in-krok-1 #content ol.cart-header li.active span,
+body.in-krok-1 #content ol.cart-header li.active span:before {
+    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-weight: 400 !important;
+    color: var(--horcice) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+body.in-krok-1 #content ol.cart-header li:not(.active),
+body.in-krok-1 #content ol.cart-header li:not(.active) a,
+body.in-krok-1 #content ol.cart-header li:not(.active) span,
+body.in-krok-1 #content ol.cart-header li:not(.active) span:before {
+    font-family: 'Fabrikat', sans-serif !important;
+    font-weight: 400 !important;
+    color: var(--dark-grey-text) !important;
+}
+
+/* Pokračovat je button: černé písmo na černém pozadí. Zpět i pokračovat větší. */
+body.in-krok-1 #content button.btn.btn-conversion,
+body.in-krok-1 #content #orderFormButton,
+body.in-krok-1 #content .next-step-forward,
+body.in-krok-1 #content a.btn.btn-conversion {
+    color: var(--white) !important;
+    background-color: var(--black) !important;
+    border: 1px solid var(--black) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
+    text-transform: lowercase !important;
+    min-height: 44px !important;
+    padding: 8px 18px !important;
+}
+
+body.in-krok-1 #content button.btn.btn-conversion .order-button-text,
+body.in-krok-1 #content #orderFormButton .order-button-text,
+body.in-krok-1 #content .next-step-forward .order-button-text {
+    color: var(--white) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
+}
+
+body.in-krok-1 #content button.btn.btn-conversion:hover,
+body.in-krok-1 #content #orderFormButton:hover,
+body.in-krok-1 #content .next-step-forward:hover,
+body.in-krok-1 #content a.btn.btn-conversion:hover {
+    color: var(--black) !important;
+    background-color: var(--white) !important;
+}
+
+body.in-krok-1 #content button.btn.btn-conversion:hover .order-button-text,
+body.in-krok-1 #content #orderFormButton:hover .order-button-text {
+    color: var(--black) !important;
+}
+
+body.in-krok-1 #content a.next-step-back,
+body.in-krok-1 #content .next-step-back {
+    color: var(--black) !important;
+    background-color: var(--white) !important;
+    border: 1px solid var(--black) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
+    text-transform: lowercase !important;
+    min-height: 44px !important;
+    padding: 8px 18px !important;
+}
+
+@media (max-width: 1023px) {
+    body.in-krok-1 #content {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        overflow-x: hidden !important;
+    }
+
+    body.in-krok-1 #content h2,
+    body.in-krok-1 #content h2.h4,
+    body.in-krok-1 #content h4 {
+        font-family: 'Fabrikat', sans-serif !important;
+        font-size: 31px !important;
+        line-height: 34.3px !important;
+        letter-spacing: normal !important;
+    }
+
+    body.in-krok-1 #content,
+    body.in-krok-1 #content p,
+    body.in-krok-1 #content li,
+    body.in-krok-1 #content td,
+    body.in-krok-1 #content label,
+    body.in-krok-1 #content .radio-wrapper label {
+        font-size: 17px !important;
+        line-height: 27px !important;
+    }
+
+    body.in-krok-1 #content ol.cart-header li,
+    body.in-krok-1 #content ol.cart-header li a,
+    body.in-krok-1 #content ol.cart-header li span,
+    body.in-krok-1 #content ol.cart-header li span:before {
+        font-family: 'Fabrikat', sans-serif !important;
+        font-size: 20px !important;
+        line-height: 28px !important;
+    }
+
+    body.in-krok-1 #content ol.cart-header li.active,
+    body.in-krok-1 #content ol.cart-header li.active span,
+    body.in-krok-1 #content ol.cart-header li.active span:before {
+        font-family: 'Fabrikat Bold', sans-serif !important;
+        color: var(--horcice) !important;
+    }
+}
