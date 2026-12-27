@@ -854,6 +854,233 @@ body.in-kosik #content .extra.delivery strong {
     }
 }
 
+/* =================================================================
+   KOŠÍK — stepper, nápověda, prázdný košík, mobilní lišta
+   Jen body.in-kosik. Checkout zůstává.
+   ================================================================= */
+body.in-kosik ol.cart-header,
+body.in-kosik ol.cart-header.step-0 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 8px 28px !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 0 24px 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-transform: none !important;
+    overflow: visible !important;
+    z-index: auto !important;
+}
+
+body.in-kosik ol.cart-header li,
+body.in-kosik ol.cart-header li.step,
+body.in-kosik ol.cart-header li.active {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: none !important;
+    color: var(--dark-grey-text) !important;
+    text-transform: none !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
+    position: static !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.in-kosik ol.cart-header li a,
+body.in-kosik ol.cart-header li strong,
+body.in-kosik ol.cart-header li span {
+    display: inline !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+    text-transform: none !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: inherit !important;
+}
+
+body.in-kosik ol.cart-header li strong span:before,
+body.in-kosik ol.cart-header li a span:before,
+body.in-kosik ol.cart-header li span:before {
+    content: counter(steps) ". " !important;
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    color: inherit !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: inherit !important;
+    position: static !important;
+}
+
+body.in-kosik #content ol.cart-header li.active,
+body.in-kosik #content ol.cart-header li.active.step,
+body.in-kosik #content ol.cart-header li.active a,
+body.in-kosik #content ol.cart-header li.active strong,
+body.in-kosik #content ol.cart-header li.active span,
+body.in-kosik #content ol.cart-header li.active span:before {
+    color: var(--horcice) !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Vyplněný košík: pryč jen nápověda. Součet a tlačítka zůstávají. */
+body.in-kosik #cart-wrapper:has(.cart-table) .checkout-box-wrapper,
+body.in-kosik #cart-wrapper:has(.cart-table) .cart-content:has(.contact-box):not(.summary-wrapper) {
+    display: none !important;
+}
+
+/* Prázdný košík: pryč Zkuste vyhledávání, nápověda zůstává. */
+body.in-kosik .cart-empty .empty-cart-boxes > .col-md-6:has(.search),
+body.in-kosik .cart-empty .empty-cart-boxes > div:has(#formSearchFormContent) {
+    display: none !important;
+}
+
+body.in-kosik h1.cart-heading {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+}
+
+body.in-kosik .cart-empty h1.cart-heading,
+body.in-kosik .cart-empty .empty-cart-boxes h3,
+body.in-kosik .cart-empty h2.h4 {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    text-align: left !important;
+}
+
+body.in-kosik .cart-empty .row,
+body.in-kosik .cart-empty .empty-cart-boxes,
+body.in-kosik .cart-empty .col-md-8,
+body.in-kosik .cart-empty .col-md-6,
+body.in-kosik .cart-empty .col-md-4,
+body.in-kosik .cart-empty .cart-content {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
+body.in-kosik .cart-empty .empty-cart-boxes ul {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
+body.in-kosik .cart-empty .empty-cart-boxes li {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
+/* Odkazy nabídky: skill Textový odkaz s šipkou, Fabrikat Medium 20 px. */
+body.in-kosik #content .cart-empty .empty-cart-boxes a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count),
+body.in-kosik #content .cart-empty .empty-cart-boxes a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count):hover,
+body.in-kosik #content .cart-empty .empty-cart-boxes li {
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 20px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
+    color: var(--dark-grey-text) !important;
+    text-decoration: none !important;
+}
+
+@media (max-width: 1023px) {
+    body.in-kosik #content {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        overflow-x: hidden !important;
+    }
+
+    body.in-kosik ol.cart-header,
+    body.in-kosik ol.cart-header.step-0 {
+        position: static !important;
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: transparent !important;
+        background-color: transparent !important;
+    }
+
+    body.in-kosik ol.cart-header li,
+    body.in-kosik ol.cart-header li.step,
+    body.in-kosik ol.cart-header li.active,
+    body.in-kosik ol.cart-header li:not(.active) {
+        display: inline-flex !important;
+        width: auto !important;
+        height: auto !important;
+        visibility: visible !important;
+        background: transparent !important;
+        color: var(--dark-grey-text) !important;
+    }
+
+    body.in-kosik #content ol.cart-header li.active,
+    body.in-kosik #content ol.cart-header li.active.step,
+    body.in-kosik #content ol.cart-header li.active a,
+    body.in-kosik #content ol.cart-header li.active strong,
+    body.in-kosik #content ol.cart-header li.active span,
+    body.in-kosik #content ol.cart-header li.active span:before {
+        color: var(--horcice) !important;
+        font-weight: 700 !important;
+        background: transparent !important;
+    }
+
+    body.in-kosik #content .cart-empty .empty-cart-boxes a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count),
+    body.in-kosik #content .cart-empty .empty-cart-boxes a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count):hover,
+    body.in-kosik #content .cart-empty .empty-cart-boxes li {
+        font-family: 'Fabrikat Medium', sans-serif !important;
+        font-size: 20px !important;
+        line-height: 27px !important;
+        font-weight: 400 !important;
+        color: var(--dark-grey-text) !important;
+    }
+
+    body.in-kosik .cart-table,
+    body.in-kosik .cart-table td,
+    body.in-kosik .quantity,
+    body.in-kosik .discount-coupon,
+    body.in-kosik .discount-coupon .form-control {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    body.in-kosik .cart-table td.p-quantity,
+    body.in-kosik .quantity {
+        overflow: visible !important;
+    }
+}
+
 /* ---- Hodnocení (hvězdičky) ---- */
 .stars .star.star-on:before {
     color: var(--black) !important;
@@ -915,11 +1142,14 @@ a.cart-related-name:hover,
 /* výjimky: bílý popisek na tmavém tlačítku / aktivním kroku košíku */
 #content a.btn.btn-conversion,
 #content .add-to-cart-button,
-#content a.btn.btn-primary,
-ol.cart-header li.active,
-ol.cart-header li.active a,
-ol.cart-header li.active strong,
-ol.cart-header li.active a span {
+#content a.btn.btn-primary {
+    color: var(--white) !important;
+}
+
+body:not(.in-kosik) ol.cart-header li.active,
+body:not(.in-kosik) ol.cart-header li.active a,
+body:not(.in-kosik) ol.cart-header li.active strong,
+body:not(.in-kosik) ol.cart-header li.active a span {
     color: var(--white) !important;
 }
 
