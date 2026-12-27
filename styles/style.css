@@ -158,6 +158,14 @@
    PRODUKTY (výpisy, kategorie)
    ================================================================= */
 
+.category-content-wrapper .category-header {
+    display: none !important;
+}
+
+.filter-total-count {
+    display: none !important;
+}
+
 .category-top .subcategories {
     display: none !important;
 }
@@ -1608,6 +1616,10 @@ body.in-kosik #content .next-step .continue-shopping {
 body.in-kosik #content a.next-step-forward,
 body.in-kosik #content a.next-step-forward .order-button-text {
     color: var(--white) !important;
+}
+
+body.in-kosik #content a.next-step-forward .order-button-text:hover {
+    color: var(--black) !important;
 }
 
 body.in-kosik #content a.next-step-back,
