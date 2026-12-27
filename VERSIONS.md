@@ -15,6 +15,12 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
+## Next upload (2026-12-27, cart typography)
+
+Changed files ( `?v=` numbers unchanged until Julie reports the upload):
+
+- `styles/style.css` — cart page typography (`/kosik/` only)
+
 ## Next upload (2026-12-26, palette unification)
 
 Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, which live `style.css` v53 and `navigation.css` v24 still use.
@@ -29,6 +35,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 
 | Date | Change |
 |------|--------|
+| 2026-12-27 | Cart `/kosik/` typography from Haaro PNG scale (headings, body, cart items). `v=` unchanged. |
 | 2026-12-27 | Mobile &lt;1024: cart icon skips overlay and opens `/kosik/`; desktop hover preview unchanged → nav.js→4 (pending). |
 | 2026-12-27 | Cart/checkout: show header search icon (Shoptet `ordering-process` hid it) → still navigation.css→25 (pending). |
 | 2026-12-27 | Visible text: links/hover that Shoptet paints with admin `--color-primary` `#ffffff` → `--dark-grey-text`; photo/hero whites kept → still style.css→54 (pending). |
