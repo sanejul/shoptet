@@ -10,7 +10,7 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 | `styles/base.css` | `/user/documents/upload/styles/base.css` | `6` | **re-upload** → bump to **`7`** (palette: functional colors removed) |
 | `styles/home.css` | `/user/documents/upload/styles/home.css` | `12` | **re-upload** → bump to **`13`** (palette) |
 | `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `24` | **re-upload** → bump to **`25`** (palette) |
-| `styles/style.css` | `/user/documents/upload/styles/style.css` | `53` | **re-upload** → bump to **`54`** (palette + Shoptet template colors → palette) |
+| `styles/style.css` | `/user/documents/upload/styles/style.css` | `53` | **re-upload** → bump to **`54`** (palette + Shoptet template colors → palette + visible link text) |
 | `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
@@ -29,6 +29,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 
 | Date | Change |
 |------|--------|
+| 2026-12-27 | Visible text: links/hover that Shoptet paints with admin `--color-primary` `#ffffff` → `--dark-grey-text`; photo/hero whites kept → still style.css→54 (pending). |
 | 2026-12-26 | Shoptet template colors → palette (plan T10–T13): template tokens, message bars, admin theme #111 colors, cart × always rtenka → still style.css→54 (pending, same batch). |
 | 2026-12-26 | Palette unification (temp/color-palette-plan.md T2–T8): all repo colors from the Figma palette (mobile loyalty row black per Julie) → style.css→54, navigation.css→25, home.css→13, base.css→7 (pending). |
 | 2026-12-26 | Julie uploaded style.css→53 (tiles variant B live). |

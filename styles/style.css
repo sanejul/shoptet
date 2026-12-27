@@ -588,3 +588,78 @@ tr.removeable .remove-item::before {
 .stars .star.star-on:before {
     color: var(--black) !important;
 }
+
+/* =================================================================
+   BÍLÉ TEXTY — --color-primary je v administraci #ffffff
+   -----------------------------------------------------------------
+   Šablona kreslí výchozí odkazy a řadu hoverů přes var(--color-primary).
+   Token samotný necháváme: používá se i jako pozadí (navigace, tlačítka).
+   Text, který má zůstat bílý (tlačítka, hero, text na fotce, cookie lišta,
+   aktivní krok košíku), má vlastní pravidla s vyšší prioritou nebo výjimku.
+   ================================================================= */
+#content a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count),
+#content .link-like,
+#content .highlight,
+#content .stars-link,
+#content .stars-link:hover,
+#content a.shipping-options,
+#footer a,
+.custom-footer a,
+.pagination .pagination__list .pagination__link,
+.pagination .pagination__list .pagination__link:hover,
+.pagination .pagination__list .pagination__link:focus-visible,
+.btn.loadMore__button,
+a.btn.goToTop__button,
+.search-whisperer a,
+.search-whisperer .p-name,
+.search-whisperer .price,
+.shp-tab-link,
+.shp-tab-link:hover,
+.listSorting__control--current,
+.listSorting__control:hover,
+.listSorting__control:focus-visible,
+.site-msg a {
+    color: var(--dark-grey-text) !important;
+}
+
+#content a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count):hover,
+#content a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count):focus,
+#footer a:hover,
+#footer a:focus,
+.custom-footer a:hover,
+.custom-footer a:focus,
+.breadcrumbs a:hover,
+.categories a:hover,
+.subcategories li a:hover,
+.vote-content a:hover,
+.vote-wrap a:hover .vote-product-name,
+.cart-table tr td.p-name a:hover,
+a.cart-related-name:hover,
+.cart-widget-product-name a:hover,
+.p-detail-info a:hover,
+#signature a:hover,
+.latest-contribution-inner:hover .latest-contribution-product {
+    color: var(--dark-grey-text) !important;
+}
+
+/* výjimky: bílý popisek na tmavém tlačítku / aktivním kroku košíku */
+#content a.btn.btn-conversion,
+#content .add-to-cart-button,
+#content a.btn.btn-primary,
+ol.cart-header li.active,
+ol.cart-header li.active a,
+ol.cart-header li.active strong,
+ol.cart-header li.active a span {
+    color: var(--white) !important;
+}
+
+#content a.btn.btn-conversion:hover,
+#content .add-to-cart-button:hover {
+    color: var(--black) !important;
+}
+
+/* cookie lišta má tmavé pozadí a světlý text ze svého CSS */
+.siteCookies a,
+.siteCookies a:hover {
+    color: inherit !important;
+}

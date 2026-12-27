@@ -13,6 +13,7 @@ Bílé texty, které mají zůstat bílé: text na fotce, hero, `.hn-btn--light`
 Hotovo když: soubor je v `temp/`.
 
 ## Úkol 1 — bílé a na hover zbělající texty
+Hotovo: náhled 759082 má `--color-primary: #ffffff`, proto odkazy a hover mizely. Text přebarven na `--dark-grey-text`. Produkce haaro-naturo.cz tento CSS nenačítá.
 1. Projít CSS v repu (`style.css`, `navigation.css`, `home.css`, `base.css`) i vypočtené barvy na náhledu a živém webu.
 2. Najít prvky, jejichž text je bílý a na světlém pozadí není vidět, a prvky, které zbělají až na hover.
 3. Nastavit jim výchozí barvu z palety; na hover nesmí text zbělá.
