@@ -11,7 +11,7 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 | `styles/home.css` | `/user/documents/upload/styles/home.css` | `12` | **re-upload** → bump to **`13`** (palette) |
 | `styles/navigation.css` | `/user/documents/upload/styles/navigation.css` | `24` | **re-upload** → bump to **`25`** (palette + cart search icon) |
 | `styles/style.css` | `/user/documents/upload/styles/style.css` | `53` | **re-upload** → bump to **`54`** (palette + Shoptet template colors → palette + visible link text) |
-| `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | |
+| `scripts/nav.js` | `/user/documents/upload/scripts/nav.js` | `3` | **re-upload** → bump to **`4`** (mobile cart icon → `/kosik/`) |
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
@@ -29,6 +29,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 
 | Date | Change |
 |------|--------|
+| 2026-12-27 | Mobile &lt;1024: cart icon skips overlay and opens `/kosik/`; desktop hover preview unchanged → nav.js→4 (pending). |
 | 2026-12-27 | Cart/checkout: show header search icon (Shoptet `ordering-process` hid it) → still navigation.css→25 (pending). |
 | 2026-12-27 | Visible text: links/hover that Shoptet paints with admin `--color-primary` `#ffffff` → `--dark-grey-text`; photo/hero whites kept → still style.css→54 (pending). |
 | 2026-12-26 | Shoptet template colors → palette (plan T10–T13): template tokens, message bars, admin theme #111 colors, cart × always rtenka → still style.css→54 (pending, same batch). |

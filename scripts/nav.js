@@ -4,6 +4,8 @@
    Mobil (<1024): hamburger vlevo; šipka rozbalí podmenu, text odkazuje.
    Na /kosik/ a ordering-process Shoptet často vynechá cart v tools —
    doplníme odkaz; search/login drží CSS.
+   Mobil (<1024): klik na košík jde rovnou na /kosik/, bez overlay náhledu.
+   Desktop náhled na hover zůstává.
    ================================================================= */
 (function () {
     var MQ_DESKTOP = window.matchMedia('(min-width: 1024px)');
@@ -54,6 +56,32 @@
         document.documentElement.classList.add('hn-nav-ready');
         neutralizeMenuHelper();
         setupMobileAccordion();
+        setupMobileCartRedirect();
+    }
+
+    /* Shoptet na touch zařízení vždy preventDefault + overlay.
+       Pod 1024 přeskočíme náhled a jdeme na stránku košíku. */
+    function setupMobileCartRedirect() {
+        if (document.documentElement.dataset.hnCartRedirect === '1') return;
+        document.documentElement.dataset.hnCartRedirect = '1';
+
+        function goToCart(e) {
+            if (MQ_DESKTOP.matches) return;
+            var link = e.target && e.target.closest
+                ? e.target.closest('a[data-target="cart"], a.hn-cart-link')
+                : null;
+            if (!link) return;
+            var href = link.getAttribute('href');
+            if (!href || href === '#') href = '/kosik/';
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            if (window.location.pathname.replace(/\/+$/, '') === '/kosik') return;
+            window.location.href = href;
+        }
+
+        document.addEventListener('click', goToCart, true);
+        document.addEventListener('touchend', goToCart, true);
     }
 
     /* Search + login zůstávají v DOM; cart na košíku často chybí / je prázdný. */
@@ -192,10 +220,12 @@
 
     if (document.readyState !== 'loading') {
         markPageKind();
+        setupMobileCartRedirect();
         build();
     } else {
         document.addEventListener('DOMContentLoaded', function () {
             markPageKind();
+            setupMobileCartRedirect();
             build();
         });
     }

@@ -26,6 +26,7 @@ Hotovo: Shoptet na `.ordering-process` dává lupě `visibility:hidden`. Na desk
 2. Opravit zobrazení lupy. Commit zvlášť.
 
 ## Úkol 3 — mobilní náhled košíku
+Hotovo: Shoptet na touch vždy otevře overlay. Pod 1024 `nav.js` přesměruje na `/kosik/`. Desktop hover zůstal.
 1. Pod 1024 px klik na ikonu košíku otevírá overlay; stránka pod ním zůstane a jde scrollovat (snímky IMG_5810, IMG_5811).
 2. Pokud to půjde, na mobilu náhled přeskočit a ikonu přesměrovat na `/kosik/`. Desktop hover náhled nechat.
 3. Když přesměrování nepůjde, napsat proč a nehádat náhradní řešení.
