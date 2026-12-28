@@ -1043,7 +1043,7 @@ body.in-kosik #cart-wrapper:has(.cart-table) .cart-content:has(.contact-box):not
 }
 
 /* Pod touto šířkou se stepper zalomí na dva řádky. */
-@media (min-width: 1024px) and (max-width: 1375px) {
+@media (min-width: 1024px) and (max-width: 1335px) {
     body.in-kosik #cart-wrapper:has(.cart-table) .sidebar-in-cart {
         padding-top: 119.5px !important;
     }
@@ -1688,8 +1688,8 @@ body.in-kosik #content a.next-step-back .continue-shopping {
 
 @media (min-width: 1024px) {
     :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-row {
-        padding-left: 20px !important;
-        padding-right: 20px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
         box-sizing: border-box !important;
     }
 
@@ -1994,7 +1994,6 @@ body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn):active {
     gap: 15px !important;
     flex: 1 1 auto !important;
     min-width: 0 !important;
-    padding-left: 5px !important;
 }
 
 :is(body.in-krok-1, body.in-krok-2) #content .order-summary .cart-item-name img {
@@ -2072,5 +2071,86 @@ body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn):active {
 
     :is(body.in-krok-1, body.in-krok-2) #content .order-summary .cart-item > .cart-item-name {
         flex-basis: 100% !important;
+    }
+}
+
+/* Obsah sekcí košíku a objednávky na stejných okrajích jako navigace. */
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-row,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-content,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-table tr,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-summary,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .price-wrapper,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .site-msg-custom,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .radio-wrapper,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-items,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .order-summary-item,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .recapitulation-single,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .consents {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+body.in-kosik #content .cart-table td:first-child {
+    padding-left: 0 !important;
+}
+
+body.in-kosik #content .cart-table td:last-child {
+    padding-right: 0 !important;
+}
+
+@media (max-width: 1023px) {
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content-wrapper,
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content-wrapper {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-row,
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-content .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    :is(body.in-krok-1, body.in-krok-2) #content .cart-content .row > [class*="col-"] {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    :is(body.in-krok-1, body.in-krok-2) #content .cart-content .row > .col-sm-6:first-child {
+        padding-right: 20px !important;
+    }
+}
+
+@media (max-width: 991px) {
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-row > [class*="col-"] {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+@media (max-width: 767px) {
+    body.in-kosik #content .cart-table td.cart-p-image {
+        width: 100% !important;
+    }
+
+    body.in-kosik #content .cart-table td.p-name,
+    body.in-kosik #content .cart-table td.p-availability,
+    body.in-kosik #content .cart-table td.p-total {
+        padding-left: 0 !important;
+    }
+
+    body.in-kosik #content .cart-table td.p-name,
+    body.in-kosik #content .cart-table td.p-quantity {
+        padding-right: 0 !important;
     }
 }
