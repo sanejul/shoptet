@@ -264,7 +264,11 @@
        Hodnotu obalíme <strong>, aby šla ztučnit jen ona. */
     function markCartVariantValues() {
         if (!isCheckoutPage()) return;
-        var nodes = document.querySelectorAll('.cart-table .main-link-variant, .order-summary .cart-item-name .main-link-variant');
+        markVariantValues('.cart-table .main-link-variant, .order-summary .cart-item-name .main-link-variant');
+    }
+
+    function markVariantValues(selector) {
+        var nodes = document.querySelectorAll(selector);
         for (var i = 0; i < nodes.length; i++) {
             var el = nodes[i];
             if (el.querySelector('strong')) continue;
@@ -329,6 +333,7 @@
     function markCartPreview() {
         var btn = document.querySelector('#cart-widget #continue-order-button');
         if (btn) markArrowButton(btn, 'hn-btn--next');
+        markVariantValues('#cart-widget .cart-widget-product-variant');
     }
 
     function watchCartPreview() {

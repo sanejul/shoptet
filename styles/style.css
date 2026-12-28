@@ -607,8 +607,57 @@ ol.cart-header li strong span:before {
     display: none !important;
 }
 
-.cart-widget-product-name > span {
-    color: var(--maly-text);
+/* Položky v náhledu košíku: stejná typografie jako na stránce košíku. */
+#cart-widget .cart-widget-product-name > strong,
+#cart-widget .cart-widget-product-name a,
+#cart-widget .cart-widget-product-name a:hover {
+    display: block !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 20px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    color: var(--dark-grey-text) !important;
+}
+
+#cart-widget .cart-widget-product-name .cart-widget-product-variant {
+    display: block !important;
+    margin: 3.5px 0 0 0 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    color: var(--maly-text) !important;
+}
+
+#cart-widget .cart-widget-product-name .cart-widget-product-variant strong {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 700 !important;
+    color: var(--maly-text) !important;
+}
+
+#cart-widget .cart-widget-product-name > span,
+#cart-widget .cart-widget-product-name > span * {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 700 !important;
+    color: var(--dark-grey-text) !important;
+}
+
+#cart-widget .cart-widget-product-amount .quantity input.amount,
+#cart-widget .cart-widget-product-amount .quantity .increase,
+#cart-widget .cart-widget-product-amount .quantity .decrease,
+#cart-widget .cart-widget-product-amount .quantity .increase__sign,
+#cart-widget .cart-widget-product-amount .quantity .decrease__sign {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 400 !important;
+    color: var(--dark-grey-text) !important;
 }
 
 .cart-widget-button .btn:after {
