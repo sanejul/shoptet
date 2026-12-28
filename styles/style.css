@@ -1917,3 +1917,40 @@ body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn):active {
         margin-left: 28px !important;
     }
 }
+
+/* Rekapitulace: „Celkem za zboží:“ a částka na jednom řádku. */
+:is(body.in-krok-1, body.in-krok-2) #content .order-summary-item.helper {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    gap: 10px !important;
+}
+
+:is(body.in-krok-1, body.in-krok-2) #content .order-summary-item.helper > div,
+:is(body.in-krok-1, body.in-krok-2) #content .order-summary-item.helper strong {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 700 !important;
+    color: var(--dark-grey-text) !important;
+    white-space: nowrap !important;
+}
+
+:is(body.in-krok-1, body.in-krok-2) #content .order-summary-item.helper > div:last-child {
+    text-align: right !important;
+}
+
+/* Bez bočního paddingu karty by záporný okraj součtu přesahoval. */
+:is(body.in-krok-1, body.in-krok-2) #content .order-summary-item.price {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
