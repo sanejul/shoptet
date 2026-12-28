@@ -410,6 +410,29 @@
         }
     }
 
+    /* Po AJAXu filtru Shoptet překreslí perex a Pobo už sekce znovu nenaváže.
+       Jeden capture listener drží rozbalení i po překreslení, bez dvojího togglu. */
+    function setupCategoryFaq() {
+        if (!isCategoryListing()) return;
+        if (document.documentElement.dataset.hnFaqDelegated === '1') return;
+        document.documentElement.dataset.hnFaqDelegated = '1';
+        document.addEventListener('click', function (e) {
+            if (!isCategoryListing()) return;
+            var header = e.target && e.target.closest
+                ? e.target.closest('.category-perex .pb-faq__header')
+                : null;
+            if (!header) return;
+            e.preventDefault();
+            e.stopPropagation();
+            var open = !header.classList.contains('active');
+            header.classList.toggle('active', open);
+            var content = header.nextElementSibling;
+            if (content && content.classList.contains('pb-faq__content')) {
+                content.style.display = open ? 'block' : 'none';
+            }
+        }, true);
+    }
+
     function watchCategoryFilters() {
         if (!isCategoryListing() || !window.MutationObserver) return;
         if (document.documentElement.dataset.hnCategoryFilters === '1') return;
@@ -422,6 +445,7 @@
                 pending = false;
                 markPlainCategoryDescription();
                 relocateCategoryFilters();
+                setupCategoryFaq();
             });
         }).observe(document.body, { childList: true, subtree: true });
     }
@@ -435,6 +459,7 @@
         watchCartPreview();
         markPlainCategoryDescription();
         relocateCategoryFilters();
+        setupCategoryFaq();
         watchCategoryFilters();
         build();
     } else {
@@ -447,6 +472,7 @@
             watchCartPreview();
             markPlainCategoryDescription();
             relocateCategoryFilters();
+            setupCategoryFaq();
             watchCategoryFilters();
             build();
         });
@@ -457,15 +483,18 @@
         setupMobileAccordion();
         markPlainCategoryDescription();
         relocateCategoryFilters();
+        setupCategoryFaq();
         setTimeout(build, 300);
         setTimeout(markCartVariantValues, 300);
         setTimeout(neutralizeMenuHelper, 300);
         setTimeout(setupMobileAccordion, 300);
         setTimeout(markPlainCategoryDescription, 300);
         setTimeout(relocateCategoryFilters, 300);
+        setTimeout(setupCategoryFaq, 300);
         setTimeout(neutralizeMenuHelper, 1000);
         setTimeout(markCartVariantValues, 1000);
         setTimeout(markPlainCategoryDescription, 1000);
         setTimeout(relocateCategoryFilters, 1000);
+        setTimeout(setupCategoryFaq, 1000);
     });
 })();

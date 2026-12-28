@@ -615,6 +615,35 @@ body.type-category .hn-category-filters .filter-label {
     color: var(--dark-grey-text) !important;
 }
 
+body.type-category .filter-count {
+    display: none !important;
+}
+
+/* Stejné zaškrtávátko jako na objednávce: černý rámeček a černá fajfka.
+   Po výběru filtru Shoptet kreslí obojí přes --color-primary, v adminu bílé. */
+body.type-category .hn-category-filters input[type=checkbox] + label:before,
+body.type-category .hn-category-filters input[type=checkbox] + label:after,
+body.type-category #filters input[type=checkbox] + label:before,
+body.type-category #filters input[type=checkbox] + label:after {
+    border-color: var(--black) !important;
+}
+
+body.type-category .hn-category-filters input[type=checkbox]:checked + label:before,
+body.type-category #filters input[type=checkbox]:checked + label:before {
+    border-color: var(--black) !important;
+    background-color: var(--white) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body.type-category .hn-category-filters input[type=checkbox]:checked + label:after,
+body.type-category #filters input[type=checkbox]:checked + label:after {
+    background-color: var(--black) !important;
+    border-color: var(--black) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
 .slider-wrapper {
     display: none;
 }
