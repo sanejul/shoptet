@@ -218,11 +218,11 @@
         }, 50);
     }
 
-    /* Košík: druhý řádek varianty je jeden text „popisek: hodnota“.
+    /* Košík a rekapitulace: druhý řádek varianty je jeden text „popisek: hodnota“.
        Hodnotu obalíme <strong>, aby šla ztučnit jen ona. */
     function markCartVariantValues() {
-        if (!document.body || !document.body.classList.contains('in-kosik')) return;
-        var nodes = document.querySelectorAll('.cart-table .main-link-variant');
+        if (!isCheckoutPage()) return;
+        var nodes = document.querySelectorAll('.cart-table .main-link-variant, .order-summary .cart-item-name .main-link-variant');
         for (var i = 0; i < nodes.length; i++) {
             var el = nodes[i];
             if (el.querySelector('strong')) continue;
