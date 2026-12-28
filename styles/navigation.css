@@ -5,7 +5,7 @@
 
    Desktop — dvě řady:
      (1) horní lišta [103px]: kontakty vlevo · logo uprostřed · ikony vpravo
-         (účet · košík · hledání · CZK)
+         (hledání · účet · košík)
      (2) menu [72px]: položky Fabrikat 19px, u rozbalovacích šipka
 
    Mobil — jedna lišta [64px]: hamburger vlevo · logo uprostřed ·
@@ -182,10 +182,10 @@
        Jinak wrapper .responsive-tools zabíral ~116px a mezery byly nerovné. */
     .top-navigation-tools .responsive-tools { display: contents; }
 
-    /* pořadí: účet · košík · hledání · CZK (stejné jako široký desktop) */
-    .top-navigation-tools .top-nav-button-login { order: 1 !important; }
-    .top-navigation-tools .navigation-buttons { order: 2 !important; }
-    .top-navigation-tools .responsive-tools a[data-target="search"] { order: 3 !important; }
+    /* pořadí: hledání · účet · košík (stejné jako na mobilu) */
+    .top-navigation-tools .responsive-tools a[data-target="search"] { order: 1 !important; }
+    .top-navigation-tools .top-nav-button-login { order: 2 !important; }
+    .top-navigation-tools .navigation-buttons { order: 3 !important; }
     .top-navigation-tools .dropdown { order: 4 !important; }
 
     /* skryj hamburger na desktopu (po nav.js je přímý potomek .container)
