@@ -321,6 +321,11 @@ body.type-category .category-perex .pb-faq__header {
     color: var(--dark-grey-text) !important;
     text-transform: none !important;
     cursor: pointer !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
 }
 
 body.type-category .category-perex .pb-faq__header::before {
@@ -346,8 +351,44 @@ body.type-category .category-perex .pb-faq__header::after {
     transition: transform .2s ease !important;
 }
 
+body.type-category .category-perex .pb-faq__header.active,
+body.type-category .category-perex .pb-faq__header:hover,
+body.type-category .category-perex .pb-faq__header:focus {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    color: var(--dark-grey-text) !important;
+}
+
 body.type-category .category-perex .pb-faq__header.active::after {
     transform: rotate(180deg) !important;
+}
+
+/* Stejný vzhled jako popis bez sekcí: žádné pozadí, rámeček, stín ani karta. */
+body.type-category .category-perex .widget-faq,
+body.type-category .category-perex .widget-faq .widget-projector,
+body.type-category .category-perex .pb-faq,
+body.type-category .category-perex .pb-faq__content {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+body.type-category .category-perex .widget-faq,
+body.type-category .category-perex .pb-faq {
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    color: var(--dark-grey-text) !important;
 }
 
 /* Pobo dává widgetům vodorovný inset; na výpisu mají lícovat s nadpisem. */
@@ -418,6 +459,11 @@ body.type-category .category-perex .pb-faq__content li {
 
 body.type-category .category-perex .pb-faq__content {
     padding: 4px 0 12px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
 }
 
 body.type-category .category-perex .pb-faq__content strong,
