@@ -1801,9 +1801,16 @@ body.in-kosik #content a.next-step-back .continue-shopping {
     padding: 0 !important;
 }
 
-/* Objednat: druhý řádek těsněji pod prvním. */
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--next:is(#submit-order, .btn) .order-button-suffix {
+/* Objednat: druhý řádek 17 px a těsněji pod prvním. */
+body.in-krok-2 #content .next-step > .hn-btn--next:is(#submit-order, .btn) .hn-btn__label .order-button-text {
     line-height: 24px !important;
+    padding-top: 4.8px !important;
+}
+
+body.in-krok-2 #content .next-step > .hn-btn--next:is(#submit-order, .btn) .hn-btn__label .order-button-suffix {
+    font-size: 17px !important;
+    line-height: 20px !important;
+    padding-bottom: 5px !important;
 }
 
 /* Zpět a Přidat: tmavě šedá. */
