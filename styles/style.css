@@ -1656,8 +1656,7 @@ body.in-kosik #content a.next-step-back .continue-shopping {
 :is(body.in-krok-1, body.in-krok-2) #content .co-billing-address,
 :is(body.in-krok-1, body.in-krok-2) #content .co-shipping-address,
 :is(body.in-krok-1, body.in-krok-2) #content .co-box-additional {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    padding: 0 0 38px 0 !important;
 }
 
 :is(body.in-krok-1, body.in-krok-2) #content .form-group,
