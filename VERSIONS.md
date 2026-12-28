@@ -15,6 +15,13 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
+## Next upload (2026-12-28, category listing pages)
+
+Upload `style.css` and `nav.js` together. `?v=` numbers unchanged until Julie reports the upload.
+
+- `styles/style.css` — category title as H3, expandable sections and plain descriptions, opened-section text, filters under the perex in a row, hide “Na skladě”
+- `scripts/nav.js` — move listing filters below the category description or expandable sections, including after AJAX filtering
+
 ## Next upload (2026-12-28, checkout follow-up 4)
 
 `?v=` numbers unchanged until Julie reports the upload.
@@ -72,6 +79,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 
 | Date | Change |
 |------|--------|
+| 2026-12-28 | Category listings: H3 title, FAQ sections, plain descriptions, filters under perex in a row. `v=` unchanged. |
 | 2026-12-28 | Desktop nav icon gaps evened, cart inside the nav edge; krok-1 registration link closer to its sentence. `v=` unchanged. |
 | 2026-12-28 | Registration/login arrow links, cart toasts, desktop nav order, login link on desktop and mobile, cart preview arrow link and item type. `v=` unchanged. |
 | 2026-12-28 | Checkout edges aligned with navigation, recap arrows closer, order button text; desktop currency hidden, red contact hover. `v=` unchanged. |
