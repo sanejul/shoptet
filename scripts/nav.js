@@ -57,31 +57,24 @@
         neutralizeMenuHelper();
         setupMobileAccordion();
         setupMobileCartRedirect();
-        setupDesktopLogin();
+        setupLoginLink();
     }
 
-    /* Desktop: ikona účtu vede na stránku přihlášení jako odkaz v kroku 2.
-       Mobil si nechává Shoptet modal. Přihlášený účet (bez data-target) neměníme. */
-    function setupDesktopLogin() {
+    /* Ikona účtu vede na stránku přihlášení jako odkaz v kroku 2, na desktopu i mobilu.
+       Přihlášený účet (bez data-target) neměníme. */
+    function setupLoginLink() {
         var btn = document.querySelector('.top-navigation-tools .top-nav-button-login[data-target="login"]');
         if (btn) {
-            if (MQ_DESKTOP.matches) {
-                btn.removeAttribute('aria-haspopup');
-                btn.removeAttribute('aria-controls');
-                btn.removeAttribute('aria-expanded');
-            } else if (!btn.hasAttribute('aria-haspopup')) {
-                btn.setAttribute('aria-haspopup', 'dialog');
-                btn.setAttribute('aria-controls', 'login');
-                btn.setAttribute('aria-expanded', 'false');
-            }
+            btn.removeAttribute('aria-haspopup');
+            btn.removeAttribute('aria-controls');
+            btn.removeAttribute('aria-expanded');
         }
         if (document.documentElement.dataset.hnLoginLink === '1') return;
         document.documentElement.dataset.hnLoginLink = '1';
 
         function goToLogin(e) {
-            if (!MQ_DESKTOP.matches) return;
             var target = e.target && e.target.closest
-                ? e.target.closest('.top-navigation-tools .top-nav-button-login[data-target="login"]')
+                ? e.target.closest('.top-navigation-tools [data-target="login"]')
                 : null;
             if (!target) return;
             e.preventDefault();
@@ -96,6 +89,21 @@
         }
 
         window.addEventListener('click', goToLogin, true);
+
+        /* Na dotykových zařízeních Shoptet otevírá modal už při touchend. */
+        var touchStart = null;
+        window.addEventListener('touchstart', function (e) {
+            var t = e.touches[0];
+            touchStart = t ? [t.clientX, t.clientY] : null;
+        }, { capture: true, passive: true });
+        window.addEventListener('touchend', function (e) {
+            var t = e.changedTouches[0];
+            if (!touchStart || !t) return;
+            var moved = Math.abs(t.clientX - touchStart[0]) + Math.abs(t.clientY - touchStart[1]);
+            touchStart = null;
+            if (moved > 10) return;
+            goToLogin(e);
+        }, true);
         window.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' || e.key === ' ') goToLogin(e);
         }, true);
