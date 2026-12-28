@@ -363,6 +363,42 @@ body.type-category .category-perex:not(:has(.pb-faq)) h3 {
     text-transform: none !important;
 }
 
+/* Text v otevřené sekci: skill Text / tučný odstavec, Inter 17 / 27. */
+body.type-category .category-perex .pb-faq__content,
+body.type-category .category-perex .pb-faq__content p,
+body.type-category .category-perex .pb-faq__content li {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    color: var(--maly-text) !important;
+}
+
+body.type-category .category-perex .pb-faq__content strong,
+body.type-category .category-perex .pb-faq__content b {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    color: var(--maly-text) !important;
+}
+
+body.type-category .category-perex .pb-faq__content a,
+body.type-category .category-perex .pb-faq__content a:hover,
+body.type-category .category-perex .pb-faq__content a:focus {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: inherit !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    color: var(--maly-text) !important;
+    text-decoration: underline !important;
+}
+
+body.type-category .category-perex .pb-faq__content a strong,
+body.type-category .category-perex .pb-faq__content a b {
+    font-weight: 700 !important;
+}
+
 .slider-wrapper {
     display: none;
 }
