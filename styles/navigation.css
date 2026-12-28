@@ -103,6 +103,11 @@
         white-space: nowrap !important;
     }
 
+    .hn-nav-ready .top-navigation-contacts a:hover,
+    .hn-nav-ready .top-navigation-contacts a:hover span {
+        color: var(--rtenka) !important;
+    }
+
     /* content:'' !important přebije Shoptet font-glyph (.project-phone:before
        má content:"\e92d" font-family:shoptet) — jinak se ikona zdvojí */
     .top-navigation-contacts a::before {

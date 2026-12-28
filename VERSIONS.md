@@ -15,6 +15,13 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
+## Next upload (2026-12-28, checkout follow-up 2)
+
+`?v=` numbers unchanged until Julie reports the upload.
+
+- `styles/style.css` — cart sections aligned with navigation edges, closer recap arrows, tighter order button text
+- `styles/navigation.css` — currency selector hidden on desktop, red hover on phone and email
+
 ## Next upload (2026-12-28, checkout follow-up)
 
 Upload both together. `?v=` numbers unchanged until Julie reports the upload.
@@ -50,6 +57,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 
 | Date | Change |
 |------|--------|
+| 2026-12-28 | Checkout edges aligned with navigation, recap arrows closer, order button text; desktop currency hidden, red contact hover. `v=` unchanged. |
 | 2026-12-28 | Checkout follow-up: card padding 0, H3 stepper, arrow-link buttons, recap alignment and item type. `v=` unchanged. |
 | 2026-12-27 | Cart `/kosik/` typography from Haaro PNG scale (headings, body, cart items). `v=` unchanged. |
 | 2026-12-27 | Cart `/kosik/`: plain stepper, hide filled-cart help, empty-cart search removed, mobile black bar removed. `v=` unchanged. |
