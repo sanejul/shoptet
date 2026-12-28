@@ -399,6 +399,118 @@ body.type-category .category-perex .pb-faq__content a b {
     font-weight: 700 !important;
 }
 
+/* Filtry pod perexem: nav.js přesune .filters-wrapper, CSS je srovná do řádku. */
+body.type-category.hn-filters-moved .sidebar {
+    display: none !important;
+}
+
+body.type-category.hn-filters-moved .content-wrapper-in {
+    display: block !important;
+}
+
+@media (min-width: 1024px) {
+    body.type-category.hn-filters-moved #content {
+        width: 100% !important;
+        max-width: calc(var(--content-max) + (2 * var(--page-gutter))) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: var(--page-gutter) !important;
+        padding-right: var(--page-gutter) !important;
+        float: none !important;
+        box-sizing: border-box !important;
+    }
+}
+
+body.type-category .category-top > .filters-wrapper {
+    display: block !important;
+    width: 100% !important;
+    margin: 24px 0 32px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+body.type-category .category-top > .filters-wrapper .filters-unveil-button-wrapper,
+body.type-category .category-top > .filters-wrapper .filter-section-boolean,
+body.type-category .category-top > .filters-wrapper .filter-section-button,
+body.type-category .category-top > .filters-wrapper .filter-section-count {
+    display: none !important;
+}
+
+body.type-category .category-top > .filters-wrapper #filters,
+body.type-category .category-top > .filters-wrapper #category-filter-hover {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.type-category .category-top > .filters-wrapper .filter-sections,
+body.type-category .category-top > .filters-wrapper #category-filter-hover {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 16px 32px !important;
+}
+
+body.type-category .category-top > .filters-wrapper .filter-section-parametric {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 220px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+body.type-category .category-top > .filters-wrapper .filter-section-parametric h4,
+body.type-category .category-top > .filters-wrapper .filter-section-parametric h4 span {
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    color: var(--dark-grey-text) !important;
+    text-transform: none !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+}
+
+body.type-category .category-top > .filters-wrapper .filter-section-parametric form,
+body.type-category .category-top > .filters-wrapper .filter-section-parametric fieldset {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+body.type-category .category-top > .filters-wrapper .filter-section-parametric fieldset > div {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+}
+
+body.type-category .category-top > .filters-wrapper .filter-label {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    color: var(--dark-grey-text) !important;
+}
+
 .slider-wrapper {
     display: none;
 }

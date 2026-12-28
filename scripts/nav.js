@@ -6,6 +6,7 @@
    doplníme odkaz; search/login drží CSS.
    Mobil (<1024): klik na košík jde rovnou na /kosik/, bez overlay náhledu.
    Desktop náhled na hover zůstává.
+   Výpis kategorie: filtry přesune pod popis / rozbalovací sekce.
    ================================================================= */
 (function () {
     var MQ_DESKTOP = window.matchMedia('(min-width: 1024px)');
@@ -366,6 +367,50 @@
         }).observe(document.getElementById('content') || document.body, { childList: true, subtree: true });
     }
 
+    function isCategoryListing() {
+        return !!(document.body && document.body.classList.contains('type-category'));
+    }
+
+    /* Filtry žijí v sidebaru; na výpisu patří pod perex. */
+    function relocateCategoryFilters() {
+        if (!isCategoryListing()) return;
+        var top = document.querySelector('#content .category-top');
+        var perex = top && top.querySelector('.category-perex');
+        var filters = document.querySelector('.filters-wrapper');
+        if (!top || !filters) return;
+        if (perex) {
+            if (filters.previousElementSibling !== perex || filters.parentNode !== top) {
+                perex.parentNode.insertBefore(filters, perex.nextSibling);
+            }
+        } else if (filters.parentNode !== top) {
+            top.appendChild(filters);
+        }
+        document.body.classList.add('hn-filters-moved');
+        var panel = document.getElementById('filters');
+        if (panel) {
+            panel.style.removeProperty('display');
+        }
+        var hover = document.getElementById('category-filter-hover');
+        if (hover) {
+            hover.style.removeProperty('display');
+        }
+    }
+
+    function watchCategoryFilters() {
+        if (!isCategoryListing() || !window.MutationObserver) return;
+        if (document.documentElement.dataset.hnCategoryFilters === '1') return;
+        document.documentElement.dataset.hnCategoryFilters = '1';
+        var pending = false;
+        new MutationObserver(function () {
+            if (pending) return;
+            pending = true;
+            window.requestAnimationFrame(function () {
+                pending = false;
+                relocateCategoryFilters();
+            });
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+
     if (document.readyState !== 'loading') {
         markPageKind();
         setupMobileCartRedirect();
@@ -373,6 +418,8 @@
         markCheckoutButtons();
         watchCheckout();
         watchCartPreview();
+        relocateCategoryFilters();
+        watchCategoryFilters();
         build();
     } else {
         document.addEventListener('DOMContentLoaded', function () {
@@ -382,6 +429,8 @@
             markCheckoutButtons();
             watchCheckout();
             watchCartPreview();
+            relocateCategoryFilters();
+            watchCategoryFilters();
             build();
         });
     }
@@ -389,11 +438,14 @@
     window.addEventListener('load', function () {
         neutralizeMenuHelper();
         setupMobileAccordion();
+        relocateCategoryFilters();
         setTimeout(build, 300);
         setTimeout(markCartVariantValues, 300);
         setTimeout(neutralizeMenuHelper, 300);
         setTimeout(setupMobileAccordion, 300);
+        setTimeout(relocateCategoryFilters, 300);
         setTimeout(neutralizeMenuHelper, 1000);
         setTimeout(markCartVariantValues, 1000);
+        setTimeout(relocateCategoryFilters, 1000);
     });
 })();
