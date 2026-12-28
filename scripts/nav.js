@@ -303,23 +303,39 @@
         for (var i = 0; i < ARROW_BUTTONS.length; i++) {
             var nodes = document.querySelectorAll('#content ' + ARROW_BUTTONS[i][0].replace(/, /g, ', #content '));
             for (var j = 0; j < nodes.length; j++) {
-                var btn = nodes[j];
-                if (btn.querySelector(':scope > .hn-btn__line')) continue;
-                var label = document.createElement('span');
-                label.className = 'hn-btn__label';
-                if (ARROW_BUTTONS[i][2]) {
-                    btn.textContent = '';
-                    label.textContent = ARROW_BUTTONS[i][2];
-                }
-                while (btn.firstChild) label.appendChild(btn.firstChild);
-                var line = document.createElement('span');
-                line.className = 'hn-btn__line';
-                line.setAttribute('aria-hidden', 'true');
-                btn.appendChild(label);
-                btn.appendChild(line);
-                btn.classList.add('hn-btn', ARROW_BUTTONS[i][1]);
+                markArrowButton(nodes[j], ARROW_BUTTONS[i][1], ARROW_BUTTONS[i][2]);
             }
         }
+    }
+
+    function markArrowButton(btn, modifier, text) {
+        if (btn.querySelector(':scope > .hn-btn__line')) return;
+        var label = document.createElement('span');
+        label.className = 'hn-btn__label';
+        if (text) {
+            btn.textContent = '';
+            label.textContent = text;
+        }
+        while (btn.firstChild) label.appendChild(btn.firstChild);
+        var line = document.createElement('span');
+        line.className = 'hn-btn__line';
+        line.setAttribute('aria-hidden', 'true');
+        btn.appendChild(label);
+        btn.appendChild(line);
+        btn.classList.add('hn-btn', modifier);
+    }
+
+    /* Náhled košíku se načítá až při najetí a po změně množství se překreslí. */
+    function markCartPreview() {
+        var btn = document.querySelector('#cart-widget #continue-order-button');
+        if (btn) markArrowButton(btn, 'hn-btn--next');
+    }
+
+    function watchCartPreview() {
+        markCartPreview();
+        var host = document.querySelector('.user-action');
+        if (!host || !window.MutationObserver) return;
+        new MutationObserver(markCartPreview).observe(host, { childList: true, subtree: true });
     }
 
     /* Shoptet po změně košíku překreslí obsah, markup doplníme znovu. */
@@ -343,6 +359,7 @@
         markCartVariantValues();
         markCheckoutButtons();
         watchCheckout();
+        watchCartPreview();
         build();
     } else {
         document.addEventListener('DOMContentLoaded', function () {
@@ -351,6 +368,7 @@
             markCartVariantValues();
             markCheckoutButtons();
             watchCheckout();
+            watchCartPreview();
             build();
         });
     }
