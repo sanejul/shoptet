@@ -240,16 +240,69 @@
         }
     }
 
+    function isCheckoutPage() {
+        var body = document.body;
+        return !!body && (body.classList.contains('in-kosik') ||
+            body.classList.contains('in-krok-1') ||
+            body.classList.contains('in-krok-2'));
+    }
+
+    /* Košík a objednávka: tlačítka dostanou markup odkazu se šipkou z titulky. */
+    var ARROW_BUTTONS = [
+        ['.next-step .next-step-forward, .next-step .next-step-finish', 'hn-btn--next'],
+        ['.next-step .next-step-back', 'hn-btn--back'],
+        ['.discount-coupon button[type="submit"]', 'hn-btn--add']
+    ];
+
+    function markCheckoutButtons() {
+        if (!isCheckoutPage()) return;
+        for (var i = 0; i < ARROW_BUTTONS.length; i++) {
+            var nodes = document.querySelectorAll('#content ' + ARROW_BUTTONS[i][0].replace(/, /g, ', #content '));
+            for (var j = 0; j < nodes.length; j++) {
+                var btn = nodes[j];
+                if (btn.querySelector(':scope > .hn-btn__line')) continue;
+                var label = document.createElement('span');
+                label.className = 'hn-btn__label';
+                while (btn.firstChild) label.appendChild(btn.firstChild);
+                var line = document.createElement('span');
+                line.className = 'hn-btn__line';
+                line.setAttribute('aria-hidden', 'true');
+                btn.appendChild(label);
+                btn.appendChild(line);
+                btn.classList.add('hn-btn', ARROW_BUTTONS[i][1]);
+            }
+        }
+    }
+
+    /* Shoptet po změně košíku překreslí obsah, markup doplníme znovu. */
+    function watchCheckout() {
+        if (!isCheckoutPage() || !window.MutationObserver) return;
+        var pending = false;
+        new MutationObserver(function () {
+            if (pending) return;
+            pending = true;
+            window.requestAnimationFrame(function () {
+                pending = false;
+                markCartVariantValues();
+                markCheckoutButtons();
+            });
+        }).observe(document.getElementById('content') || document.body, { childList: true, subtree: true });
+    }
+
     if (document.readyState !== 'loading') {
         markPageKind();
         setupMobileCartRedirect();
         markCartVariantValues();
+        markCheckoutButtons();
+        watchCheckout();
         build();
     } else {
         document.addEventListener('DOMContentLoaded', function () {
             markPageKind();
             setupMobileCartRedirect();
             markCartVariantValues();
+            markCheckoutButtons();
+            watchCheckout();
             build();
         });
     }

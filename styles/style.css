@@ -1715,3 +1715,205 @@ body.in-kosik #content a.next-step-back .continue-shopping {
 :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content ol.cart-header li span:before {
     vertical-align: baseline !important;
 }
+
+/* =================================================================
+   KOŠÍK A OBJEDNÁVKA — tlačítka jako odkazy se šipkou z titulky
+   Markup doplňuje scripts/nav.js, vzhled a hover bere .hn-btn z home.css.
+   ================================================================= */
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content :has(> .next-step > .hn-btn) {
+    container: hn-steps / inline-size;
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step:has(> .hn-btn) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    /* Místo pro natažení šipek při hoveru. */
+    padding: 0 42px 0 34px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn),
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):hover,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):focus,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):active {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+    gap: 8px !important;
+    width: 166px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    overflow: visible !important;
+    float: none !important;
+    position: relative !important;
+    text-align: left !important;
+    white-space: normal !important;
+    color: var(--rtenka) !important;
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn)::before,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn)::after {
+    content: none !important;
+    display: none !important;
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn) .hn-btn__label,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn) .hn-btn__label span,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):hover .hn-btn__label,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):hover .hn-btn__label span {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 20.2px !important;
+    line-height: 33.6px !important;
+    font-weight: 400 !important;
+    letter-spacing: normal !important;
+    text-transform: lowercase !important;
+    text-align: inherit !important;
+    white-space: normal !important;
+    color: var(--rtenka) !important;
+    background: transparent !important;
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn .hn-btn__line {
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Objednat: druhý řádek těsněji pod prvním. */
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--next:is(#submit-order, .btn) .order-button-suffix {
+    line-height: 24px !important;
+}
+
+/* Zpět a Přidat: tmavě šedá. */
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content :is(.hn-btn--back, .hn-btn--add):is(#orderFormButton, .btn),
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content :is(.hn-btn--back, .hn-btn--add):is(#orderFormButton, .btn) .hn-btn__label,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content :is(.hn-btn--back, .hn-btn--add):is(#orderFormButton, .btn) .hn-btn__label span,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content :is(.hn-btn--back, .hn-btn--add):is(#orderFormButton, .btn):hover .hn-btn__label,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content :is(.hn-btn--back, .hn-btn--add):is(#orderFormButton, .btn):hover .hn-btn__label span {
+    color: var(--dark-grey-text) !important;
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content :is(.hn-btn--back, .hn-btn--add) .hn-btn__line {
+    background: var(--dark-grey-text) !important;
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content :is(.hn-btn--back, .hn-btn--add) .hn-btn__line::after {
+    border-top-color: var(--dark-grey-text) !important;
+    border-right-color: var(--dark-grey-text) !important;
+}
+
+/* Zpět: kratší, šipka doleva. Hover dál zvětšuje šířku linky. */
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--back:is(#orderFormButton, .btn),
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--back:is(#orderFormButton, .btn):hover,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--back:is(#orderFormButton, .btn):focus,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--back:is(#orderFormButton, .btn):active {
+    width: 136px !important;
+    align-items: flex-end !important;
+    text-align: right !important;
+    order: 0 !important;
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--back .hn-btn__line::after {
+    right: auto;
+    left: 0;
+    transform: translateY(-50%) rotate(-135deg);
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--next {
+    order: 1 !important;
+}
+
+/* Přidat vedle pole pro slevový kupón. */
+body.in-kosik #content .discount-coupon form:has(> .hn-btn--add) {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 400px !important;
+    padding-right: 26px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+body.in-kosik #content .discount-coupon form:has(> .hn-btn--add) #discountCouponCode {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    margin-right: 0 !important;
+}
+
+body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn),
+body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn):hover,
+body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn):focus,
+body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn):active {
+    width: 100px !important;
+    gap: 4px !important;
+}
+
+/* Úzký sloupec: obě šipky se zkrátí, Zpět zůstává kratší. */
+@container hn-steps (max-width: 389px) {
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step:has(> .hn-btn) {
+        padding: 0 38px 0 28px !important;
+        gap: 8px !important;
+    }
+
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--next:is(#orderFormButton, #submit-order, .btn),
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--next:is(#orderFormButton, #submit-order, .btn):is(:hover, :focus, :active) {
+        width: 150px !important;
+    }
+
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--back:is(#submit-order, .btn),
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--back:is(#submit-order, .btn):is(:hover, :focus, :active) {
+        width: 110px !important;
+    }
+
+    body.in-kosik #content .hn-btn--back:is(#submit-order, .btn) .hn-btn__label,
+    body.in-kosik #content .hn-btn--back:is(#submit-order, .btn) .hn-btn__label span,
+    body.in-kosik #content .hn-btn--back:is(#submit-order, .btn):hover .hn-btn__label,
+    body.in-kosik #content .hn-btn--back:is(#submit-order, .btn):hover .hn-btn__label span {
+        line-height: 24px !important;
+    }
+}
+
+/* Velmi úzký sloupec: Pokračovat nad Zpět. */
+@container hn-steps (max-width: 333px) {
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step:has(> .hn-btn) {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 20px !important;
+        padding: 0 !important;
+    }
+
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--next {
+        order: 0 !important;
+    }
+
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--back:is(#submit-order, .btn),
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--back:is(#submit-order, .btn):is(:hover, :focus, :active) {
+        order: 1 !important;
+        margin-left: 28px !important;
+    }
+}
