@@ -129,6 +129,32 @@
     border-color: var(--maly-text);
 }
 
+/* Plovoucí hlášky vlevo dole (doplněk notifikací): bez ikon, barvy z palety. */
+.messages .msg:is(.msg-success, .msg-error, .msg-warning) .container::before,
+.messages .msg:is(.msg-success, .msg-error, .msg-warning) .container::after {
+    content: none !important;
+    display: none !important;
+}
+
+.messages .msg:is(.msg-success, .msg-error, .msg-warning) .container {
+    padding: 20px !important;
+    min-height: 0 !important;
+    border: none !important;
+    color: var(--white) !important;
+}
+
+.messages .msg:is(.msg-success, .msg-error, .msg-warning) .container :is(span, a) {
+    color: var(--white) !important;
+}
+
+.messages .msg.msg-success .container {
+    background: var(--green) !important;
+}
+
+.messages .msg:is(.msg-error, .msg-warning) .container {
+    background: var(--rtenka) !important;
+}
+
 .js-validator-msg.msg-error { color: var(--rtenka); }
 .js-validator-msg.msg-warning { color: var(--horcice); }
 .js-validator-msg.msg-info { color: var(--maly-text); }
