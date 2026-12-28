@@ -350,6 +350,26 @@ body.type-category .category-perex .pb-faq__header.active::after {
     transform: rotate(180deg) !important;
 }
 
+/* Pobo dává widgetům vodorovný inset; na výpisu mají lícovat s nadpisem. */
+body.type-category .category-perex .widget-faq .widget-projector,
+body.type-category .category-perex .widget-container .widget-projector {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: none !important;
+}
+
+body.type-category .category-perex .pb-faq,
+body.type-category .category-perex #pobo-all-content,
+body.type-category .category-perex #pobo-inner-content,
+body.type-category .category-perex #pobo-standard-widget {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
 /* Kategorie bez rozbalovacích sekcí: popis stejným řezem jako hlavičky sekcí. */
 body.type-category .category-perex:not(:has(.pb-faq)),
 body.type-category .category-perex:not(:has(.pb-faq)) p,
@@ -374,6 +394,10 @@ body.type-category .category-perex .pb-faq__content li {
     color: var(--maly-text) !important;
 }
 
+body.type-category .category-perex .pb-faq__content {
+    padding: 4px 0 12px !important;
+}
+
 body.type-category .category-perex .pb-faq__content strong,
 body.type-category .category-perex .pb-faq__content b {
     font-family: 'Inter', sans-serif !important;
@@ -383,9 +407,9 @@ body.type-category .category-perex .pb-faq__content b {
     color: var(--maly-text) !important;
 }
 
-body.type-category .category-perex .pb-faq__content a,
-body.type-category .category-perex .pb-faq__content a:hover,
-body.type-category .category-perex .pb-faq__content a:focus {
+body.type-category #content .category-perex .pb-faq__content a,
+body.type-category #content .category-perex .pb-faq__content a:hover,
+body.type-category #content .category-perex .pb-faq__content a:focus {
     font-family: 'Inter', sans-serif !important;
     font-weight: inherit !important;
     font-size: 17px !important;
@@ -458,6 +482,12 @@ body.type-category .category-top > .filters-wrapper #category-filter-hover {
     flex-wrap: wrap !important;
     align-items: flex-start !important;
     gap: 16px 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body.type-category .category-top > .filters-wrapper .advanced-filters-wrapper {
+    display: none !important;
 }
 
 body.type-category .category-top > .filters-wrapper .filter-section-parametric {
