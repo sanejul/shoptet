@@ -295,9 +295,14 @@ a.link-icon:hover,
     display: none !important;
 }
 
+/* Nadpis kategorie: skill H3 sekce, Fabrikat Medium 35 px, #484848. */
 .category-title {
-    font-size: 1.5rem;
     font-family: 'Fabrikat Medium', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
+    color: var(--dark-grey-text) !important;
+    text-transform: none !important;
 }
 
 .slider-wrapper {
