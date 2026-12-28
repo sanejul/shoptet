@@ -252,7 +252,8 @@
         ['.next-step .next-step-forward, .next-step .next-step-finish', 'hn-btn--next'],
         ['.next-step .next-step-back', 'hn-btn--back'],
         ['.discount-coupon button[type="submit"]', 'hn-btn--add'],
-        ['.site-msg-custom a[href*="/registrace"]', 'hn-btn--link', 'registrovat se']
+        ['.site-msg-custom a[href*="/registrace"]', 'hn-btn--link', 'registrovat se'],
+        ['a.login-button', 'hn-btn--link', 'přihlásit se']
     ];
 
     function markCheckoutButtons() {

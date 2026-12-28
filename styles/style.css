@@ -1808,6 +1808,13 @@ body.in-krok-1 #content .site-msg-custom strong:has(> .hn-btn--link) {
     white-space: normal !important;
 }
 
+/* Přihlášení na kroku 2: popisek v řádku s textem odkazu. */
+@media (min-width: 768px) {
+    body.in-krok-2 #content .form-group--inline:has(.hn-btn--link) > .label {
+        padding-top: 3px !important;
+    }
+}
+
 /* Objednat: druhý řádek 17 px a těsněji pod prvním. */
 body.in-krok-2 #content .next-step > .hn-btn--next:is(#submit-order, .btn) .hn-btn__label .order-button-text {
     line-height: 24px !important;
