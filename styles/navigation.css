@@ -276,11 +276,9 @@
         background: url('/user/documents/upload/assets/icons/basket.svg') center/contain no-repeat;
     }
 
-    /* měna CZK (Inter Medium 18, barva maly-text, šipka arrow.svg) */
+    /* měna CZK: na desktopu skrytá, v mobilním menu zůstává */
     .top-navigation-tools .dropdown {
-        display: inline-flex;
-        align-items: center;
-        margin: 0 !important;
+        display: none !important;
     }
     .top-navigation-tools .dropdown > span { display: none; } /* "Ceny v:" */
     .top-navigation-tools .dropdown button {
