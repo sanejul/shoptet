@@ -244,10 +244,14 @@
         /* Shoptet na .ordering-process (košík) dává visibility:hidden */
         visibility: visible !important;
     }
+    /* Shoptet dává ::before šířku 32 px; u absolutního prvku s left i right
+       vyhraje šířka, takže ikona přetékala doprava. */
     .top-navigation-tools .responsive-tools a[data-target="search"]::before {
         content: '';
         position: absolute;
         inset: 0;
+        width: 100% !important;
+        height: 100% !important;
         background: url('/user/documents/upload/assets/icons/search.svg') center/contain no-repeat;
     }
 
@@ -278,6 +282,8 @@
         content: '';
         position: absolute;
         inset: 0;
+        width: 100% !important;
+        height: 100% !important;
         background: url('/user/documents/upload/assets/icons/basket.svg') center/contain no-repeat;
     }
 
