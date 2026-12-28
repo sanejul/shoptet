@@ -1912,8 +1912,12 @@ body.in-kosik #content a.next-step-back .continue-shopping {
 /* Registrace na kroku 1: odkaz se šipkou pod textem. */
 body.in-krok-1 #content .site-msg-custom strong:has(> .hn-btn--link) {
     display: block !important;
-    margin-top: 12px !important;
+    margin-top: 0 !important;
     white-space: normal !important;
+}
+
+body.in-krok-1 #content .site-msg-custom .hn-btn--link .hn-btn__label {
+    line-height: 24px !important;
 }
 
 /* Přihlášení na kroku 2: popisek v řádku s textem odkazu. */
