@@ -1954,3 +1954,14 @@ body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn):active {
     padding-left: 0 !important;
     padding-right: 0 !important;
 }
+
+/* Rekapitulace: „Cena bez DPH“ i částka stejně jako v košíku. */
+:is(body.in-krok-1, body.in-krok-2) #content .price-wrapper .price-label.price-secondary,
+:is(body.in-krok-1, body.in-krok-2) #content .price-wrapper .price.price-secondary,
+:is(body.in-krok-1, body.in-krok-2) #content .price-wrapper .price.price-secondary span {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px !important;
+    line-height: 27px !important;
+    font-weight: 400 !important;
+    color: var(--maly-text) !important;
+}
