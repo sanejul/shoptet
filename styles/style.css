@@ -525,7 +525,7 @@ body.type-category .category-top > .filters-wrapper .filter-section-parametric f
     border: none !important;
 }
 
-body.type-category .category-top > .filters-wrapper .filter-section-parametric fieldset > div {
+body.type-category .category-top > .filters-wrapper .filter-section-parametric fieldset > div:not(.advanced-filters-wrapper) {
     display: inline-flex !important;
     align-items: center !important;
     margin: 0 !important;
@@ -1562,6 +1562,14 @@ a.btn.goToTop__button,
 .listSorting__control:focus-visible,
 .site-msg a {
     color: var(--dark-grey-text) !important;
+}
+
+/* Odkaz v otevřené sekci výpisu: stejná barva jako okolní text, podtržený. */
+body.type-category #content .category-perex .pb-faq__content a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count),
+body.type-category #content .category-perex .pb-faq__content a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count):hover,
+body.type-category #content .category-perex .pb-faq__content a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count):focus {
+    color: var(--maly-text) !important;
+    text-decoration: underline !important;
 }
 
 #content a:not(.btn):not(.hn-btn):not(.hn-card):not(.cart-count):hover,
