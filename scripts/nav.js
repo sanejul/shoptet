@@ -57,6 +57,48 @@
         neutralizeMenuHelper();
         setupMobileAccordion();
         setupMobileCartRedirect();
+        setupDesktopLogin();
+    }
+
+    /* Desktop: ikona účtu vede na stránku přihlášení jako odkaz v kroku 2.
+       Mobil si nechává Shoptet modal. Přihlášený účet (bez data-target) neměníme. */
+    function setupDesktopLogin() {
+        var btn = document.querySelector('.top-navigation-tools .top-nav-button-login[data-target="login"]');
+        if (btn) {
+            if (MQ_DESKTOP.matches) {
+                btn.removeAttribute('aria-haspopup');
+                btn.removeAttribute('aria-controls');
+                btn.removeAttribute('aria-expanded');
+            } else if (!btn.hasAttribute('aria-haspopup')) {
+                btn.setAttribute('aria-haspopup', 'dialog');
+                btn.setAttribute('aria-controls', 'login');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+        if (document.documentElement.dataset.hnLoginLink === '1') return;
+        document.documentElement.dataset.hnLoginLink = '1';
+
+        function goToLogin(e) {
+            if (!MQ_DESKTOP.matches) return;
+            var target = e.target && e.target.closest
+                ? e.target.closest('.top-navigation-tools .top-nav-button-login[data-target="login"]')
+                : null;
+            if (!target) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            var loc = window.location;
+            if (loc.pathname.replace(/\/+$/, '') === '/login') return;
+            var checkoutLink = document.querySelector('#content a.login-button[href*="/login"]');
+            window.location.href = checkoutLink
+                ? checkoutLink.getAttribute('href')
+                : '/login/?backTo=' + encodeURIComponent(loc.pathname + loc.search);
+        }
+
+        window.addEventListener('click', goToLogin, true);
+        window.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') goToLogin(e);
+        }, true);
     }
 
     /* Shoptet na touch zařízení vždy preventDefault + overlay.
