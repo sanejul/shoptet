@@ -800,15 +800,15 @@ body.in-kosik .quantity .decrease__sign {
     color: var(--dark-grey-text) !important;
 }
 
-/* Kroky košíku: o stupeň nad Text 17 px. Nejbližší větší velikost ve skillu je 20 px. */
+/* Kroky košíku: skill H3 sekce, Fabrikat Medium 35 px. */
 body.in-kosik #content ol.cart-header li,
 body.in-kosik #content ol.cart-header li a,
 body.in-kosik #content ol.cart-header li strong,
 body.in-kosik #content ol.cart-header li span,
 body.in-kosik #content ol.cart-header li span:before {
-    font-family: 'Fabrikat', sans-serif !important;
-    font-size: 20px !important;
-    line-height: 28px !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
 }
 
 body.in-kosik #content ol.cart-header li:not(.active),
@@ -970,9 +970,9 @@ body.in-kosik #content ol.cart-header li.active {
     border-bottom: none !important;
     color: var(--dark-grey-text) !important;
     text-transform: none !important;
-    font-family: 'Fabrikat', sans-serif !important;
-    font-size: 20px !important;
-    line-height: 28px !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
     font-weight: 400 !important;
     position: static !important;
     visibility: visible !important;
@@ -988,9 +988,9 @@ body.in-kosik #content ol.cart-header li span {
     background: transparent !important;
     color: inherit !important;
     text-transform: none !important;
-    font-family: 'Fabrikat', sans-serif !important;
-    font-size: 20px !important;
-    line-height: 28px !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
     font-weight: inherit !important;
 }
 
@@ -1008,9 +1008,9 @@ body.in-kosik #content ol.cart-header li span:before {
     background: transparent !important;
     background-color: transparent !important;
     color: inherit !important;
-    font-family: 'Fabrikat', sans-serif !important;
-    font-size: 20px !important;
-    line-height: 28px !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
     font-weight: inherit !important;
     position: static !important;
 }
@@ -1021,7 +1021,7 @@ body.in-kosik #content ol.cart-header li.active a,
 body.in-kosik #content ol.cart-header li.active strong,
 body.in-kosik #content ol.cart-header li.active span,
 body.in-kosik #content ol.cart-header li.active span:before {
-    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
     color: var(--horcice) !important;
     font-weight: 400 !important;
     background: transparent !important;
@@ -1035,10 +1035,17 @@ body.in-kosik #cart-wrapper:has(.cart-table) .cart-content:has(.contact-box):not
 }
 
 /* Desktop: souhrn začíná pod stepperem, ve stejné výšce jako první položka.
-   Stepper je 31 px + spodní margin 24 px. Jen šířky, kde sloupce stojí vedle sebe. */
+   Stepper je 43.75 px + spodní margin 24 px. Jen šířky, kde sloupce stojí vedle sebe. */
 @media (min-width: 992px) {
     body.in-kosik #cart-wrapper:has(.cart-table) .sidebar-in-cart {
-        padding-top: 55px !important;
+        padding-top: 67.75px !important;
+    }
+}
+
+/* Pod touto šířkou se stepper zalomí na dva řádky. */
+@media (min-width: 1024px) and (max-width: 1375px) {
+    body.in-kosik #cart-wrapper:has(.cart-table) .sidebar-in-cart {
+        padding-top: 119.5px !important;
     }
 }
 
@@ -1131,7 +1138,7 @@ body.in-kosik #content .cart-empty .empty-cart-boxes li {
     body.in-kosik #content ol.cart-header li.active strong,
     body.in-kosik #content ol.cart-header li.active span,
     body.in-kosik #content ol.cart-header li.active span:before {
-        font-family: 'Fabrikat Bold', sans-serif !important;
+        font-family: 'Fabrikat Medium', sans-serif !important;
         color: var(--horcice) !important;
         font-weight: 400 !important;
         background: transparent !important;
@@ -1181,16 +1188,16 @@ body.in-kosik #content .cart-empty .empty-cart-boxes li {
     }
 }
 
-/* Stepper 20 px musí přebít #content li 17 px, i na mobilu. */
+/* Stepper 35 px musí přebít #content li 17 px, i na mobilu. */
 body.in-kosik #content ol.cart-header li,
 body.in-kosik #content ol.cart-header li.step,
 body.in-kosik #content ol.cart-header li a,
 body.in-kosik #content ol.cart-header li strong,
 body.in-kosik #content ol.cart-header li span,
 body.in-kosik #content ol.cart-header li span:before {
-    font-family: 'Fabrikat', sans-serif !important;
-    font-size: 20px !important;
-    line-height: 28px !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
 }
 
 body.in-kosik #content ol.cart-header li.active,
@@ -1198,7 +1205,7 @@ body.in-kosik #content ol.cart-header li.active a,
 body.in-kosik #content ol.cart-header li.active strong,
 body.in-kosik #content ol.cart-header li.active span,
 body.in-kosik #content ol.cart-header li.active span:before {
-    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
     font-weight: 400 !important;
     color: var(--horcice) !important;
 }
@@ -1345,7 +1352,7 @@ body:not(.in-kosik) ol.cart-header li.active a span {
 
 :is(body.in-krok-1, body.in-krok-2) #content .price-wrapper .price-label.price-primary,
 :is(body.in-krok-1, body.in-krok-2) #content .recapitulation-wrapper .price-label,
-:is(body.in-krok-1, body.in-krok-2) #content strong:not(.price):not(.price-primary):not(.price-secondary),
+:is(body.in-krok-1, body.in-krok-2) #content strong:not(.price):not(.price-primary):not(.price-secondary):not(.cart-header strong),
 :is(body.in-krok-1, body.in-krok-2) #content .order-summary-item > strong {
     font-family: 'Inter', sans-serif !important;
     font-size: 17px !important;
@@ -1430,9 +1437,9 @@ body:not(.in-kosik) ol.cart-header li.active a span {
     border-bottom: none !important;
     color: var(--dark-grey-text) !important;
     text-transform: none !important;
-    font-family: 'Fabrikat', sans-serif !important;
-    font-size: 20px !important;
-    line-height: 28px !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
     font-weight: 400 !important;
 }
 
@@ -1445,9 +1452,9 @@ body:not(.in-kosik) ol.cart-header li.active a span {
     background: transparent !important;
     color: inherit !important;
     text-transform: none !important;
-    font-family: 'Fabrikat', sans-serif !important;
-    font-size: 20px !important;
-    line-height: 28px !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
     font-weight: inherit !important;
 }
 
@@ -1465,9 +1472,9 @@ body:not(.in-kosik) ol.cart-header li.active a span {
     background: transparent !important;
     background-color: transparent !important;
     color: inherit !important;
-    font-family: 'Fabrikat', sans-serif !important;
-    font-size: 20px !important;
-    line-height: 28px !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
     font-weight: inherit !important;
     position: static !important;
 }
@@ -1477,7 +1484,7 @@ body:not(.in-kosik) ol.cart-header li.active a span {
 :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li.active strong,
 :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li.active span,
 :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li.active span:before {
-    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
     font-weight: 400 !important;
     color: var(--horcice) !important;
     background: transparent !important;
@@ -1488,7 +1495,7 @@ body:not(.in-kosik) ol.cart-header li.active a span {
 :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li:not(.active) a,
 :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li:not(.active) span,
 :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li:not(.active) span:before {
-    font-family: 'Fabrikat', sans-serif !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
     font-weight: 400 !important;
     color: var(--dark-grey-text) !important;
 }
@@ -1588,15 +1595,15 @@ body:not(.in-kosik) ol.cart-header li.active a span {
     :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li a,
     :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li span,
     :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li span:before {
-        font-family: 'Fabrikat', sans-serif !important;
-        font-size: 20px !important;
-        line-height: 28px !important;
+        font-family: 'Fabrikat Medium', sans-serif !important;
+        font-size: 35px !important;
+        line-height: 1.25 !important;
     }
 
     :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li.active,
     :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li.active span,
     :is(body.in-krok-1, body.in-krok-2) #content ol.cart-header li.active span:before {
-        font-family: 'Fabrikat Bold', sans-serif !important;
+        font-family: 'Fabrikat Medium', sans-serif !important;
         color: var(--horcice) !important;
     }
 }
@@ -1697,4 +1704,14 @@ body.in-kosik #content a.next-step-back .continue-shopping {
         padding-left: 20px !important;
         padding-right: 0 !important;
     }
+}
+
+/* Stepper: svisle zarovnat všechny kroky. */
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content ol.cart-header li {
+    position: static !important;
+}
+
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content ol.cart-header li span,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content ol.cart-header li span:before {
+    vertical-align: baseline !important;
 }
