@@ -371,12 +371,13 @@
         return !!(document.body && document.body.classList.contains('type-category'));
     }
 
-    /* Filtry žijí v sidebaru; na výpisu patří pod perex. */
+    /* Filtry žijí v sidebaru; na výpisu patří pod perex.
+       Po AJAXu Shoptet někdy vrátí jen #filters, bez .filters-wrapper. */
     function relocateCategoryFilters() {
         if (!isCategoryListing()) return;
         var top = document.querySelector('#content .category-top');
         var perex = top && top.querySelector('.category-perex');
-        var filters = document.querySelector('.filters-wrapper');
+        var filters = document.querySelector('.filters-wrapper') || document.getElementById('filters');
         if (!top || !filters) return;
         if (perex) {
             if (filters.previousElementSibling !== perex || filters.parentNode !== top) {
@@ -385,6 +386,7 @@
         } else if (filters.parentNode !== top) {
             top.appendChild(filters);
         }
+        filters.classList.add('hn-category-filters');
         document.body.classList.add('hn-filters-moved');
         var panel = document.getElementById('filters');
         if (panel) {

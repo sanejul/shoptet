@@ -423,7 +423,7 @@ body.type-category .category-perex .pb-faq__content a b {
     font-weight: 700 !important;
 }
 
-/* Filtry pod perexem: nav.js přesune .filters-wrapper, CSS je srovná do řádku. */
+/* Filtry pod perexem: nav.js přesune .filters-wrapper nebo #filters, CSS je srovná do řádku. */
 body.type-category.hn-filters-moved .sidebar {
     display: none !important;
 }
@@ -445,7 +445,9 @@ body.type-category.hn-filters-moved .content-wrapper-in {
     }
 }
 
-body.type-category .category-top > .filters-wrapper {
+body.type-category .category-top > .hn-category-filters,
+body.type-category .category-top > .filters-wrapper,
+body.type-category .category-top > #filters {
     display: block !important;
     width: 100% !important;
     margin: 24px 0 32px !important;
@@ -454,15 +456,19 @@ body.type-category .category-top > .filters-wrapper {
     border: none !important;
 }
 
-body.type-category .category-top > .filters-wrapper .filters-unveil-button-wrapper,
-body.type-category .category-top > .filters-wrapper .filter-section-boolean,
-body.type-category .category-top > .filters-wrapper .filter-section-button,
-body.type-category .category-top > .filters-wrapper .filter-section-count {
+body.type-category .hn-category-filters .filters-unveil-button-wrapper,
+body.type-category .hn-category-filters .filter-section-boolean,
+body.type-category .hn-category-filters .filter-section-button,
+body.type-category .hn-category-filters .filter-section-count,
+body.type-category .category-top > #filters .filter-section-boolean {
     display: none !important;
 }
 
-body.type-category .category-top > .filters-wrapper #filters,
-body.type-category .category-top > .filters-wrapper #category-filter-hover {
+body.type-category .hn-category-filters#filters,
+body.type-category .hn-category-filters #filters,
+body.type-category .hn-category-filters #category-filter-hover,
+body.type-category .category-top > #filters,
+body.type-category .category-top > #filters #category-filter-hover {
     display: block !important;
     visibility: visible !important;
     height: auto !important;
@@ -475,8 +481,8 @@ body.type-category .category-top > .filters-wrapper #category-filter-hover {
     box-shadow: none !important;
 }
 
-body.type-category .category-top > .filters-wrapper .filter-sections,
-body.type-category .category-top > .filters-wrapper #category-filter-hover {
+body.type-category .hn-category-filters .filter-sections,
+body.type-category .hn-category-filters #category-filter-hover {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: wrap !important;
@@ -486,11 +492,11 @@ body.type-category .category-top > .filters-wrapper #category-filter-hover {
     margin: 0 !important;
 }
 
-body.type-category .category-top > .filters-wrapper .advanced-filters-wrapper {
+body.type-category .hn-category-filters .advanced-filters-wrapper {
     display: none !important;
 }
 
-body.type-category .category-top > .filters-wrapper .filter-section-parametric {
+body.type-category .hn-category-filters .filter-section-parametric {
     display: flex !important;
     flex-direction: column !important;
     flex: 1 1 220px !important;
@@ -501,8 +507,8 @@ body.type-category .category-top > .filters-wrapper .filter-section-parametric {
     background: transparent !important;
 }
 
-body.type-category .category-top > .filters-wrapper .filter-section-parametric h4,
-body.type-category .category-top > .filters-wrapper .filter-section-parametric h4 span {
+body.type-category .hn-category-filters .filter-section-parametric h4,
+body.type-category .hn-category-filters .filter-section-parametric h4 span {
     font-family: 'Fabrikat Medium', sans-serif !important;
     font-weight: 400 !important;
     font-size: 20px !important;
@@ -513,8 +519,8 @@ body.type-category .category-top > .filters-wrapper .filter-section-parametric h
     padding: 0 !important;
 }
 
-body.type-category .category-top > .filters-wrapper .filter-section-parametric form,
-body.type-category .category-top > .filters-wrapper .filter-section-parametric fieldset {
+body.type-category .hn-category-filters .filter-section-parametric form,
+body.type-category .hn-category-filters .filter-section-parametric fieldset {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: wrap !important;
@@ -525,7 +531,7 @@ body.type-category .category-top > .filters-wrapper .filter-section-parametric f
     border: none !important;
 }
 
-body.type-category .category-top > .filters-wrapper .filter-section-parametric fieldset > div:not(.advanced-filters-wrapper) {
+body.type-category .hn-category-filters .filter-section-parametric fieldset > div:not(.advanced-filters-wrapper) {
     display: inline-flex !important;
     align-items: center !important;
     margin: 0 !important;
@@ -533,7 +539,7 @@ body.type-category .category-top > .filters-wrapper .filter-section-parametric f
     width: auto !important;
 }
 
-body.type-category .category-top > .filters-wrapper .filter-label {
+body.type-category .hn-category-filters .filter-label {
     font-family: 'Inter', sans-serif !important;
     font-weight: 400 !important;
     font-size: 17px !important;
