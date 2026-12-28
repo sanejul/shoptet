@@ -371,6 +371,18 @@
         return !!(document.body && document.body.classList.contains('type-category'));
     }
 
+    /* Bez .pb-faq má popis stejný styl jako hlavičky rozbalovacích sekcí. */
+    function markPlainCategoryDescription() {
+        if (!isCategoryListing()) return;
+        var perex = document.querySelector('#content .category-perex');
+        if (!perex) return;
+        if (perex.querySelector('.pb-faq')) {
+            perex.classList.remove('hn-plain-description');
+        } else {
+            perex.classList.add('hn-plain-description');
+        }
+    }
+
     /* Filtry žijí v sidebaru; na výpisu patří pod perex.
        Po AJAXu Shoptet někdy vrátí jen #filters, bez .filters-wrapper. */
     function relocateCategoryFilters() {
@@ -408,6 +420,7 @@
             pending = true;
             window.requestAnimationFrame(function () {
                 pending = false;
+                markPlainCategoryDescription();
                 relocateCategoryFilters();
             });
         }).observe(document.body, { childList: true, subtree: true });
@@ -420,6 +433,7 @@
         markCheckoutButtons();
         watchCheckout();
         watchCartPreview();
+        markPlainCategoryDescription();
         relocateCategoryFilters();
         watchCategoryFilters();
         build();
@@ -431,6 +445,7 @@
             markCheckoutButtons();
             watchCheckout();
             watchCartPreview();
+            markPlainCategoryDescription();
             relocateCategoryFilters();
             watchCategoryFilters();
             build();
@@ -440,14 +455,17 @@
     window.addEventListener('load', function () {
         neutralizeMenuHelper();
         setupMobileAccordion();
+        markPlainCategoryDescription();
         relocateCategoryFilters();
         setTimeout(build, 300);
         setTimeout(markCartVariantValues, 300);
         setTimeout(neutralizeMenuHelper, 300);
         setTimeout(setupMobileAccordion, 300);
+        setTimeout(markPlainCategoryDescription, 300);
         setTimeout(relocateCategoryFilters, 300);
         setTimeout(neutralizeMenuHelper, 1000);
         setTimeout(markCartVariantValues, 1000);
+        setTimeout(markPlainCategoryDescription, 1000);
         setTimeout(relocateCategoryFilters, 1000);
     });
 })();

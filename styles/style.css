@@ -370,17 +370,39 @@ body.type-category .category-perex #pobo-standard-widget {
     padding-right: 0 !important;
 }
 
-/* Kategorie bez rozbalovacích sekcí: popis stejným řezem jako hlavičky sekcí. */
-body.type-category .category-perex:not(:has(.pb-faq)),
-body.type-category .category-perex:not(:has(.pb-faq)) p,
-body.type-category .category-perex:not(:has(.pb-faq)) h2,
-body.type-category .category-perex:not(:has(.pb-faq)) h3 {
+/* Kategorie bez rozbalovacích sekcí: popis = stejný styl jako hlavičky sekcí. */
+body.type-category #content .category-perex.hn-plain-description,
+body.type-category #content .category-perex.hn-plain-description p,
+body.type-category #content .category-perex.hn-plain-description h2,
+body.type-category #content .category-perex.hn-plain-description h3,
+body.type-category #content .category-perex.hn-plain-description span,
+body.type-category #content .category-perex.hn-plain-description div,
+body.type-category #content .category-perex:not(:has(.pb-faq)),
+body.type-category #content .category-perex:not(:has(.pb-faq)) p,
+body.type-category #content .category-perex:not(:has(.pb-faq)) h2,
+body.type-category #content .category-perex:not(:has(.pb-faq)) h3 {
     font-family: 'Fabrikat Medium', sans-serif !important;
     font-weight: 400 !important;
     font-size: 20px !important;
     line-height: 1.3 !important;
     color: var(--dark-grey-text) !important;
     text-transform: none !important;
+}
+
+body.type-category #content .category-perex.hn-plain-description,
+body.type-category #content .category-perex:not(:has(.pb-faq)) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.type-category #content .category-perex.hn-plain-description p,
+body.type-category #content .category-perex.hn-plain-description h2,
+body.type-category #content .category-perex.hn-plain-description h3,
+body.type-category #content .category-perex:not(:has(.pb-faq)) p,
+body.type-category #content .category-perex:not(:has(.pb-faq)) h2,
+body.type-category #content .category-perex:not(:has(.pb-faq)) h3 {
+    margin: 0 !important;
+    padding: 10px 0 !important;
 }
 
 /* Text v otevřené sekci: skill Text / tučný odstavec, Inter 17 / 27. */
