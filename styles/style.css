@@ -1727,9 +1727,9 @@ body.in-kosik #content a.next-step-back .continue-shopping {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
-    justify-content: space-between !important;
+    justify-content: flex-end !important;
     align-items: flex-end !important;
-    gap: 12px !important;
+    gap: 8px !important;
     width: 100% !important;
     height: auto !important;
     /* Místo pro natažení šipek při hoveru. */
@@ -1872,11 +1872,18 @@ body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn):active {
     gap: 4px !important;
 }
 
+/* Mobil: mezera mezi textem a šipkou jako u odkazů na titulce. */
+@media (max-width: 1023px) {
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step > .hn-btn:is(#orderFormButton, #submit-order, .btn),
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step > .hn-btn:is(#orderFormButton, #submit-order, .btn):is(:hover, :focus, :active) {
+        gap: 4px !important;
+    }
+}
+
 /* Úzký sloupec: obě šipky se zkrátí, Zpět zůstává kratší. */
 @container hn-steps (max-width: 389px) {
     :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step:has(> .hn-btn) {
         padding: 0 38px 0 28px !important;
-        gap: 8px !important;
     }
 
     :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn--next:is(#orderFormButton, #submit-order, .btn),
