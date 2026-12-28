@@ -305,6 +305,51 @@ a.link-icon:hover,
     text-transform: none !important;
 }
 
+/* Rozbalovací sekce výpisu: Fabrikat Medium 20 px jako odkaz s šipkou.
+   Chevron = arrow.svg z menu u Vlasová kosmetika; otevřená sekce ho otočí. */
+body.type-category .category-perex .pb-faq__header {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    color: var(--dark-grey-text) !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+}
+
+body.type-category .category-perex .pb-faq__header::before {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+}
+
+body.type-category .category-perex .pb-faq__header::after {
+    content: "" !important;
+    display: inline-block !important;
+    flex: 0 0 10px !important;
+    width: 10px !important;
+    height: 7px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    background: url('/user/documents/upload/assets/icons/arrow.svg') center/contain no-repeat !important;
+    transform: rotate(0deg) !important;
+    transition: transform .2s ease !important;
+}
+
+body.type-category .category-perex .pb-faq__header.active::after {
+    transform: rotate(180deg) !important;
+}
+
 .slider-wrapper {
     display: none;
 }
