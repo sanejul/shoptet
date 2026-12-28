@@ -1738,10 +1738,10 @@ body.in-kosik #content a.next-step-back .continue-shopping {
     overflow: visible !important;
 }
 
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn),
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):hover,
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):focus,
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):active {
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link),
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link):hover,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link):focus,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link):active {
     display: inline-flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
@@ -1769,16 +1769,16 @@ body.in-kosik #content a.next-step-back .continue-shopping {
     color: var(--rtenka) !important;
 }
 
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn)::before,
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn)::after {
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link)::before,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link)::after {
     content: none !important;
     display: none !important;
 }
 
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn) .hn-btn__label,
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn) .hn-btn__label span,
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):hover .hn-btn__label,
-:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn):hover .hn-btn__label span {
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link) .hn-btn__label,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link) .hn-btn__label span,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link):hover .hn-btn__label,
+:is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link):hover .hn-btn__label span {
     display: block !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -1799,6 +1799,13 @@ body.in-kosik #content a.next-step-back .continue-shopping {
     flex: 0 0 auto !important;
     margin: 0 !important;
     padding: 0 !important;
+}
+
+/* Registrace na kroku 1: odkaz se šipkou pod textem. */
+body.in-krok-1 #content .site-msg-custom strong:has(> .hn-btn--link) {
+    display: block !important;
+    margin-top: 12px !important;
+    white-space: normal !important;
 }
 
 /* Objednat: druhý řádek 17 px a těsněji pod prvním. */
@@ -1881,8 +1888,10 @@ body.in-kosik #content .hn-btn--add:is(#orderFormButton, .btn):active {
 
 /* Mobil: mezera mezi textem a šipkou jako u odkazů na titulce. */
 @media (max-width: 1023px) {
-    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step > .hn-btn:is(#orderFormButton, #submit-order, .btn),
-    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step > .hn-btn:is(#orderFormButton, #submit-order, .btn):is(:hover, :focus, :active) {
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step > .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link),
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .next-step > .hn-btn:is(#orderFormButton, #submit-order, .btn, .hn-btn--link):is(:hover, :focus, :active),
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content a.hn-btn--link:is(#orderFormButton, #submit-order, .hn-btn--link),
+    :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content a.hn-btn--link:is(#orderFormButton, #submit-order, .hn-btn--link):is(:hover, :focus, :active) {
         gap: 4px !important;
     }
 }

@@ -251,7 +251,8 @@
     var ARROW_BUTTONS = [
         ['.next-step .next-step-forward, .next-step .next-step-finish', 'hn-btn--next'],
         ['.next-step .next-step-back', 'hn-btn--back'],
-        ['.discount-coupon button[type="submit"]', 'hn-btn--add']
+        ['.discount-coupon button[type="submit"]', 'hn-btn--add'],
+        ['.site-msg-custom a[href*="/registrace"]', 'hn-btn--link', 'registrovat se']
     ];
 
     function markCheckoutButtons() {
@@ -263,6 +264,10 @@
                 if (btn.querySelector(':scope > .hn-btn__line')) continue;
                 var label = document.createElement('span');
                 label.className = 'hn-btn__label';
+                if (ARROW_BUTTONS[i][2]) {
+                    btn.textContent = '';
+                    label.textContent = ARROW_BUTTONS[i][2];
+                }
                 while (btn.firstChild) label.appendChild(btn.firstChild);
                 var line = document.createElement('span');
                 line.className = 'hn-btn__line';
