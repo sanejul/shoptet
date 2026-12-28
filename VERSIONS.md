@@ -21,7 +21,7 @@ Upload `style.css` and `nav.js` together. `?v=` numbers unchanged until Julie re
 
 - `styles/style.css` — registration and login arrow links, cart toasts without icons in palette green/red, cart preview arrow link and item typography
 - `styles/navigation.css` — desktop nav icons ordered search, login, cart
-- `scripts/nav.js` — registration and login link text, desktop login icon opens the login page, cart preview arrow link and bold variant value
+- `scripts/nav.js` — registration and login link text, login icon opens the login page on desktop and mobile, cart preview arrow link and bold variant value
 
 ## Next upload (2026-12-28, checkout follow-up 2)
 
@@ -65,7 +65,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 
 | Date | Change |
 |------|--------|
-| 2026-12-28 | Registration/login arrow links, cart toasts, desktop nav order and login link, cart preview arrow link and item type. `v=` unchanged. |
+| 2026-12-28 | Registration/login arrow links, cart toasts, desktop nav order, login link on desktop and mobile, cart preview arrow link and item type. `v=` unchanged. |
 | 2026-12-28 | Checkout edges aligned with navigation, recap arrows closer, order button text; desktop currency hidden, red contact hover. `v=` unchanged. |
 | 2026-12-28 | Checkout follow-up: card padding 0, H3 stepper, arrow-link buttons, recap alignment and item type. `v=` unchanged. |
 | 2026-12-27 | Cart `/kosik/` typography from Haaro PNG scale (headings, body, cart items). `v=` unchanged. |

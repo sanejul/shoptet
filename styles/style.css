@@ -1896,6 +1896,19 @@ body.in-kosik #content a.next-step-back .continue-shopping {
     overflow: visible !important;
 }
 
+/* Popisek v náhledu košíku na jednom řádku; vpravo místo pro natažení šipky. */
+#cart-widget .cart-widget-button > #continue-order-button.hn-btn,
+#cart-widget .cart-widget-button > #continue-order-button.hn-btn:is(:hover, :focus, :active) {
+    width: max-content !important;
+    min-width: 180px !important;
+    max-width: 80% !important;
+}
+
+#cart-widget .cart-widget-button > #continue-order-button.hn-btn .hn-btn__label,
+#cart-widget .cart-widget-button > #continue-order-button.hn-btn:hover .hn-btn__label {
+    white-space: nowrap !important;
+}
+
 /* Registrace na kroku 1: odkaz se šipkou pod textem. */
 body.in-krok-1 #content .site-msg-custom strong:has(> .hn-btn--link) {
     display: block !important;
