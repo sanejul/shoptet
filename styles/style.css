@@ -1637,7 +1637,7 @@ body.in-kosik #content a.next-step-back .continue-shopping {
     color: var(--black) !important;
 }
 
-/* Nadpisy a formuláře doleva. Karty: vodorovný padding 20 px. */
+/* Nadpisy a formuláře doleva. Karty: vodorovný padding 0 px. */
 :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content h1,
 :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content h2,
 :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content h3,
@@ -1688,8 +1688,8 @@ body.in-kosik #content a.next-step-back .continue-shopping {
     }
 
     :is(body.in-kosik, body.in-krok-1, body.in-krok-2) #content .cart-content {
-        padding-left: 20px !important;
-        padding-right: 20px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
     }
 
     body.in-kosik .sidebar-in-cart,
