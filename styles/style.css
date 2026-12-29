@@ -3039,6 +3039,42 @@ body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:hover .hn-btn__lab
     top: 0 !important;
 }
 
+/* Hodnocení obchodu leží mimo #content, proto na desktopu srovnat se sloupcem obsahu. */
+@media (min-width: 1024px) {
+    #hodnoceniobchodu {
+        width: 100% !important;
+        max-width: calc(var(--content-max) + (2 * var(--page-gutter))) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: var(--page-gutter) !important;
+        padding-right: var(--page-gutter) !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Mobil: dlouhá šipka zůstane v pravém pruhu, text a karty před ní končí.
+   56 px nechá mezeru i tam, kde fixed prvek sedí vedle klasického posuvníku. */
+@media (max-width: 1023px) {
+    #return-to-top,
+    #return-to-top:hover,
+    #return-to-top:focus,
+    #return-to-top.hn-btn,
+    #return-to-top.hn-btn:hover,
+    #return-to-top.hn-btn:focus {
+        right: 6px !important;
+        width: 26px !important;
+        bottom: 16px !important;
+    }
+
+    body:not(.in-index) #content-wrapper,
+    body:not(.in-index) #hodnoceniobchodu,
+    body:not(.in-index) #footer,
+    body:not(.in-index) .custom-footer {
+        padding-right: 56px !important;
+        box-sizing: border-box !important;
+    }
+}
+
 .hn-btn--add .hn-btn__line {
     background: var(--dark-grey-text) !important;
 }
