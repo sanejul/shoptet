@@ -2863,6 +2863,36 @@ a.hn-btn--up.btn {
     transform: translate(-50%, -35%) rotate(-45deg) !important;
 }
 
+/* Přihlášení, registrace, zapomenuté heslo. */
+#formLogin button.hn-btn,
+#formLogin button.hn-btn:hover,
+#formLogin button.hn-btn:focus,
+#formLoginIncluded button.hn-btn,
+#formLoginIncluded button.hn-btn:hover,
+#formLoginIncluded button.hn-btn:focus,
+.registration-form button.hn-btn,
+.registration-form button.hn-btn:hover,
+.registration-form button.hn-btn:focus,
+#formForgottenPassword button.hn-btn,
+#formForgottenPassword button.hn-btn:hover,
+#formForgottenPassword button.hn-btn:focus {
+    margin-top: 8px !important;
+    color: var(--rtenka) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+#formLogin button.hn-btn .hn-btn__label,
+#formLogin button.hn-btn:hover .hn-btn__label,
+#formLoginIncluded button.hn-btn .hn-btn__label,
+#formLoginIncluded button.hn-btn:hover .hn-btn__label,
+.registration-form button.hn-btn .hn-btn__label,
+.registration-form button.hn-btn:hover .hn-btn__label,
+#formForgottenPassword button.hn-btn .hn-btn__label,
+#formForgottenPassword button.hn-btn:hover .hn-btn__label {
+    color: var(--rtenka) !important;
+}
+
 .hn-btn--add .hn-btn__line {
     background: var(--dark-grey-text) !important;
 }

@@ -323,7 +323,11 @@
         ['body.type-detail a.btn.btn-conversion:not(#continue-order-button)', 'hn-btn--add'],
         ['#formNewsletterWidget button[type="submit"]', 'hn-btn--next'],
         ['.loadMore__button', 'hn-btn--add'],
-        ['.goToTop__button', 'hn-btn--up']
+        ['.goToTop__button', 'hn-btn--up'],
+        ['#formLogin button[type="submit"]', 'hn-btn--next'],
+        ['#formLoginIncluded button[type="submit"]', 'hn-btn--next'],
+        ['.registration-form button[type="submit"]', 'hn-btn--next'],
+        ['#formForgottenPassword button[type="submit"]', 'hn-btn--next']
     ];
 
     function markCheckoutButtons() {
