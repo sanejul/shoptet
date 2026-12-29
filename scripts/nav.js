@@ -324,6 +324,7 @@
         ['#formNewsletterWidget button[type="submit"]', 'hn-btn--next'],
         ['.loadMore__button', 'hn-btn--add'],
         ['.goToTop__button', 'hn-btn--up'],
+        ['#return-to-top', 'hn-btn--up'],
         ['#formLogin button[type="submit"]', 'hn-btn--next'],
         ['#formLoginIncluded button[type="submit"]', 'hn-btn--next'],
         ['.registration-form button[type="submit"]', 'hn-btn--next'],
@@ -364,6 +365,9 @@
             var nodes = document.querySelectorAll(PAGE_ARROW_BUTTONS[i][0]);
             for (var j = 0; j < nodes.length; j++) {
                 markArrowButton(nodes[j], PAGE_ARROW_BUTTONS[i][1], PAGE_ARROW_BUTTONS[i][2]);
+                if (nodes[j].id === 'return-to-top' && !nodes[j].getAttribute('aria-label')) {
+                    nodes[j].setAttribute('aria-label', 'Nahoru');
+                }
             }
         }
     }

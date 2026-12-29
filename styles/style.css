@@ -2934,14 +2934,20 @@ body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:hover .hn-btn__lab
     color: var(--rtenka) !important;
 }
 
-/* Plovoucí návrat nahoru: stejná dlouhá šipka otočená vzhůru, bez tmavého kruhu. */
+/* Plovoucí návrat nahoru: stejná dlouhá šipka z .hn-btn, otočená vzhůru. */
 #return-to-top,
 #return-to-top:hover,
-#return-to-top:focus {
-    width: 18px !important;
-    height: 148px !important;
+#return-to-top:focus,
+#return-to-top.hn-btn,
+#return-to-top.hn-btn:hover,
+#return-to-top.hn-btn:focus {
+    gap: 0 !important;
+    width: 32px !important;
+    min-width: 0 !important;
+    height: 185px !important;
     right: 24px !important;
     bottom: 24px !important;
+    padding: 0 !important;
     background: transparent !important;
     background-color: transparent !important;
     border: none !important;
@@ -2949,18 +2955,53 @@ body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:hover .hn-btn__lab
     box-shadow: none !important;
     color: var(--dark-grey-text) !important;
     overflow: visible !important;
+    text-decoration: none !important;
+    position: fixed !important;
 }
 
-#return-to-top i {
+#return-to-top[style*="display: none"],
+#return-to-top[style*="display:none"] {
     display: none !important;
 }
 
-#return-to-top::before {
+#return-to-top i,
+#return-to-top .hn-btn__label {
+    display: none !important;
+}
+
+#return-to-top.hn-btn .hn-btn__line {
+    display: block !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    flex: 0 0 auto !important;
+    width: 148px !important;
+    height: 2px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--dark-grey-text) !important;
+    transform: translate(-50%, -50%) rotate(-90deg) !important;
+    transform-origin: center center !important;
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+#return-to-top.hn-btn:hover .hn-btn__line,
+#return-to-top.hn-btn:focus .hn-btn__line {
+    width: 185px !important;
+}
+
+#return-to-top.hn-btn .hn-btn__line::after {
+    border-top-color: var(--dark-grey-text) !important;
+    border-right-color: var(--dark-grey-text) !important;
+}
+
+/* Bez JS zůstane dlouhá šipka z pseudo-elementů. */
+#return-to-top:not(.hn-btn)::before {
     content: '' !important;
     display: block !important;
     position: absolute !important;
     left: 50% !important;
-    bottom: 0 !important;
+    bottom: 18px !important;
     width: 2px !important;
     height: 148px !important;
     background: var(--dark-grey-text) !important;
@@ -2968,12 +3009,12 @@ body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:hover .hn-btn__lab
     transition: height 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
 }
 
-#return-to-top::after {
+#return-to-top:not(.hn-btn)::after {
     content: '' !important;
     display: block !important;
     position: absolute !important;
     left: 50% !important;
-    top: 0 !important;
+    top: 18px !important;
     width: 9px !important;
     height: 9px !important;
     border-top: 2px solid var(--dark-grey-text) !important;
@@ -2982,14 +3023,20 @@ body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:hover .hn-btn__lab
     background: transparent !important;
 }
 
-#return-to-top:hover::before,
-#return-to-top:focus::before {
+#return-to-top.hn-btn::before,
+#return-to-top.hn-btn::after {
+    content: none !important;
+    display: none !important;
+}
+
+#return-to-top:not(.hn-btn):hover::before,
+#return-to-top:not(.hn-btn):focus::before {
     height: 185px !important;
 }
 
-#return-to-top:hover::after,
-#return-to-top:focus::after {
-    top: -37px !important;
+#return-to-top:not(.hn-btn):hover::after,
+#return-to-top:not(.hn-btn):focus::after {
+    top: 0 !important;
 }
 
 .hn-btn--add .hn-btn__line {

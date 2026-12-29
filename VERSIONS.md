@@ -19,8 +19,8 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 
 Upload `style.css` and `nav.js` together. `?v=` numbers unchanged until Julie reports the upload.
 
-- `styles/style.css` — remaining shop buttons as homepage arrow links, registration without Typ zákazníka, empty-cart category arrow links, listing load more, and back to top with the same long arrow rotated upward
-- `scripts/nav.js` — arrow-link markup for product, listing, login, registration, newsletter, empty cart, and leftover conversion buttons
+- `styles/style.css` — remaining shop buttons as homepage arrow links, registration without Typ zákazníka, empty-cart category arrow links, listing load more, and listing plus floating back-to-top with the same long arrow rotated upward
+- `scripts/nav.js` — arrow-link markup for product, listing, login, registration, newsletter, empty cart, leftover conversion buttons, and the floating back-to-top control
 
 ## Next upload (2026-12-28, category listing pages)
 
