@@ -327,7 +327,8 @@
         ['#formLogin button[type="submit"]', 'hn-btn--next'],
         ['#formLoginIncluded button[type="submit"]', 'hn-btn--next'],
         ['.registration-form button[type="submit"]', 'hn-btn--next'],
-        ['#formForgottenPassword button[type="submit"]', 'hn-btn--next']
+        ['#formForgottenPassword button[type="submit"]', 'hn-btn--next'],
+        ['.cart-empty .empty-cart-boxes a', 'hn-btn--link']
     ];
 
     function markCheckoutButtons() {

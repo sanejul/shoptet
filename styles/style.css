@@ -2898,6 +2898,26 @@ body.in-registrace fieldset.co-box.co-registration {
     display: none !important;
 }
 
+/* Prázdný košík: kategorie v nabídce jako odkazy se šipkou. */
+body.in-kosik .cart-empty .empty-cart-boxes li {
+    margin: 0 0 18px !important;
+}
+
+body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn,
+body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:hover,
+body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:focus {
+    color: var(--rtenka) !important;
+    text-decoration: none !important;
+}
+
+body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn .hn-btn__label,
+body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:hover .hn-btn__label {
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 20.2px !important;
+    line-height: 33.6px !important;
+    color: var(--rtenka) !important;
+}
+
 .hn-btn--add .hn-btn__line {
     background: var(--dark-grey-text) !important;
 }
