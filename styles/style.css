@@ -2893,6 +2893,11 @@ a.hn-btn--up.btn {
     color: var(--rtenka) !important;
 }
 
+/* Registrace: sekce Typ zákazníka má jedinou volbu, formulář ji dál odešle. */
+body.in-registrace fieldset.co-box.co-registration {
+    display: none !important;
+}
+
 .hn-btn--add .hn-btn__line {
     background: var(--dark-grey-text) !important;
 }
