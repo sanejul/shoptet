@@ -2785,8 +2785,32 @@ a.hn-btn--add.prw-button .hn-btn__label,
 a.hn-btn--add.btn-conversion,
 a.hn-btn--add.btn-conversion .hn-btn__label,
 a.hn-btn--add.btn-conversion:hover,
-a.hn-btn--add.btn-conversion:hover .hn-btn__label {
+a.hn-btn--add.btn-conversion:hover .hn-btn__label,
+a.btn.btn-conversion.hn-btn--add,
+a.btn.btn-conversion.hn-btn--add .hn-btn__label,
+a.btn.btn-conversion.hn-btn--add:hover,
+a.btn.btn-conversion.hn-btn--add:hover .hn-btn__label {
     color: var(--dark-grey-text) !important;
+}
+
+/* Patička: newsletter Přihlásit se jako odkaz se šipkou. */
+#formNewsletterWidget button.hn-btn,
+#formNewsletterWidget button.hn-btn:hover,
+#formNewsletterWidget button.hn-btn:focus,
+#formNewsletterWidget button.hn-btn:active,
+.custom-footer #formNewsletterWidget button.hn-btn,
+.custom-footer #formNewsletterWidget button.hn-btn:hover {
+    margin-top: 8px !important;
+    color: var(--rtenka) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+#formNewsletterWidget button.hn-btn .hn-btn__label,
+#formNewsletterWidget button.hn-btn:hover .hn-btn__label,
+.custom-footer #formNewsletterWidget button.hn-btn .hn-btn__label,
+.custom-footer #formNewsletterWidget button.hn-btn:hover .hn-btn__label {
+    color: var(--rtenka) !important;
 }
 
 .hn-btn--add .hn-btn__line {
