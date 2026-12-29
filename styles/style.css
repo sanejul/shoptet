@@ -2648,3 +2648,179 @@ body.in-kosik #content .cart-table td:last-child {
         padding-right: 0 !important;
     }
 }
+
+/* =================================================================
+   OBCHOD — zbývající tlačítka jako odkazy se šipkou z titulky
+   Markup doplňuje scripts/nav.js, vzhled a hover bere .hn-btn z home.css.
+   Primární akce --rtenka, sekundární --dark-grey-text.
+   ================================================================= */
+#content .hn-btn.btn,
+#content button.hn-btn,
+.hn-btn.btn,
+button.hn-btn,
+a.hn-btn.prw-button {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: max-content !important;
+    min-width: 166px !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 18px 0 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    overflow: visible !important;
+    float: none !important;
+    position: relative !important;
+    text-align: left !important;
+    white-space: normal !important;
+    text-decoration: none !important;
+    color: var(--rtenka) !important;
+    line-height: normal !important;
+}
+
+a.btn.btn-conversion.hn-btn,
+a.btn.btn-conversion.hn-btn:hover,
+a.btn.btn-conversion.hn-btn:focus,
+a.btn.btn-conversion.hn-btn:active,
+.add-to-cart-button.hn-btn,
+.add-to-cart-button.hn-btn:hover,
+.add-to-cart-button.hn-btn:focus,
+.add-to-cart-button.hn-btn:active,
+#content .hn-btn.btn:hover,
+#content .hn-btn.btn:focus,
+#content .hn-btn.btn:active,
+#content button.hn-btn:hover,
+#content button.hn-btn:focus,
+#content button.hn-btn:active,
+.hn-btn.btn:hover,
+.hn-btn.btn:focus,
+.hn-btn.btn:active,
+button.hn-btn:hover,
+button.hn-btn:focus,
+button.hn-btn:active,
+a.hn-btn.prw-button:hover,
+a.hn-btn.prw-button:focus,
+a.hn-btn.prw-button:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--rtenka) !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+#content .hn-btn.btn::before,
+#content .hn-btn.btn::after,
+#content button.hn-btn::before,
+#content button.hn-btn::after,
+.hn-btn.btn::before,
+.hn-btn.btn::after,
+button.hn-btn::before,
+button.hn-btn::after,
+a.hn-btn.prw-button::before,
+a.hn-btn.prw-button::after {
+    content: none !important;
+    display: none !important;
+}
+
+#content .hn-btn.btn .hn-btn__label,
+#content .hn-btn.btn .hn-btn__label span,
+#content button.hn-btn .hn-btn__label,
+#content button.hn-btn .hn-btn__label span,
+.hn-btn.btn .hn-btn__label,
+.hn-btn.btn .hn-btn__label span,
+button.hn-btn .hn-btn__label,
+button.hn-btn .hn-btn__label span,
+a.hn-btn.prw-button .hn-btn__label {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-size: 20.2px !important;
+    line-height: 33.6px !important;
+    font-weight: 400 !important;
+    letter-spacing: normal !important;
+    text-transform: lowercase !important;
+    text-align: inherit !important;
+    white-space: nowrap !important;
+    color: inherit !important;
+    background: transparent !important;
+}
+
+.hn-btn.btn .hn-btn__line,
+button.hn-btn .hn-btn__line,
+a.hn-btn.prw-button .hn-btn__line {
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#content .hn-btn--add.btn,
+#content .hn-btn--add.btn .hn-btn__label,
+#content .hn-btn--add.btn .hn-btn__label span,
+#content .hn-btn--add.btn:hover,
+#content .hn-btn--add.btn:hover .hn-btn__label,
+#content .hn-btn--add.btn:focus,
+#content .hn-btn--add.btn:focus .hn-btn__label,
+.hn-btn--add.btn,
+.hn-btn--add.btn .hn-btn__label,
+.hn-btn--add.btn:hover,
+.hn-btn--add.btn:hover .hn-btn__label,
+button.hn-btn--add,
+button.hn-btn--add .hn-btn__label,
+button.hn-btn--add:hover,
+button.hn-btn--add:hover .hn-btn__label,
+a.hn-btn--add.prw-button,
+a.hn-btn--add.prw-button .hn-btn__label,
+a.hn-btn--add.btn-conversion,
+a.hn-btn--add.btn-conversion .hn-btn__label,
+a.hn-btn--add.btn-conversion:hover,
+a.hn-btn--add.btn-conversion:hover .hn-btn__label {
+    color: var(--dark-grey-text) !important;
+}
+
+.hn-btn--add .hn-btn__line {
+    background: var(--dark-grey-text) !important;
+}
+
+.hn-btn--add .hn-btn__line::after {
+    border-top-color: var(--dark-grey-text) !important;
+    border-right-color: var(--dark-grey-text) !important;
+}
+
+/* Detail: Přidat do košíku vedle stepperu, stepper zůstává. */
+body.type-detail .p-detail .add-to-cart:has(.hn-btn),
+body.type-detail .p-info-wrapper .add-to-cart:has(.hn-btn) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-end !important;
+    gap: 16px !important;
+}
+
+body.type-detail .add-to-cart-button.hn-btn,
+body.type-detail .p-info-wrapper .add-to-cart-button.hn-btn {
+    margin-left: 0 !important;
+}
+
+body.type-detail .prw-button.hn-btn {
+    margin-top: 12px !important;
+}
+
+@media (max-width: 1023px) {
+    .hn-btn.btn,
+    button.hn-btn,
+    a.hn-btn.prw-button {
+        gap: 4px !important;
+        min-width: 140px !important;
+    }
+}

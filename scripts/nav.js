@@ -311,6 +311,18 @@
         ['a.login-button', 'hn-btn--link', 'přihlásit se']
     ];
 
+    /* Detail produktu: čtvercová tlačítka dostanou stejný odkaz se šipkou. */
+    var PAGE_ARROW_BUTTONS = [
+        ['.add-to-cart-button', 'hn-btn--next'],
+        ['.prw-button', 'hn-btn--add'],
+        ['[data-testid="buttonAddRating"]', 'hn-btn--add'],
+        ['[data-testid="buttonSendRating"]', 'hn-btn--next'],
+        ['.loadMore__button--ratings', 'hn-btn--add'],
+        ['[data-testid="buttonAddComment"]', 'hn-btn--add'],
+        ['[data-testid="buttonSendComment"]', 'hn-btn--next'],
+        ['body.type-detail a.btn.btn-conversion:not(#continue-order-button)', 'hn-btn--add']
+    ];
+
     function markCheckoutButtons() {
         if (!isCheckoutPage()) return;
         for (var i = 0; i < ARROW_BUTTONS.length; i++) {
@@ -336,6 +348,31 @@
         btn.appendChild(label);
         btn.appendChild(line);
         btn.classList.add('hn-btn', modifier);
+    }
+
+    function markPageButtons() {
+        for (var i = 0; i < PAGE_ARROW_BUTTONS.length; i++) {
+            var nodes = document.querySelectorAll(PAGE_ARROW_BUTTONS[i][0]);
+            for (var j = 0; j < nodes.length; j++) {
+                markArrowButton(nodes[j], PAGE_ARROW_BUTTONS[i][1], PAGE_ARROW_BUTTONS[i][2]);
+            }
+        }
+    }
+
+    /* Widgety hodnocení a diskuze se dokreslí později, tlačítka označíme znovu. */
+    function watchPageButtons() {
+        if (!window.MutationObserver) return;
+        if (document.documentElement.dataset.hnPageButtons === '1') return;
+        document.documentElement.dataset.hnPageButtons = '1';
+        var pending = false;
+        new MutationObserver(function () {
+            if (pending) return;
+            pending = true;
+            window.requestAnimationFrame(function () {
+                pending = false;
+                markPageButtons();
+            });
+        }).observe(document.body, { childList: true, subtree: true });
     }
 
     /* Náhled košíku se načítá až při najetí a po změně množství se překreslí. */
@@ -457,6 +494,8 @@
         markCheckoutButtons();
         watchCheckout();
         watchCartPreview();
+        markPageButtons();
+        watchPageButtons();
         markPlainCategoryDescription();
         relocateCategoryFilters();
         setupCategoryFaq();
@@ -470,6 +509,8 @@
             markCheckoutButtons();
             watchCheckout();
             watchCartPreview();
+            markPageButtons();
+            watchPageButtons();
             markPlainCategoryDescription();
             relocateCategoryFilters();
             setupCategoryFaq();
@@ -491,10 +532,12 @@
         setTimeout(markPlainCategoryDescription, 300);
         setTimeout(relocateCategoryFilters, 300);
         setTimeout(setupCategoryFaq, 300);
+        setTimeout(markPageButtons, 300);
         setTimeout(neutralizeMenuHelper, 1000);
         setTimeout(markCartVariantValues, 1000);
         setTimeout(markPlainCategoryDescription, 1000);
         setTimeout(relocateCategoryFilters, 1000);
         setTimeout(setupCategoryFaq, 1000);
+        setTimeout(markPageButtons, 1000);
     });
 })();
