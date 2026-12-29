@@ -328,7 +328,8 @@
         ['#formLoginIncluded button[type="submit"]', 'hn-btn--next'],
         ['.registration-form button[type="submit"]', 'hn-btn--next'],
         ['#formForgottenPassword button[type="submit"]', 'hn-btn--next'],
-        ['.cart-empty .empty-cart-boxes a', 'hn-btn--link']
+        ['.cart-empty .empty-cart-boxes a', 'hn-btn--link'],
+        ['a.btn.btn-conversion[href*="hodnoceni-obchodu"]', 'hn-btn--add']
     ];
 
     function markCheckoutButtons() {
