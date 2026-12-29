@@ -15,6 +15,13 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
+## Next upload (2026-12-29, remaining arrow-link buttons)
+
+Upload `style.css` and `nav.js` together. `?v=` numbers unchanged until Julie reports the upload.
+
+- `styles/style.css` — remaining shop buttons as homepage arrow links, registration without Typ zákazníka, empty-cart category arrow links, listing load more and back to top
+- `scripts/nav.js` — arrow-link markup for product, listing, login, registration, newsletter, empty cart, and leftover conversion buttons
+
 ## Next upload (2026-12-28, category listing pages)
 
 Upload `style.css` and `nav.js` together. `?v=` numbers unchanged until Julie reports the upload.
@@ -79,6 +86,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 
 | Date | Change |
 |------|--------|
+| 2026-12-29 | Remaining square shop buttons converted to arrow links; registration customer type hidden. `v=` unchanged. |
 | 2026-12-28 | Category listings: H3 title, FAQ sections, plain descriptions, filters under perex in a row. `v=` unchanged. |
 | 2026-12-28 | Desktop nav icon gaps evened, cart inside the nav edge; krok-1 registration link closer to its sentence. `v=` unchanged. |
 | 2026-12-28 | Registration/login arrow links, cart toasts, desktop nav order, login link on desktop and mobile, cart preview arrow link and item type. `v=` unchanged. |
