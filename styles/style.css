@@ -2813,6 +2813,56 @@ a.btn.btn-conversion.hn-btn--add:hover .hn-btn__label {
     color: var(--rtenka) !important;
 }
 
+/* Výpis: Načíst další a Nahoru. */
+.loadMore,
+.goToTop {
+    display: flex !important;
+    justify-content: center !important;
+    overflow: visible !important;
+}
+
+.loadMore__button.hn-btn,
+.goToTop__button.hn-btn {
+    margin: 16px auto !important;
+}
+
+#content .hn-btn--up.btn,
+#content a.hn-btn--up.btn,
+.hn-btn--up.btn,
+a.hn-btn--up.btn {
+    align-items: center !important;
+    min-width: 0 !important;
+    padding-right: 0 !important;
+    color: var(--dark-grey-text) !important;
+}
+
+#content .hn-btn--up .hn-btn__label,
+#content .hn-btn--up:hover .hn-btn__label,
+.hn-btn--up .hn-btn__label,
+.hn-btn--up:hover .hn-btn__label {
+    color: var(--dark-grey-text) !important;
+}
+
+.hn-btn--up .hn-btn__line,
+.hn-btn--up:hover .hn-btn__line {
+    width: 2px !important;
+    height: 28px !important;
+    background: var(--dark-grey-text) !important;
+}
+
+.hn-btn--up:hover .hn-btn__line {
+    height: 36px !important;
+}
+
+.hn-btn--up .hn-btn__line::after {
+    right: auto !important;
+    left: 50% !important;
+    top: 0 !important;
+    border-top-color: var(--dark-grey-text) !important;
+    border-right-color: var(--dark-grey-text) !important;
+    transform: translate(-50%, -35%) rotate(-45deg) !important;
+}
+
 .hn-btn--add .hn-btn__line {
     background: var(--dark-grey-text) !important;
 }

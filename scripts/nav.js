@@ -321,7 +321,9 @@
         ['[data-testid="buttonAddComment"]', 'hn-btn--add'],
         ['[data-testid="buttonSendComment"]', 'hn-btn--next'],
         ['body.type-detail a.btn.btn-conversion:not(#continue-order-button)', 'hn-btn--add'],
-        ['#formNewsletterWidget button[type="submit"]', 'hn-btn--next']
+        ['#formNewsletterWidget button[type="submit"]', 'hn-btn--next'],
+        ['.loadMore__button', 'hn-btn--add'],
+        ['.goToTop__button', 'hn-btn--up']
     ];
 
     function markCheckoutButtons() {
