@@ -370,6 +370,50 @@
                 }
             }
         }
+        placeReturnTop();
+    }
+
+    /* Na úzkém displeji karty hodnocení sahají k pravému okraji. Šipka se
+       proto přesune doleva, jen dokud by jinak kartu nebo text protínala. */
+    function placeReturnTop() {
+        var btn = document.getElementById('return-to-top');
+        if (!btn) return;
+        if (window.innerWidth >= 1024) {
+            btn.classList.remove('hn-return-beside-reviews');
+            return;
+        }
+        var cards = document.querySelectorAll('#hodnoceniobchodu .vote-wrap');
+        var bandTop = window.innerHeight - 230;
+        var bandBottom = window.innerHeight - 8;
+        var hit = false;
+        for (var i = 0; i < cards.length; i++) {
+            var rect = cards[i].getBoundingClientRect();
+            if (rect.width < 2 || rect.height < 2) continue;
+            if (rect.bottom > bandTop && rect.top < bandBottom && rect.right > window.innerWidth - 48) {
+                hit = true;
+                break;
+            }
+        }
+        btn.classList.toggle('hn-return-beside-reviews', hit);
+    }
+
+    function watchReturnTop() {
+        if (document.documentElement.dataset.hnReturnTop === '1') return;
+        document.documentElement.dataset.hnReturnTop = '1';
+        var pending = false;
+        function schedule() {
+            if (pending) return;
+            pending = true;
+            window.requestAnimationFrame(function () {
+                pending = false;
+                placeReturnTop();
+            });
+        }
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        if (window.MutationObserver) {
+            new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+        }
     }
 
     /* Widgety hodnocení a diskuze se dokreslí později, tlačítka označíme znovu. */
@@ -509,6 +553,7 @@
         watchCartPreview();
         markPageButtons();
         watchPageButtons();
+        watchReturnTop();
         markPlainCategoryDescription();
         relocateCategoryFilters();
         setupCategoryFaq();
@@ -524,6 +569,7 @@
             watchCartPreview();
             markPageButtons();
             watchPageButtons();
+            watchReturnTop();
             markPlainCategoryDescription();
             relocateCategoryFilters();
             setupCategoryFaq();
@@ -546,11 +592,13 @@
         setTimeout(relocateCategoryFilters, 300);
         setTimeout(setupCategoryFaq, 300);
         setTimeout(markPageButtons, 300);
+        setTimeout(placeReturnTop, 300);
         setTimeout(neutralizeMenuHelper, 1000);
         setTimeout(markCartVariantValues, 1000);
         setTimeout(markPlainCategoryDescription, 1000);
         setTimeout(relocateCategoryFilters, 1000);
         setTimeout(setupCategoryFaq, 1000);
         setTimeout(markPageButtons, 1000);
+        setTimeout(placeReturnTop, 1000);
     });
 })();

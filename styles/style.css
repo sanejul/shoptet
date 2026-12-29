@@ -3052,8 +3052,8 @@ body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:hover .hn-btn__lab
     }
 }
 
-/* Mobil: dlouhá šipka zůstane v pravém pruhu, text a karty před ní končí.
-   56 px nechá mezeru i tam, kde fixed prvek sedí vedle klasického posuvníku. */
+/* Mobil: obsah má běžnou šířku. Šipka sedí u pravého okraje, a když by
+   protnula karty hodnocení, přesune se do levého pruhu nad otevírací dobu. */
 @media (max-width: 1023px) {
     #return-to-top,
     #return-to-top:hover,
@@ -3061,17 +3061,21 @@ body.in-kosik #content .cart-empty .empty-cart-boxes a.hn-btn:hover .hn-btn__lab
     #return-to-top.hn-btn,
     #return-to-top.hn-btn:hover,
     #return-to-top.hn-btn:focus {
-        right: 6px !important;
-        width: 26px !important;
+        right: 2px !important;
+        left: auto !important;
+        width: 14px !important;
         bottom: 16px !important;
     }
 
-    body:not(.in-index) #content-wrapper,
-    body:not(.in-index) #hodnoceniobchodu,
-    body:not(.in-index) #footer,
-    body:not(.in-index) .custom-footer {
-        padding-right: 56px !important;
-        box-sizing: border-box !important;
+    #return-to-top.hn-return-beside-reviews,
+    #return-to-top.hn-return-beside-reviews:hover,
+    #return-to-top.hn-return-beside-reviews:focus,
+    #return-to-top.hn-btn.hn-return-beside-reviews,
+    #return-to-top.hn-btn.hn-return-beside-reviews:hover,
+    #return-to-top.hn-btn.hn-return-beside-reviews:focus {
+        right: auto !important;
+        left: 3px !important;
+        bottom: 98px !important;
     }
 }
 
