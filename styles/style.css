@@ -3114,3 +3114,28 @@ body.type-detail .prw-button.hn-btn {
         min-width: 140px !important;
     }
 }
+
+/* =================================================================
+   DETAIL PRODUKTU — hodnocení, typografie, záložky
+   ================================================================= */
+
+/* Hodnocení: sloupec má extra odsazení vlevo, blok má začínat u názvu. */
+body.type-detail .product-top > .col-xs-12:has(.p-detail-info),
+body.type-detail .p-detail-info,
+body.type-detail .stars-wrapper {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
+/* Mobil: sloupec hodnocení je přes celou šířku, obsah stránky má 10 px. */
+@media (max-width: 1023px) {
+    body.type-detail .product-top > .col-xs-12:has(.p-detail-info) {
+        padding-left: 10px !important;
+    }
+}
+
+body.type-detail .stars-link,
+body.type-detail .stars-link:hover,
+body.type-detail .stars-link:focus {
+    text-decoration: underline !important;
+}
