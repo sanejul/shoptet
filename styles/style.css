@@ -3205,17 +3205,18 @@ body.type-detail .detail-contact-button .detail-contact-button__title {
     color: var(--dark-grey-text) !important;
 }
 
-/* Detailní informace: odkaz se šipkou dolů. */
+/* Detailní informace: stejná dlouhá šipka jako u ostatních odkazů, otočená dolů. */
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down,
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:hover,
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:focus,
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:visited {
     display: inline-flex !important;
-    flex-direction: row !important;
-    align-items: flex-end !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
     gap: 8px !important;
-    width: auto !important;
+    width: max-content !important;
     min-width: 0 !important;
+    overflow: visible !important;
     color: var(--dark-grey-text) !important;
     text-decoration: none !important;
 }
@@ -3233,32 +3234,25 @@ body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down .hn-btn__label
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down .hn-btn__line {
     display: block !important;
     position: relative !important;
-    width: 2px !important;
-    height: 28px !important;
+    flex: 0 0 auto !important;
+    width: 148px !important;
+    height: 2px !important;
+    margin: 73px 0 73px -73px !important;
     background: var(--dark-grey-text) !important;
-    transition: height 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    transform: rotate(90deg) !important;
+    transform-origin: center center !important;
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1), margin-left 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
 }
 
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down .hn-btn__line::after {
-    content: '' !important;
-    display: block !important;
-    position: absolute !important;
-    left: 50% !important;
-    right: auto !important;
-    top: auto !important;
-    bottom: 0 !important;
-    width: 9px !important;
-    height: 9px !important;
-    border-top: 2px solid var(--dark-grey-text) !important;
-    border-right: 2px solid var(--dark-grey-text) !important;
-    transform: translateX(-50%) rotate(135deg) !important;
-    background: transparent !important;
+    border-top-color: var(--dark-grey-text) !important;
+    border-right-color: var(--dark-grey-text) !important;
 }
 
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:hover .hn-btn__line,
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:focus .hn-btn__line {
-    width: 2px !important;
-    height: 36px !important;
+    width: 185px !important;
+    margin-left: -91.5px !important;
 }
 
 body.type-detail a.chevron-after.hn-btn--down::after,
