@@ -3307,3 +3307,30 @@ html body.type-detail[class] #ratingsList .vote-name {
     font-family: 'Inter', sans-serif !important;
     font-weight: 600 !important;
 }
+
+/* Záložky detailu: H3 sekce. Shoptet umí Diskuzi a Ostatní přesunout mimo seznam. */
+body.type-detail .p-detail-tabs-wrapper .shp-tab-link,
+body.type-detail .p-detail-tabs-wrapper .shp-tab-link:hover,
+body.type-detail .p-detail-tabs-wrapper .shp-tab-link:focus,
+body.type-detail .p-detail-tabs-wrapper .hidden-links .shp-tab-link,
+body.type-detail .detail-tab-item,
+body.type-detail .detail-tab-item.js-detail-tab-item {
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
+    letter-spacing: normal !important;
+    color: var(--dark-grey-text) !important;
+    text-transform: none !important;
+    white-space: normal !important;
+}
+
+body.type-detail #p-detail-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px 24px !important;
+}
+
+body.type-detail .p-detail-tabs-wrapper .shp-tab-link {
+    padding: 8px 0 !important;
+}
