@@ -3276,3 +3276,20 @@ body.type-detail .social-buttons,
 body.type-detail .social-buttons-wrapper {
     display: none !important;
 }
+
+/* Kdo už vyzkoušel a Hodnocení obchodu: H3 sekce, paleta černá.
+   Widget barví nadpis přes html body[class][class], proto stejná síla. */
+html body.type-detail[class][class] [id^="product-rating-widget"].prw-has-title .homepage-group-title,
+html body.type-detail[class][class].prw-has-title [id^="product-rating-widget"] .homepage-group-title,
+html body.type-detail[class][class] .homepage-group-title,
+html body.type-detail[class][class] .homepage-group-title.h4,
+html body[class][class] #hodnoceniobchodu h2,
+html body[class][class] #hodnoceniobchodu h2 > a {
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
+    letter-spacing: normal !important;
+    color: var(--black) !important;
+    text-transform: none !important;
+}
