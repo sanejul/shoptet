@@ -3139,3 +3139,27 @@ body.type-detail .stars-link:hover,
 body.type-detail .stars-link:focus {
     text-decoration: underline !important;
 }
+
+/* Cena: H3 sekce, tučně. Holder má i třídu choose-variant. */
+body.type-detail .p-final-price-wrapper .price-final,
+body.type-detail .p-final-price-wrapper .price-final-holder,
+body.type-detail .p-final-price-wrapper .price-final span,
+body.type-detail .p-info-wrapper .price-final,
+body.type-detail .p-info-wrapper .price-final-holder,
+body.type-detail .p-info-wrapper .price-final span {
+    font-family: 'Fabrikat Bold', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
+    color: var(--dark-grey-text) !important;
+}
+
+/* Zvolte variantu: H3 sekce, Medium. Skladem po výběru nechat. */
+body.type-detail .availability-value .choose-variant.default-variant,
+body.type-detail .availability-value .choose-variant.default-variant .availability-label {
+    font-family: 'Fabrikat Medium', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 35px !important;
+    line-height: 1.25 !important;
+    color: var(--dark-grey-text) !important;
+}
