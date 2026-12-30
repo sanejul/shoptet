@@ -19,7 +19,7 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 
 Upload `style.css`, `nav.js` and `fonts.css` together. `?v=` numbers unchanged until Julie reports the upload.
 
-- `styles/style.css` — product detail: rating block without extra left padding, underlined rating details, Fabrikat H3 price and variant prompt, section H2 title, question block without grey background, Detailní informace with the long shop arrow rotated down, print and share hidden, black H3 review titles, Inter semibold reviewer names, H3 detail tabs
+- `styles/style.css` — product detail: rating block without extra left padding, underlined rating details, Fabrikat H3 price and variant prompt, section H2 title, question block without grey background, Detailní informace with the shop arrow shortened and pointing down beside the text, print and share hidden, black H3 review titles, Inter semibold reviewer names, H3 detail tabs
 - `scripts/nav.js` — Detailní informace arrow-link markup
 - `styles/fonts.css` — Inter SemiBold latin and latin-ext for reviewer names
 
