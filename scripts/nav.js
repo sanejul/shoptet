@@ -314,6 +314,7 @@
     /* Detail produktu: čtvercová tlačítka dostanou stejný odkaz se šipkou. */
     var PAGE_ARROW_BUTTONS = [
         ['.add-to-cart-button', 'hn-btn--next'],
+        ['body.type-detail p[data-testid="productCardDescr"] a[href="#description"]', 'hn-btn--down'],
         ['.prw-button', 'hn-btn--add'],
         ['[data-testid="buttonAddRating"]', 'hn-btn--add'],
         ['[data-testid="buttonSendRating"]', 'hn-btn--next'],
