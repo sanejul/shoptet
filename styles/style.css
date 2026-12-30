@@ -3205,13 +3205,20 @@ body.type-detail .detail-contact-button .detail-contact-button__title {
     color: var(--dark-grey-text) !important;
 }
 
-/* Detailní informace: stejná dlouhá šipka jako u ostatních odkazů, otočená dolů. */
+/* Dlouhá šipka visí pod řádkem textu; na mobilu ať nesahá do nadpisu hodnocení. */
+@media (max-width: 1023px) {
+    body.type-detail p[data-testid="productCardDescr"]:has(a.hn-btn--down) {
+        padding-bottom: 36px !important;
+    }
+}
+
+/* Detailní informace: stejná dlouhá šipka jako u ostatních odkazů, otočená dolů, hned za textem. */
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down,
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:hover,
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:focus,
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:visited {
     display: inline-flex !important;
-    flex-direction: column !important;
+    flex-direction: row !important;
     align-items: flex-start !important;
     gap: 8px !important;
     width: max-content !important;
@@ -3237,11 +3244,11 @@ body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down .hn-btn__line 
     flex: 0 0 auto !important;
     width: 148px !important;
     height: 2px !important;
-    margin: 73px 0 73px -73px !important;
+    margin: 73px -63px 0 -73px !important;
     background: var(--dark-grey-text) !important;
     transform: rotate(90deg) !important;
     transform-origin: center center !important;
-    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1), margin-left 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1), margin 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
 }
 
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down .hn-btn__line::after {
@@ -3252,7 +3259,7 @@ body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down .hn-btn__line:
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:hover .hn-btn__line,
 body.type-detail p[data-testid="productCardDescr"] a.hn-btn--down:focus .hn-btn__line {
     width: 185px !important;
-    margin-left: -91.5px !important;
+    margin: 91.5px -81.5px 0 -91.5px !important;
 }
 
 body.type-detail a.chevron-after.hn-btn--down::after,
