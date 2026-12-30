@@ -3293,3 +3293,17 @@ html body[class][class] #hodnoceniobchodu h2 > a {
     color: var(--black) !important;
     text-transform: none !important;
 }
+
+/* Jména recenzentů: Inter semibold místo Source Sans. */
+html body.type-detail[class] .vote-name,
+html body.type-detail[class] .vote-name.vote-author,
+html body.type-detail[class] .vote-header .vote-name,
+html body.type-detail[class] .votes-wrap .vote-wrap .vote-header .vote-name,
+html body[class] #hodnoceniobchodu .vote-name,
+html body[class] #hodnoceniobchodu .vote-summary .vote-name,
+html body[class] [id^="product-rating-widget"] .vote-name,
+html body.type-detail[class] #ratingTab .vote-name,
+html body.type-detail[class] #ratingsList .vote-name {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+}
