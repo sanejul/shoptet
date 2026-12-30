@@ -15,6 +15,14 @@ Live HTML links custom CSS/JS with long cache. After Julie uploads a file, she b
 
 `banner.html` is not a File Manager asset — paste into homepage **textový banner** when content changes.
 
+## Next upload (2026-12-30, product detail page)
+
+Upload `style.css`, `nav.js` and `fonts.css` together. `?v=` numbers unchanged until Julie reports the upload.
+
+- `styles/style.css` — product detail: rating block without extra left padding, underlined rating details, Fabrikat H3 price and variant prompt, section H2 title, question block without grey background, Detailní informace as a down arrow link, print and share hidden, black H3 review titles, Inter semibold reviewer names, H3 detail tabs
+- `scripts/nav.js` — Detailní informace arrow-link markup
+- `styles/fonts.css` — Inter SemiBold latin and latin-ext for reviewer names
+
 ## Next upload (2026-12-29, remaining arrow-link buttons)
 
 Upload `style.css` and `nav.js` together. `?v=` numbers unchanged until Julie reports the upload.
@@ -86,6 +94,7 @@ Upload all four together — `base.css` v7 drops `--bg/--dark/--gray/--red`, whi
 
 | Date | Change |
 |------|--------|
+| 2026-12-30 | Product detail: rating alignment, Fabrikat titles/price/tabs, down-arrow details link, print/share hidden, Inter semibold reviewer names. `v=` unchanged. |
 | 2026-12-29 | Remaining square shop buttons converted to arrow links; registration customer type hidden. `v=` unchanged. |
 | 2026-12-28 | Category listings: H3 title, FAQ sections, plain descriptions, filters under perex in a row. `v=` unchanged. |
 | 2026-12-28 | Desktop nav icon gaps evened, cart inside the nav edge; krok-1 registration link closer to its sentence. `v=` unchanged. |
