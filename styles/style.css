@@ -234,7 +234,6 @@
    linii i při jedno- a dvouřádkových názvech. */
 .products-block.products .p .p-in {
     flex: 1 1 auto;
-    justify-content: flex-end;
     padding-top: 16px;
 }
 
@@ -2156,7 +2155,7 @@ body.in-kosik #content a.next-step-back .continue-shopping {
     flex-wrap: nowrap !important;
     justify-content: flex-end !important;
     align-items: flex-end !important;
-    gap: 8px !important;
+    gap: 10px !important;
     width: 100% !important;
     height: auto !important;
     /* Místo pro natažení šipek při hoveru. */
@@ -3299,7 +3298,7 @@ html body[class] [id^="product-rating-widget"] .vote-name,
 html body.type-detail[class] #ratingTab .vote-name,
 html body.type-detail[class] #ratingsList .vote-name {
     font-family: 'Inter', sans-serif !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
 }
 
 /* Záložky detailu: H3 sekce. Shoptet umí Diskuzi a Ostatní přesunout mimo seznam. */
