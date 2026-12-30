@@ -3268,3 +3268,11 @@ body.type-detail a.chevron-down-after.hn-btn--down::before {
     content: none !important;
     display: none !important;
 }
+
+/* Tisk a sdílení na detailu pryč. */
+body.type-detail .link-icon.print,
+body.type-detail .link-icon.share,
+body.type-detail .social-buttons,
+body.type-detail .social-buttons-wrapper {
+    display: none !important;
+}
